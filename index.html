@@ -551,7 +551,7 @@ html.noanim .pxa{display:none}
 .btn.ico{padding:6px 8px}
 .acts-r{display:inline-flex;gap:4px;align-items:center}
 /* calendar */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;align-items:start}
 .cal-d{padding:10px;display:grid;gap:8px;align-content:start;min-height:120px;min-width:0}
 .cal-d > *{min-width:0}
 .cal-d .btn{justify-self:start;max-width:100%;white-space:normal}
@@ -559,10 +559,10 @@ html.noanim .pxa{display:none}
 .cal-d.past{opacity:.7}
 .cal-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .cal-dh b{font-family:var(--head);font-size:1.2rem}
-.cal-m{display:grid;gap:2px;padding:6px 8px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.cal-m{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 8px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--line);min-width:0;overflow-wrap:anywhere}
 .cal-m.sched{background:transparent;border:1px dashed var(--line);border-left-width:4px}
-.cal-m .v{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
-.cal-m .v b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-m .v{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
+.cal-m .v b{font-weight:700;overflow-wrap:normal}
 .cal-m .s{font-size:.76rem;color:var(--muted)}
 .cal-f{font-size:.78rem;font-weight:600;display:flex;gap:5px;align-items:baseline}
 .g1{font-family:var(--mono);font-size:.66rem;font-weight:700;padding:0 4px;border-radius:3px;background:var(--yellow);color:var(--on-yellow);white-space:nowrap;flex:none;overflow-wrap:normal}
@@ -571,7 +571,6 @@ html.noanim .pxa{display:none}
 .feat{display:flex;flex-wrap:wrap;gap:8px}
 .feat .f{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--navy);color:var(--on-navy);min-width:180px}
 .feat .f small{opacity:.75;font-size:.78rem}
-@media (max-width:980px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.cal{grid-template-columns:1fr} .cal-d{min-height:0}}
 /* multis */
 .leg{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px}
@@ -835,12 +834,13 @@ footer .wrap{display:grid;gap:6px}
 .bkdot{color:#fff;border-radius:4px;padding:0 5px;font-size:.75rem;font-weight:700}
 #meta-today{margin-right:6px}
 .cal-w{max-width:none}
-.cal{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
-.cal-h{text-align:center;font-size:.72rem;color:var(--muted);font-weight:700}
-.cal-d.off{background:none}
-.cal-d{height:30px;flex-direction:row!important;gap:8px;border-radius:6px;background:rgba(15,30,60,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.78rem;line-height:1.1}
-.cal-d i{font-style:normal;font-size:.68rem;font-weight:700}
-.cal-d.now{outline:2px solid #ffd200}
+.res-from{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.res-from label{font-weight:700}
+.res-from span{font-size:.82rem}
+.res-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.res-r .who{display:grid;gap:2px;min-width:0}
+.res-r .who span{font-size:.8rem;color:var(--muted)}
+.res-r .nums{text-align:right;font-size:.86rem;white-space:nowrap}
 .tkc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
 .tkc-h{text-align:center;font-size:.72rem;color:var(--muted);font-weight:700;padding-bottom:2px}
 .tkc-d{min-height:60px;border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:var(--surface);min-width:0}
@@ -1482,7 +1482,8 @@ const DEFAULTS = {
   boost: { on: false, pct: 10, tokens: 1 },
   mboost: { on: false, pct: 10 },
   bonusBets: 0, convMode: 'auto', convManual: 0.70, example: false, formW: 'auto', autoBeta: 0.15, market: 'all', alertValue: true, alertBlackbook: true, snipeMeets: ['flemington','randwick','ascot','morphettville','gold-coast','doomben','rosehill','belmont','caulfield','moonee-valley','sandown','eagle-farm','canterbury','warwick-farm','gold-coast-poly'],
-  trackPicks: true, trackPickBy: 'likely', trackShow: 'left', alertMoney: true, alertJump: true, favTracks: [], hideTracks: []
+  trackPicks: true, trackPickBy: 'likely', trackShow: 'left', alertMoney: true, alertJump: true, favTracks: [], hideTracks: [],
+  resFrom: '2026-11-29' // the Results tab counts tracker bets from this Perth date (Start fresh moves it to today)
 };
 const clone = o => JSON.parse(JSON.stringify(o));
 const S = { tab: 'snipes', meet: null, raceId: null, tier: 'all', rtier: (() => { try { const v = localStorage.getItem('ls.rtier'); return ['low', 'mid', 'high'].includes(v) ? v : 'low'; } catch (e) { return 'low'; } })(), settings: clone(DEFAULTS), odds: {}, imported: [], bets: [], blackbook: [], open: new Set(), impPreview: null, pickDate: null,
@@ -2371,7 +2372,7 @@ function renderSnipes(C) {
   if (P && P.guard && P.guard.msg) h += `<div class="card panel" style="border-left:4px solid #d33"><b>Bank protection:</b> ${esc(P.guard.msg)}</div>`;
   { const pins = C.list.filter(a => PINS.has(a.race.id) && !a.closed && !jumped(a.race)); if (pins.length) h += `<div class="card pinbox"><div class="nx-h"><h3>📌 Pinned races</h3></div><div class="nx-row">${pins.map(a => { const ms = startMs(a.race), top = a.ranked[0]; return `<button class="nx-c" data-act="gorace" data-race="${a.race.id}"><span class="nx-r">${esc(a.race.venue)} R${a.race.no}</span>${isFinite(ms) ? `<span class="nx-p"><span class="num">${clockTxt(ms)}</span>${cdSpan(ms)}</span>` : ''}${top ? `<span class="nx-p"><b>${esc(top.name)}</b><span class="num">${odds$(top.win)}</span></span>` : ''}${cdBar(ms)}</button>`; }).join('')}</div></div>`; }
   { const rf = S.settings.rf || {}, ks = Object.keys(rf); if (ks.length) { const lb = k => { const R = RC.seg && RC.seg[k]; return R ? R.lbl : k.split(':')[1]; }; const sk = ks.filter(k => rf[k] === 'skip').map(lb), hf = ks.filter(k => rf[k] === 'half').map(lb);
-    h += `<p class="muted" style="font-size:.84rem;margin:4px 0">Race filter on: ${sk.length ? 'skipping ' + esc(sk.join(', ')) : ''}${sk.length && hf.length ? '; ' : ''}${hf.length ? 'half stakes on ' + esc(hf.join(', ')) : ''}. <button class="btn sm link" data-act="goto" data-tab="results">Change</button></p>`; } }
+    h += `<p class="muted" style="font-size:.84rem;margin:4px 0">Race filter on: ${sk.length ? 'skipping ' + esc(sk.join(', ')) : ''}${sk.length && hf.length ? '; ' : ''}${hf.length ? 'half stakes on ' + esc(hf.join(', ')) : ''}. <button class="btn sm link" data-act="resfilter">Change</button></p>`; } }
   if (HP.size) h += `<p class="muted" style="font-size:.84rem;margin:4px 0">${HP.size} hidden pick${HP.size > 1 ? 's' : ''} · <button class="btn sm link" data-act="unhidepk">Show all</button></p>`;
   h += bbTodayCard();
   {
@@ -4273,15 +4274,56 @@ function pickRecordHtml() {
   h += `<p class="muted" style="font-size:.85rem;max-width:80ch">If "Actually won" keeps running close to "We said", the chances can be trusted. Scored at the last prices the refresh saw before each jump, so very late moves aren't included. Small samples swing a lot: wait for 100+ races before reading much into a row.</p>`;
   return h;
 }
+// Results tab: your own tracker bets that have run since the fresh-start date (S.settings.resFrom), won and lost.
+// The app's model scorecard and the race-type filter sit underneath, behind a Show button.
+function myResultsHtml() {
+  const today = perthToday(), from = S.settings.resFrom || today;
+  const mine = S.bets.filter(b => perthDay(b.ts) >= from);
+  const done = mine.filter(b => b.result !== 'pending' && b.result !== 'scratched'), pend = mine.filter(b => b.result === 'pending');
+  let staked = 0, ret = 0, bonus = 0, won = 0;
+  const series = [];
+  done.forEach(b => {
+    const s = settle(b), pl = s.ret - s.staked;
+    staked += s.staked; ret += s.ret; bonus += s.bonus; if (s.ret > 0) won++;
+    const prev = series.length ? series[series.length - 1] : { act: 0, exp: 0 };
+    series.push({ act: prev.act + pl, exp: prev.exp + (b.ev || 0) * b.stake, name: b.name || '', d: perthDay(b.ts), pl });
+  });
+  const profit = ret - staked, lost = done.length - won;
+  let h = `<div class="head-row"><h2>Your results</h2><p>Bets from your tracker that have run since ${esc(dateTxt(from))}: the ones you won and the ones you lost.</p></div>`;
+  h += `<div class="card panel res-from"><label for="res-from">Counting bets from</label><input id="res-from" type="date" value="${esc(from)}" max="${today}"><button class="btn sm" data-act="resfresh">Start fresh today</button><span class="muted">Your tracker keeps every bet. This only changes what's counted here.</span></div>`;
+  if (!done.length) {
+    h += `<div class="card empty"><h3>Fresh start: no results yet</h3><p class="muted">${pend.length ? `${pend.length} bet${pend.length > 1 ? 's are' : ' is'} still to run. ` : ''}Log a bet with the Log button on any snipe, or add one on the Tracker. Once its race is run, the result fills in by itself (about 8:30pm Perth on race days) and it shows up here as won or lost.</p><div class="acts"><button class="btn sm" data-act="goto" data-tab="tracker">Open tracker</button></div></div>`;
+    return h;
+  }
+  h += `<div class="card stats">
+    <div><div class="k">Profit</div><div class="v ${profit >= 0 ? 'pos' : 'neg'}">${profit >= 0 ? '+' : ''}${money(profit, 2)}</div><div class="s">${money(staked, 2)} staked${bonus ? ' · ' + money(bonus, 2) + ' bonus' : ''}</div></div>
+    <div><div class="k">Won</div><div class="v pos">${won}</div><div class="s">of ${done.length} settled</div></div>
+    <div><div class="k">Lost</div><div class="v ${lost ? 'neg' : ''}">${lost}</div><div class="s">${pend.length ? pend.length + ' still to run' : 'none still to run'}</div></div>
+    <div><div class="k">Strike rate</div><div class="v">${Math.round(won / done.length * 100)}%</div><div class="s">${staked ? evTxt(profit / staked) + ' on stakes' : ''}</div></div>
+  </div>`;
+  h += plChart(series);
+  const row = b => { const s = settle(b), pl = s.ret - s.staked;
+    return `<div class="res-r">${silk(b.name)}<div class="who"><b>${esc(b.name)}</b><span>${esc(dateTxt(perthDay(b.ts)))} · ${b.type === 'multi' ? esc((b.legs || []).map(l => l.race).join(' + ')) : esc(b.race || '')}${b.n ? ' · #' + b.n : ''} · ${esc(b.label || b.type)}</span></div><div class="nums">${money(b.stake, 2)} @ ${odds$(b.odds)}<br><b class="${pl >= 0 ? 'pos' : 'neg'}">${pl >= 0 ? '+' : ''}${money(pl, 2)}</b>${s.bonus ? ` <span class="muted">+${money(s.bonus, 2)} bonus</span>` : ''}</div></div>`; };
+  const wl = done.filter(b => settle(b).ret > 0).reverse(), ll = done.filter(b => !(settle(b).ret > 0)).reverse();
+  h += `<div class="cards2"><div class="card"><div class="panel" style="padding-bottom:6px"><h3 style="margin:0">Won (${wl.length})</h3></div>${wl.map(row).join('') || '<p class="muted panel">None yet.</p>'}</div><div class="card"><div class="panel" style="padding-bottom:6px"><h3 style="margin:0">Lost (${ll.length})</h3></div>${ll.map(row).join('') || '<p class="muted panel">None yet.</p>'}</div></div>`;
+  const tbl = (title, col, keyOf) => { const rws = [...new Set(done.map(keyOf))].map(k => { const bs = done.filter(b => keyOf(b) === k); let st = 0, rt = 0, w = 0; bs.forEach(b => { const z = settle(b); st += z.staked; rt += z.ret; if (z.ret > 0) w++; }); return [k, bs.length, w, st, rt - st]; }).sort((x, y) => y[4] - x[4]);
+    return `<div class="card tblwrap"><div class="panel" style="padding-bottom:0"><h3>${title}</h3></div><table class="rtab"><thead><tr><th>${col}</th><th>Bets</th><th>Won</th><th>Staked</th><th>Profit</th></tr></thead><tbody>${rws.map(([k, n, w, st, pl]) => `<tr><td>${esc(k)}</td><td>${n}</td><td>${w}</td><td>${money(st, 2)}</td><td class="${pl > 0 ? 'pos' : pl < 0 ? 'neg' : ''}">${pl >= 0 ? '+' : ''}${money(pl, 2)}</td></tr>`).join('')}</tbody></table></div>`; };
+  h += tbl('By track', 'Track', b => b.type === 'multi' ? 'Multis' : String(b.race || '').replace(/ R\d+$/, '') || 'Other');
+  h += tbl('By bet type', 'Bet', b => b.label || b.type);
+  return h;
+}
 function renderResults(C) {
   loadClosed();
-  let h = `<div class="head-row"><h2>Results scorecard</h2><div style="display:flex;gap:8px;align-items:center"><span class="muted" style="font-size:.86rem">${Live.closedAt ? 'Checked ' + timeTxt(new Date(Live.closedAt).toISOString()) : ''}</span>${Live.db ? '<button class="btn sm" data-act="reloadres">Refresh</button>' : ''}</div></div>`;
-  if (Live.db && Live.closed === null) { h += `<div class="card empty"><h3>Loading finished races…</h3></div>`; $('#v-results').innerHTML = h; return; }
+  let h = myResultsHtml();
+  h += `<div class="card panel"><div class="ph"><h3>The app's own picks</h3><button class="btn sm" data-act="resmodel" aria-expanded="${!!S.resModel}">${S.resModel ? 'Hide' : 'Show'}</button></div><p class="muted" style="margin:4px 0 0;font-size:.86rem">How every pick the app made would have done at $1 a bet, and the race-type filter (Bet, Half or Skip) that tunes your staking plan.</p></div>`;
+  if (S.resModel) h += modelResultsHtml(C);
+  $('#v-results').innerHTML = h;
+}
+function modelResultsHtml(C) {
+  let h = `<div class="head-row"><h2>Pick scorecard</h2><div style="display:flex;gap:8px;align-items:center"><span class="muted" style="font-size:.86rem">${Live.closedAt ? 'Checked ' + timeTxt(new Date(Live.closedAt).toISOString()) : ''}</span>${Live.db ? '<button class="btn sm" data-act="reloadres">Refresh</button>' : ''}</div></div>`;
+  if (Live.db && Live.closed === null) return h + `<div class="card empty"><h3>Loading finished races…</h3></div>`;
   const rows = scorecard(C), picks = rows.filter(x => !x.fav);
-  if (!picks.length) {
-    h += `<div class="card empty"><h3>No finished races yet</h3><p class="muted">Results load automatically about 8:30pm Perth on Wednesdays and Saturdays. After that, this page shows how every group of picks actually did, with $1 on each so the groups compare fairly.</p></div>`;
-    $('#v-results').innerHTML = h; return;
-  }
+  if (!picks.length) return h + `<div class="card empty"><h3>No finished races yet</h3><p class="muted">Results load automatically about 8:30pm Perth on Wednesdays and Saturdays. After that, this shows how every group of picks actually did, with $1 on each so the groups compare fairly.</p></div>`;
   const bets = picks.filter(x => x.qual);
   const top10 = [];
   [...new Set(picks.map(x => x.date))].forEach(d => {
@@ -4333,8 +4375,10 @@ function renderResults(C) {
   h += pickRecordHtml();
   if (AUTO.n) h += `<div class="notice"><p><b>Form check:</b> on ${AUTO.n} finished races the best form weight is <b>${AUTO.raw.toFixed(2)}</b>${S.settings.formW === 'auto' ? `; Auto is using <b>${AUTO.beta.toFixed(2)}</b>, held near Light until there are more results` : ''}. ${AUTO.gain > 0.002 ? 'Form is adding to the market.' : AUTO.gain < -0.002 ? 'Form is not beating the market yet.' : 'Too close to call yet.'}</p></div>`;
   h += `<p class="muted" style="font-size:.85rem;max-width:80ch">Each pick is scored as a $1 bet at the last price the refresh saw, using your current settings (promos, form weight). Bonus-back refunds count at ${Math.round(C.conv * 100)}¢ per $1. Results are noisy: a few hundred bets are needed before a group's return says much about its edge.</p>`;
-  $('#v-results').innerHTML = h;
+  return h;
 }
+document.addEventListener('change', e => { if (!e.target || e.target.id !== 'res-from') return; const v = e.target.value;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { S.settings.resFrom = v; saveSettings(); renderAll(); } });
 
 /* ============================ CALENDAR ============================ */
 const mondayOf = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
@@ -5108,6 +5152,9 @@ document.addEventListener('click', e => {
     case 'ptype': S.ptype = t.dataset.v; renderAll(); break;
     case 'rtier': S.rtier = t.dataset.v; try { localStorage.setItem('ls.rtier', S.rtier); } catch (e) {} renderAll(); break;
     case 'reloadres': loadClosed(true); toast('Checking for new results'); break;
+    case 'resmodel': S.resModel = !S.resModel; renderAll(); break;
+    case 'resfilter': S.resModel = true; setTab('results'); window.scrollTo(0, 0); break;
+    case 'resfresh': S.settings.resFrom = perthToday(); saveSettings(); renderAll(); toast('Results start fresh from today'); break;
     case 'exportall': exportAll(t); break;
     case 'log': openLog(t.dataset.race, +t.dataset.n, t.dataset.type, +t.dataset.stake || 0); break;
     case 'snmeet': { const sl = t.dataset.slug, cur = (st.snipeMeets || []).slice(); if (sl === '*') st.snipeMeets = []; else { const allS = [...new Set(compute().list.map(a => a.race.slug))]; let on = cur.length ? cur : allS.slice(); on = on.includes(sl) ? on.filter(x => x !== sl) : on.concat([sl]); st.snipeMeets = on.length === allS.length ? [] : on; } saveSettings(); renderAll(); break; }
