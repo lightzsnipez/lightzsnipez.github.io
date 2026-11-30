@@ -5,7 +5,7 @@ description: Load and refresh Oscar's Lightz Snipes horse-racing app from Sports
 
 # Lightz Snipes race-day update
 
-Lightz Snipes is Oscar's betting-analysis app. Its home is **https://liamoscar011-oss.github.io/lightz-snipes/** (code in the GitHub repo `liamoscar011-oss/lightz-snipes`, data in his own Supabase database). The old Claude version, artifact `9fcf2655-59c8-48ec-b4ca-91630e6045cb`, is now the backup: only write there when the new app can't be used (see Fallback).
+Lightz Snipes is Oscar's betting-analysis app. Its home is **https://lightzsnipez.github.io/** (code in the GitHub repo `lightzsnipez/lightzsnipez.github.io`, data in his own Supabase database). The old Claude version, artifact `9fcf2655-59c8-48ec-b4ca-91630e6045cb`, is now the backup: only write there when the new app can't be used (see Fallback).
 
 This skill fills the app's race data from Sportsbet, which Oscar bets with, by reading Sportsbet pages in the **built-in browser** on his computer (the cloud workspace can't reach Sportsbet or Supabase). Writes go through the app itself, open and signed in, in a second tab of the same browser.
 
@@ -31,7 +31,7 @@ Dates are Perth dates (YYYY-MM-DD). Race ids are `<date>_<venue-slug>_r<no>`, e.
 ## 1. Set up the browser
 
 1. Load the built-in browser tools in one ToolSearch call (`mcp__remote-devices__Claude_Browser__`, max_results 64) and read the `built-in-browser` skill if listed. If the browser can't be reached, stop: report that Oscar's computer looks asleep/offline or the Claude app is closed, and that the next run will catch up.
-2. **App tab:** `preview_start` with `https://liamoscar011-oss.github.io/lightz-snipes/`, wait about 3 seconds, then run `window.lsWhoami && window.lsWhoami()` with `javascript_tool`. You need `{signedIn: true}`. Anything else: use the Fallback below for the writes (the Sportsbet reading is the same).
+2. **App tab:** `preview_start` with `https://lightzsnipez.github.io/`, wait about 3 seconds, then run `window.lsWhoami && window.lsWhoami()` with `javascript_tool`. You need `{signedIn: true}`. Anything else: use the Fallback below for the writes (the Sportsbet reading is the same).
 3. **Sportsbet tab:** `preview_start` with `https://www.sportsbet.com.au/racing-schedule/horse/today`.
 4. Check the reader is installed in the Sportsbet tab: `localStorage.lsxv` must match the `lsxv` in `tools/raceday` (currently `"7"`). If not, get the setter text from the app tab with `(await window.lsGet('tools/raceday')).setter` (Fallback: `db_get tools/raceday` on the artifact) and run that text exactly, with `javascript_tool`, in the Sportsbet tab.
 
@@ -101,7 +101,7 @@ Bookies only show promos inside an account, so the app's Promos tab uses a publi
 
 ## Fallback: the old Claude version
 
-If the app tab isn't signed in or won't load, do the same job against the artifact `9fcf2655-59c8-48ec-b4ca-91630e6045cb` database instead: `db_get` in place of `lsGet`, `db_write` op `set` in place of `lsWrite` (up to 25 ops per call, one call at a time, ~2s apart; an existing doc needs the `ifVersion` from its `db_get`; on `version_mismatch`, `db_get` it again and retry). Then say in the summary that the new app wasn't signed in on his computer's Claude browser, so this update went to the old Claude version, and he should open https://liamoscar011-oss.github.io/lightz-snipes/ in the Claude app's browser and sign in once.
+If the app tab isn't signed in or won't load, do the same job against the artifact `9fcf2655-59c8-48ec-b4ca-91630e6045cb` database instead: `db_get` in place of `lsGet`, `db_write` op `set` in place of `lsWrite` (up to 25 ops per call, one call at a time, ~2s apart; an existing doc needs the `ifVersion` from its `db_get`; on `version_mismatch`, `db_get` it again and retry). Then say in the summary that the new app wasn't signed in on his computer's Claude browser, so this update went to the old Claude version, and he should open https://lightzsnipez.github.io/ in the Claude app's browser and sign in once.
 
 ## 5. Finish
 
