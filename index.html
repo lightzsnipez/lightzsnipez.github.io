@@ -1274,6 +1274,20 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
 .pr-o p{margin:0;font-size:.86rem;line-height:1.4;color:var(--muted)}
 .pr-o p.pr-x{color:var(--neg);font-weight:600;font-size:.8rem}
 .pr-l{font-size:.84rem;font-weight:600;justify-self:start}
+/* promos on a race: chips on the Tracks race rows, a panel on the race card */
+.rp-c{display:inline-block;color:#fff;font-size:.72rem;font-weight:700;line-height:1.25;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.rl-pr{grid-column:3 / -1;display:flex;flex-wrap:wrap;gap:4px;margin-top:-4px}
+@media (max-width:560px){.rl-pr{grid-column:1 / -1;margin-top:0}}
+.tag.prm{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--yellow)}
+.rp-day{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;margin:10px 2px}
+.rpromo{margin:0 16px 14px;padding:10px 14px;border-left:4px solid var(--yellow);background:var(--surface-2);border-radius:0 10px 10px 0;display:grid;gap:8px}
+.rp-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.84rem}
+.rp-h .btn{margin-left:auto}
+.rp-o{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;font-size:.92rem}
+.rp-o .pr-chip{font-size:.78rem;padding:3px 8px;justify-self:start}
+.rp-o .rp-s{font-size:.84rem;white-space:nowrap}
+.rp-o .pr-x{grid-column:1 / -1;color:var(--neg);font-weight:600;font-size:.8rem}
+.rp-m{margin:0;font-size:.84rem}
 .pr-bar .seg button b{font-weight:700;opacity:.7;margin-left:2px}
 .pr-bar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;width:auto}
 .pr-w .snx-main,.pr-bar{min-width:0}
@@ -2678,7 +2692,7 @@ function parseOffer(it, venues) {
   else if ((m = /races?\s+(\d{1,2})\s*(?:&|and)\s*(\d{1,2})/i.exec(t))) races = 'R' + m[1] + ' and R' + m[2];
   else if ((m = /first (two|three|four|five|six|\d) races/i.exec(t))) races = 'R1–' + ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || m[1]);
   else if ((m = /\brace (\d{1,2})\b/i.exec(t))) races = 'R' + m[1];
-  else if (/all races|any australian|every race/i.test(t)) races = 'all races';
+  else if (/all races|any australian|every race|\bany race\b/i.test(t)) races = 'all races';
   else if (/selected races/i.test(t)) races = 'selected races';
   let type = 'Offer', places = '';
   const pm = /2nd(?:,\s*3rd)?(?:,?\s*(?:or|&|and)\s*(3rd|4th))?/i.exec(t); if (pm) places = pm[0].replace(/\s+/g, ' ');
@@ -2715,6 +2729,66 @@ function promoBadge() {
   const el = $('#tab-promos'); if (!el) return;
   let n = 0; try { n = LASTC ? promoOffers(LASTC).list.filter(o => o.onCard).length : 0; } catch (e) {}
   el.innerHTML = tabHtml('promos', 'Promos', n);
+}
+// Promos on a race (Tracks race rows and the race card): the offers saved for this race day that name the race's
+// meeting and cover its race number, plus the all-day offers on every Australian race. Offers for "selected races"
+// at a meeting don't say which races, so they only get a line on the race card, never a chip.
+let PRC = null;
+const promoRaceIn = (races, no) => {
+  let m; if (!races) return null; if (races === 'all races') return true;
+  if ((m = /^R(\d+)–(\d+)$/.exec(races))) return no >= +m[1] && no <= +m[2];
+  if ((m = /^R(\d+) and R(\d+)$/.exec(races))) return no === +m[1] || no === +m[2];
+  if ((m = /^R(\d+)$/.exec(races))) return no === +m[1];
+  return null;
+};
+const promoAt = (o, venue) => { const a = String(o.venue || '').toLowerCase(), b = String(venue || '').toLowerCase(); return !!a && (a === b || b.startsWith(a + ' ')); };
+function promoDayList(C) {
+  if (!C) return [];
+  if (PRC && PRC.C === C && PRC.src === Live.promos) return PRC.list;
+  let list = [];
+  // only the offers saved for the race day on screen: an older day's list would put last week's offers on today's races
+  if ((Live.promos || []).some(d => d.date === currentDate())) {
+    try { const seen = new Set(); list = promoOffers(C).list.filter(o => { const k = [o.book, o.type, o.venue, o.races, o.allMeets].join('|').toLowerCase(); return !seen.has(k) && seen.add(k); }); } catch (e) {}
+  }
+  PRC = { C, src: Live.promos, list };
+  return list;
+}
+function racePromos(a, C = LASTC) {
+  if (!a || a.closed) return null;
+  const list = promoDayList(C); if (!list.length) return null;
+  const r = a.race, waOut = o => r.state === 'WA' && /\bWA\b\s*(?:rac|meet|track)/i.test(o.excl || '');
+  const here = [], meet = [], day = [];
+  list.forEach(o => {
+    if (waOut(o)) return;
+    if (o.allMeets) { day.push(o); return; }
+    if (!promoAt(o, r.venue)) return;
+    const inR = promoRaceIn(o.races, r.no);
+    if (inR === true) here.push(o); else if (inR === null) meet.push(o);
+  });
+  return here.length || meet.length || day.length ? { here, meet, day } : null;
+}
+const placesTxt = s => s.replace(/\s*(?:,|\bor\b|&|\band\b)\s*/g, '/');
+const promoShort = o => {
+  let m; const t = o.type;
+  if ((m = /^Winnings boost (\d+)%/.exec(t))) return '+' + m[1] + '% win';
+  if ((m = /^Double winnings or bonus back if (.+)$/.exec(t))) return '2× win or ' + placesTxt(m[1]) + ' back';
+  if (/^Double winnings/.test(t)) return '2× win';
+  if ((m = /^(?:Bonus|Money) back if (.+)$/.exec(t))) return placesTxt(m[1]) + ' back';
+  return t;
+};
+const promoChip = o => `<span class="rp-c" style="background:${PROMO_COL[o.book] || '#5d6e84'}" title="${esc(o.title)}">${esc(o.book)} ${esc(promoShort(o))}</span>`;
+// Option 2: the offers on this race, under the race card's header, each with its terms link
+function promoPanel(a) {
+  const p = racePromos(a); if (!p) return '';
+  const n = p.here.length + p.day.length;
+  // a WA-racing exclusion only matters on WA races (those offers are already left off them); WA-customer exclusions always show
+  const exTxt = o => o.excl && !(a.race.state !== 'WA' && /\bWA\b\s*(?:rac|meet|track)/i.test(o.excl)) ? o.excl : '';
+  const row = (o, scope) => `<div class="rp-o"><span class="pr-chip" style="background:${PROMO_COL[o.book] || '#5d6e84'}">${esc(o.book)}</span><span class="rp-t">${esc(o.type)}${o.max ? ` <span class="muted">up to ${esc(o.max)}</span>` : ''} <span class="muted rp-s">· ${esc(scope)}</span></span>${o.url ? `<a class="pr-l" href="${esc(o.url)}" target="_blank" rel="noopener">Terms ↗</a>` : ''}${exTxt(o) ? `<span class="pr-x">${esc(exTxt(o))}</span>` : ''}</div>`;
+  let h = `<div class="rpromo"><div class="rp-h"><span class="tag promo">${n ? `${n} promo${n > 1 ? 's' : ''} on this race` : 'Promos at this meeting'}</span><span class="muted">From the public offers list. Check the terms before you bet: many exclude WA.</span><button class="btn sm link" data-act="goto" data-tab="promos">All promos</button></div>`;
+  h += p.here.map(o => row(o, o.races === 'all races' ? 'every race here' : o.races)).join('');
+  h += p.day.map(o => row(o, 'every race today')).join('');
+  if (p.meet.length) h += `<p class="rp-m muted">Also at ${esc(a.race.venue)}, races not listed: ${p.meet.map(o => `${esc(o.book)} ${esc(o.type.toLowerCase())}${o.races === 'selected races' ? ' on selected races' : ''}`).join('; ')}. The terms say which races.</p>`;
+  return h + `</div>`;
 }
 // Every licensed bookie, with today's public offers counted. Bookies without public offers still link to their site,
 // where offers show once you're logged in.
@@ -3322,10 +3396,11 @@ function renderTracks(C) {
       const bk = arr.reduce((s, a) => s + a.rs.filter(r => inBlackbook(r.name)).length, 0);
       const next = open.slice().sort((x, y) => (startMs(x.race) || 0) - (startMs(y.race) || 0) || (x.race.jump ?? 99) - (y.race.jump ?? 99) || x.race.no - y.race.no)[0];
       const nms = next ? startMs(next.race) : NaN;
+      const prs = new Set(); open.forEach(x => { const p = racePromos(x, C); if (p) p.here.forEach(o => prs.add(o)); });
       return `<button class="card mc" data-act="meet" data-slug="${k}">
         <div class="mc-top"><h3>${isFavT(k) ? '<span class="favs">★</span> ' : ''}${esc(r0.venue)}</h3>${r0.state ? `<span class="tag">${esc(r0.state)}</span>` : ''}</div>
         <div class="mc-sub">${esc(r0.track || 'Track condition not listed')} · ${arr.length} races</div>
-        <div class="mc-stats">${bets ? `<span class="tag promo">${bets} bet${bets > 1 ? 's' : ''}</span>` : ''}${bk ? `<span class="tag">★ ${bk}</span>` : ''}<span class="tag">${next ? 'Next R' + next.race.no + (isFinite(nms) ? ' · ' + clockTxt(nms) : '') : 'All run'}</span>${isFinite(nms) ? cdSpan(nms) : ''}${(() => { const b = biasFor(Object.assign({}, arr[arr.length - 1].race, { no: 99 })); return b && (Math.abs(b.inside) >= .2 || Math.abs(b.lead) >= .2) ? `<span class="tag str">${biasTxt(b)}</span>` : ''; })()}</div>
+        <div class="mc-stats">${bets ? `<span class="tag promo">${bets} bet${bets > 1 ? 's' : ''}</span>` : ''}${prs.size ? `<span class="tag prm" title="Bookie offers on races at this meeting">${prs.size} promo${prs.size > 1 ? 's' : ''}</span>` : ''}${bk ? `<span class="tag">★ ${bk}</span>` : ''}<span class="tag">${next ? 'Next R' + next.race.no + (isFinite(nms) ? ' · ' + clockTxt(nms) : '') : 'All run'}</span>${isFinite(nms) ? cdSpan(nms) : ''}${(() => { const b = biasFor(Object.assign({}, arr[arr.length - 1].race, { no: 99 })); return b && (Math.abs(b.inside) >= .2 || Math.abs(b.lead) >= .2) ? `<span class="tag str">${biasTxt(b)}</span>` : ''; })()}</div>
       </button>`;
     }).join('') + `</div>`;
     if (hid.length) h += `<div class="card hidt"><b>Hidden tracks</b><span class="muted" style="font-size:.86rem">left out of Snipes</span>${hid.map(([k, arr]) => `<span class="acts-r"><button class="btn sm link" data-act="meet" data-slug="${k}">${esc(arr[0].race.venue)}</button><button class="btn sm" data-act="thide" data-slug="${k}">Unhide</button></span>`).join('')}</div>`;
@@ -3342,7 +3417,11 @@ function renderTracks(C) {
   const tb = biasFor(Object.assign({}, r0, { no: 99 }));
   if (!a) h += trackGuide(arr, r0);
   else if (tb) h += `<div class="notice"><p><b>Track bias today</b> (${tb.n} races run): inside barriers placed ${tb.aIn} times vs ${tb.eIn.toFixed(1)} expected${tb.eLd > 0.5 ? `; on-pace runners ${tb.aLd} vs ${tb.eLd.toFixed(1)}` : ''}. ${Math.abs(tb.inside) >= .2 || Math.abs(tb.lead) >= .2 ? biasTxt(tb) + ', so the form rating adjusts the races still to come.' : 'No clear bias yet.'}</p></div>`;
-  if (!a) h += `<div class="card meet">${arr.map(raceLine).join('')}</div>`;
+  if (!a) {
+    h += `<div class="card meet">${arr.map(raceLine).join('')}</div>`;
+    const dp = arr.map(x => racePromos(x, C)).find(p => p && p.day.length);
+    if (dp) h += `<p class="rp-day"><span class="muted">On every race today:</span>${dp.day.map(promoChip).join('')}<button class="btn sm link" data-act="goto" data-tab="promos">All promos</button></p>`;
+  }
   else h += raceCard(a);
   $('#v-tracks').innerHTML = h;
 }
@@ -3375,6 +3454,7 @@ function raceLine(a) {
     <span class="pk">${silk(t.name)}<span class="cloth lead">${t.n}</span><b>${esc(t.name)}</b>${(() => { const bp = bestPickOf(a); return bp ? `<span class="tag bestp" title="Best pick: ${esc(bp.name)}">${bp === t ? 'Best pick' : 'Best #' + bp.n}</span>` : ''; })()}${(() => { const v = valueAlt(a); return v ? `<i class="rl-br"></i><span class="tag valp" title="${esc(valueTip(v))}">Value #${v.r.n} ${odds$(v.r.win)}</span>` : ''; })()}</span>
     <span class="n">${odds$(t.win)}</span><span class="n pc muted">${pct(t.p, 0)}</span>
     <span class="bet">${a.closed ? `<span class="muted">${Array.isArray(a.race.result) && a.race.result.length ? 'Result ' + a.race.result.join('-') : 'Run'}</span>` : stake ? `<span class="tag promo">${money(stake)} · ${planned.length} bet${planned.length > 1 ? 's' : ''}</span>` : '<span class="muted">No bet</span>'}</span>
+    ${(() => { const p = racePromos(a); return p && p.here.length ? `<span class="rl-pr">${p.here.map(promoChip).join('')}</span>` : ''; })()}
   </button>`;
 }
 function raceStrip(a) {
@@ -3888,6 +3968,7 @@ function raceCard(a) {
       <div class="ra">${a.closed ? '' : `<button class="btn sm ${PINS.has(r0.id) ? 'pri' : ''}" data-act="pinrace" data-race="${r0.id}">${PINS.has(r0.id) ? '📌 Pinned' : '📌 Pin'}</button>`}<a class="btn sm" href="${esc(r0.url || '#')}" target="_blank" rel="noopener">Sportsbet ↗</a><button class="btn sm" data-act="reset-race" data-race="${r0.id}">Reset prices</button></div>
     </div>
     ${a.closed ? finishLine(a) : ''}
+    ${promoPanel(a)}
     ${pickBox(a)}
     ${raceStrip(a)}
     ${speedMap(a)}
