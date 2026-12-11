@@ -869,6 +869,50 @@ html:not(.noanim) .tp-shim{animation:tpShim 3.2s ease-in-out infinite}
 .tp-rib{position:absolute;top:12px;right:-38px;transform:rotate(35deg);background:#ffc83d;color:#1a1a1a;font-size:.66rem;font-weight:800;letter-spacing:.09em;padding:3px 42px;pointer-events:none;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .tp-tag{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:1px 8px;border-radius:999px;background:#ffc83d;color:#1a1a1a;margin-left:4px;white-space:nowrap;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.tp-shim{animation:none!important}}
+/* Today dashboard */
+.td-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.td-next{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 12%,var(--surface)),var(--surface))}
+.td-ring{width:120px;height:120px;transform:rotate(-90deg);grid-row:1;grid-column:1}
+.td-ring circle{fill:none;stroke:var(--line);stroke-width:9}.td-ring circle.v{stroke:var(--mid);stroke-linecap:round;transition:stroke-dasharray .6s}
+.td-cd{grid-row:1;grid-column:1;justify-self:center;align-self:center}.td-cd .cd{font-size:1.05rem;padding:3px 10px}
+.td-nw{display:grid;gap:3px;min-width:0}.td-nw .k,.td-money .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.td-nw b{font-family:var(--head);font-size:1.7rem;line-height:1.05}.td-nw small{color:var(--muted)}
+.td-money{padding:16px;display:grid;gap:4px;align-content:start}.td-money > b{font-size:2rem;font-weight:600}.td-money .pos{color:var(--pos)}.td-money .neg{color:var(--neg)}.td-money small{color:var(--muted);font-size:.82rem}
+.td-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.td-bar i{display:block;height:100%;background:var(--neg);border-radius:4px}
+.td-warn{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--neg-bg);color:var(--neg);font-weight:700;font-size:.9rem;border:1px solid color-mix(in srgb,var(--neg) 40%,transparent)}
+.td-card{margin-bottom:12px;overflow:hidden}
+.td-al{margin:0;padding:10px 16px 12px 32px;display:grid;gap:6px;font-size:.9rem}
+.td-bias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px;padding:10px 12px 12px}
+.tb{display:grid;gap:3px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid transparent}.tb small{color:var(--muted);font-size:.8rem}
+.tb.on{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--surface))}
+.sig{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--mid) 16%,var(--surface));color:var(--ink);white-space:nowrap;margin-left:4px;cursor:help;border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
+.tb .sig{margin:4px 0 0;justify-self:start}
+.ticker{overflow:hidden;border-radius:10px;background:var(--navy-2);color:var(--on-navy);margin:0 0 12px;font-size:.84rem;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-t{display:inline-flex;gap:28px;padding:8px 0;animation:tick 70s linear infinite}.tk-i b{color:var(--yellow);margin-right:4px}
+html.noanim .tk-t{animation:none}@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}}
+.tl{overflow-x:auto;padding:8px 12px 14px}.tl-in{position:relative;height:96px;min-width:760px}
+.tl-r{position:absolute;top:44px;width:2px;height:12px;background:var(--line);transform:translateX(-1px)}.tl-r.done{background:var(--muted)}
+.tl-h{position:absolute;top:62px;font-size:.7rem;color:var(--muted);transform:translateX(-50%)}
+.tl-now{position:absolute;top:30px;bottom:24px;width:2px;background:var(--neg);box-shadow:0 0 8px var(--neg)}
+.tl-m{position:absolute;top:6px;transform:translateX(-50%);border:0;border-radius:999px;padding:3px 8px;font-size:.72rem;font-weight:700;cursor:pointer;background:var(--surface-2);color:var(--ink);box-shadow:0 0 0 1px var(--line);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-m::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:inherit}
+.tl-m.now{background:var(--pos);color:#fff}.tl-m.wait{background:var(--blue);color:#fff}.tl-m.tp{background:#ffc83d;color:#1a1a1a;box-shadow:0 0 12px rgba(255,200,61,.7)}.tl-m.done{opacity:.55}
+.rv-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.rv-c{display:grid;gap:3px;padding:12px;border-radius:12px;background:var(--surface-2);align-content:start}.rv-c .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv-c > b{font-size:1.6rem;font-weight:600}.rv-c small{font-size:.82rem;color:var(--muted)}.rv-c .pos{color:var(--pos)}.rv-c .neg{color:var(--neg)}
+.tpk{border-color:color-mix(in srgb,#ffc83d 60%,transparent)!important;background:color-mix(in srgb,#ffc83d 10%,var(--surface))!important}
+.acc{width:100%;max-width:640px;display:block;margin:6px auto 12px;padding:0 12px}.acc .pr{fill:var(--line)}.acc .aw{fill:var(--mid)}.acc text{font-size:9px;fill:var(--muted)}.acc text.v{fill:var(--ink);font-weight:700}
+.plc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;padding:12px}
+.plc-m b{font-size:.9rem}.plc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:6px}
+.plc-g i{aspect-ratio:1;display:grid;place-items:center;font-size:.66rem;font-style:normal;border-radius:5px;background:var(--surface-2);color:var(--muted)}
+.plc-g i.up{background:color-mix(in srgb,var(--pos) calc(var(--a) * 100%),var(--surface-2));color:#fff;font-weight:700}.plc-g i.dn{background:color-mix(in srgb,var(--neg) calc(var(--a) * 100%),var(--surface-2));color:#fff;font-weight:700}
+.plc-f{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 14px 14px;font-size:.86rem}.plc-f .pos{color:var(--pos)}.plc-f .neg{color:var(--neg)}
+.burst{position:fixed;left:50%;top:38%;width:0;height:0;z-index:9999;pointer-events:none}
+.burst i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffc83d;box-shadow:0 0 10px #ffc83d;animation:burst 1.2s cubic-bezier(.2,.7,.3,1) both}
+.burst i:nth-child(3n){background:#fff3b0}.burst i:nth-child(4n){background:#ff9a3d;width:6px;height:6px}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}80%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+@media (max-width:700px){.td-hero{grid-template-columns:1fr}.td-next{grid-template-columns:92px minmax(0,1fr)}.td-ring{width:92px;height:92px}.rv-g{grid-template-columns:1fr}}
 .tmg{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;margin-left:4px}
 .tmg.now{background:var(--pos);color:#fff}.tmg.wait{background:var(--blue-bg);color:var(--blue)}
 .prl{font-size:.76rem;color:var(--muted);margin-top:3px}.prl b{font-weight:700}.prl .pos{color:var(--pos)}.prl .neg{color:var(--muted)}
@@ -1481,6 +1525,7 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" data-tab="snipes" id="tab-snipes">Snipes</button>
+      <button class="tab" role="tab" data-tab="today" id="tab-today">Today</button>
       <button class="tab" role="tab" data-tab="tracks" id="tab-tracks">Tracks</button>
       <button class="tab" role="tab" data-tab="picks" id="tab-picks">My picks</button>
       <button class="tab" role="tab" data-tab="edge" id="tab-edge">Edge</button>
@@ -1500,6 +1545,7 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
 
 <main class="wrap">
   <section class="view" id="v-snipes" role="tabpanel"></section>
+  <section class="view" id="v-today" role="tabpanel" hidden></section>
   <section class="view" id="v-picks" role="tabpanel" hidden></section>
   <section class="view" id="v-edge" role="tabpanel" hidden></section>
   <section class="view" id="v-tracks" role="tabpanel" hidden></section>
@@ -1538,6 +1584,7 @@ const TAB_ICON = {
   snipes: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
   tracks: '<ellipse cx="12" cy="12" rx="10" ry="6.5"/><ellipse cx="12" cy="12" rx="5" ry="2"/><path d="M12 5.5v4"/>',
   picks: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  today: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
   edge: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
   promos: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -1551,7 +1598,7 @@ const TAB_ICON = {
 };
 const tabHtml = (k, label, n) => `<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TAB_ICON[k] || ''}</svg><span class="tl">${label}</span>` + (n ? `<span class="cnt">${n}</span>` : '');
 document.querySelectorAll('.tabs .tab[data-tab]').forEach(b => { b.innerHTML = tabHtml(b.dataset.tab, b.textContent.trim()); });
-const TABS = ['snipes', 'tracks', 'picks', 'edge', 'promos', 'calendar', 'places', 'multis', 'blackbook', 'results', 'tracker', 'settings', 'paste'];
+const TABS = ['snipes', 'today', 'tracks', 'picks', 'edge', 'promos', 'calendar', 'places', 'multis', 'blackbook', 'results', 'tracker', 'settings', 'paste'];
 const MIN_EDGE = 0.02;     // a promo bet's own bar (a promo never makes a pick by itself: see setBest)
 const MIN_STRAIGHT = 0.03; // straight bets need 3%: the form edge is less certain
 const MIN_PLACE = 0.05;    // place bets need 5%: place prices carry a bigger margin
@@ -1913,9 +1960,11 @@ function autoSettle() {
       const i = r.result.indexOf(b.n);
       b.result = i === 0 ? 'won' : i === 1 ? 'second' : i === 2 ? 'third' : i === 3 ? 'fourth' : 'unplaced';
     }
+    if (b.result === 'won' && Date.now() - (b.ts || 0) < 3 * 864e5) WINQ.push(b);
     b.auto = true;
     const { id, ...body } = b; Store.put(id, body);
   });
+  if (WINQ.length) { const w = WINQ.splice(0); setTimeout(() => w.slice(0, 3).forEach((b, i) => setTimeout(() => celebrate(b), i * 1700)), 400); }
 }
 
 /* ============================ analysis ============================ */
@@ -3729,6 +3778,170 @@ function pkResults(rows, t) {
   }).join('');
   return h + `</div></div>`;
 }
+/* ============================ RACE-DAY SIGNALS: class drops, speed-map shifts, track bias ============================ */
+const clsTxt = s => { const m = /\b(G(?:roup)?\s?[1-3]|Listed|BM\s?\d{2,3}|RST?\s?\d{2,3}|Rating\s?\d{2,3}|Cl(?:ass|s)?\s?[1-6]|C[1-6]|Mdn|Maiden)\b/i.exec(String(s || '')); return m ? m[1].replace(/\s+/g, '') : ''; };
+// A horse dropping 10+ class points from its last start or the two before it (Listed or BM88 down to BM64, say)
+function classDrop(race, r) {
+  const now = classLvl(race.name); if (now === null) return null;
+  const prev = [];
+  if (r.ls && r.ls.cl) prev.push({ s: r.ls.cl, pl: r.ls.pl });
+  (Array.isArray(r.l3) ? r.l3 : []).forEach(x => (Array.isArray(x) ? x : []).forEach(v => { if (typeof v === 'string' && classLvl(v) !== null && v !== x[1]) prev.push({ s: v, pl: +x[3] || 0 }); }));
+  const top = prev.map(p => Object.assign(p, { lv: classLvl(p.s) })).filter(p => p.lv !== null && p.lv - now >= 10).sort((a, b) => b.lv - a.lv)[0];
+  return top ? { from: clsTxt(top.s) || top.s, to: clsTxt(race.name) || 'this level', won: top.pl === 1, placed: top.pl >= 1 && top.pl <= 3 } : null;
+}
+// Likely leader scratched: the next-fastest early runner should now lead
+function leadShift(race, r) {
+  const raw = Live.raw[race.date] && Live.raw[race.date][race.id]; if (!raw || !Array.isArray(raw.runners)) return null;
+  const sc = new Set((race.scr || []).map(x => parseInt(x))), sp = x => +x.spd || (/^Leader/i.test(x.esp || '') ? 90 : /^Pace/i.test(x.esp || '') ? 70 : 0);
+  const orig = raw.runners.filter(x => x.em !== 'out' && sp(x) > 0).sort((a, b) => sp(b) - sp(a));
+  if (orig.length < 3 || !sc.has(orig[0].n)) return null;
+  const cur = orig.filter(x => !sc.has(x.n));
+  return cur[0] && cur[0].n === r.n ? { gone: orig[0], was: orig.findIndex(x => x.n === r.n) + 1 } : null;
+}
+// Track bias from today's results at a meeting: who has been winning (on-pace, closers, inside gates)
+const BIAS = { key: '', m: {} };
+function trackBias(race) {
+  const k = Object.keys(Live.res).length + '|' + Object.keys(Live.fin).length + '|' + (Live.resAt[race.date] || '') + '|' + (Live.oddsAt[race.date] || '');
+  if (BIAS.key !== k) { BIAS.key = k; BIAS.m = {}; }
+  const id = race.date + '|' + slugify(race.venue); if (BIAS.m[id] !== undefined) return BIAS.m[id];
+  const done = Object.values(Live.cards[race.date] || {}).filter(c => slugify(c.venue) === slugify(race.venue) && c.status === 'closed' && Array.isArray(c.result) && c.result.length);
+  let pace = 0, back = 0, inside = 0, n = 0;
+  done.forEach(c => { const w = (c.runners || []).find(x => x.n === c.result[0]); if (!w) return; n++; const e = String(w.esp || ''); if (/^(Leader|Pace)/i.test(e)) pace++; if (/^(Backmarker|Off Midfield)/i.test(e)) back++; if (w.bar && w.bar <= 4) inside++; });
+  let b = null;
+  if (n >= 3) {
+    const kind = pace / n >= 0.6 ? 'pace' : back / n >= 0.5 ? 'back' : inside / n >= 0.7 ? 'inside' : null;
+    b = { n, pace, back, inside, kind, venue: race.venue, txt: kind === 'pace' ? `Leaders and on-pace won ${pace} of ${n}` : kind === 'back' ? `Backmarkers won ${back} of ${n}` : kind === 'inside' ? `Inside gates (1–4) won ${inside} of ${n}` : `No clear pattern yet (${n} races)` };
+  }
+  BIAS.m[id] = b; return b;
+}
+const biasFits = (b, r) => !!(b && b.kind && (b.kind === 'pace' ? /^(Leader|Pace)/i.test(r.esp || '') : b.kind === 'back' ? /^(Backmarker|Off Midfield)/i.test(r.esp || '') : r.bar && r.bar <= 4));
+function raceDayChips(race, r) {
+  let h = ''; const cd = classDrop(race, r), ls = leadShift(race, r), b = trackBias(race);
+  if (cd) h += `<span class="sig" title="Raced at ${esc(cd.from)} recently${cd.won ? ' and won' : cd.placed ? ' and placed' : ''}">▼ Class drop ${esc(cd.from)} → ${esc(cd.to)}</span>`;
+  if (ls) h += `<span class="sig" title="#${ls.gone.n} ${esc(ls.gone.name)} was the likely leader and is scratched">⚡ Now likely leader${ls.was > 1 ? ' (was ' + ordTxt(ls.was) + ')' : ''}</span>`;
+  if (biasFits(b, r)) h += `<span class="sig" title="${esc(b.venue)} today">◆ Track bias: ${esc(b.txt.toLowerCase())}</span>`;
+  return h;
+}
+
+/* ============================ TODAY: race-day dashboard ============================ */
+const WINQ = [];
+function celebrate(b) {
+  const ret = settle(b).ret; toast(`Winner! ${b.name} returned ${money(ret, 2)}`);
+  if (!animOn()) return;
+  const box = document.createElement('div'); box.className = 'burst'; box.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 22; i++) { const sp = document.createElement('i'), a = (i / 22) * Math.PI * 2, d = 70 + Math.random() * 90; sp.style.setProperty('--x', Math.cos(a) * d + 'px'); sp.style.setProperty('--y', Math.sin(a) * d + 'px'); sp.style.animationDelay = (Math.random() * 120) + 'ms'; box.appendChild(sp); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1600);
+}
+const betDate = b => String(b.raceId || '').slice(0, 10) || perthDay(b.ts);
+function weekStats(from, to) {
+  const bs = S.bets.filter(b => b.result !== 'pending' && b.result !== 'scratched' && betDate(b) >= from && betDate(b) <= to);
+  const st = bs.reduce((a, b) => { const x = settle(b); a.staked += x.staked; a.ret += x.ret; a.bonus += x.bonus; if (x.ret > 0) a.w++; if (b.type === 'bonus') a.bon += x.ret; if (b.type === 'bb' || b.promoBack) a.promo += x.bonus + (b.refund === 'cash' && b.result !== 'won' ? x.ret : 0); return a; }, { staked: 0, ret: 0, bonus: 0, w: 0, bon: 0, promo: 0 });
+  const pl = st.ret - st.staked, best = bs.filter(b => settle(b).ret > 0).sort((x, y) => (settle(y).ret - settle(y).staked) - (settle(x).ret - settle(x).staked))[0];
+  // what worked and what leaked this week, by the same groups the Edge tab uses
+  const g = {}, byId = new Map(poolRaces().map(c => [c.id, c]));
+  bs.forEach(b => { const c = byId.get(b.raceId); const r = c && (c.runners || []).find(x => x.n === b.n); if (!r) return; const x = settle(b), f = fieldOf(c);
+    Object.entries(edgeFeats(c, r, f.length ? f : [r], b.odds)).forEach(([dim, val]) => { if (!val || dim === 'trainer' || dim === 'jockey') return; const k = (g[val] = g[val] || { val, n: 0, pl: 0, w: 0 }); k.n++; k.pl += x.ret - x.staked; if (x.ret > 0) k.w++; }); });
+  const gs = Object.values(g).filter(x => x.n >= 3);
+  return { n: bs.length, ...st, pl, best, good: gs.filter(x => x.pl > 0).sort((a, b) => b.pl - a.pl)[0], bad: gs.filter(x => x.pl < 0).sort((a, b) => a.pl - b.pl)[0] };
+}
+function reviewHtml() {
+  const t = new Date(perthToday() + 'T12:00:00'), mon = addDays(t, -((t.getDay() + 6) % 7)), lmon = addDays(mon, -7);
+  const W = weekStats(isoDay(mon), perthToday()), L = weekStats(isoDay(lmon), isoDay(addDays(mon, -1))), sunday = t.getDay() === 0 || t.getDay() === 1;
+  const col = (title, x) => `<div class="rv-c"><span class="k">${title}</span>${x.n ? `<b class="num ${x.pl >= 0 ? 'pos' : 'neg'}">${sgnMoney(x.pl, 2)}</b><small>${x.n} bets · ${x.w} paid · staked ${money(x.staked)}</small>
+    ${x.best ? `<small>Best: ${esc(x.best.name)} ${sgnMoney(settle(x.best).ret - settle(x.best).staked, 2)}</small>` : ''}${x.bon ? `<small>Bonus bets won ${money(x.bon, 2)}</small>` : ''}${x.promo ? `<small>Promo refunds ${money(x.promo, 2)}</small>` : ''}
+    ${x.good ? `<small class="pos">Worked: ${esc(x.good.val)} (${x.good.w}/${x.good.n}, ${sgnMoney(x.good.pl)})</small>` : ''}${x.bad ? `<small class="neg">Leaked: ${esc(x.bad.val)} (${x.bad.w}/${x.bad.n}, ${sgnMoney(x.bad.pl)})</small>` : ''}` : '<small>No settled bets</small>'}</div>`;
+  return `<div class="card td-card rv"><div class="pks-h"><h3>${sunday ? 'Sunday review' : 'Week so far'}</h3><span class="muted">Monday to Sunday</span></div><div class="rv-g">${col('This week', W)}${col('Last week', L)}</div></div>`;
+}
+function tickerHtml(C) {
+  const done = C.list.filter(a => a.race.status === 'closed' && Array.isArray(a.race.result) && a.race.result.length).sort((x, y) => (startMs(y.race) || 0) - (startMs(x.race) || 0)).slice(0, 14);
+  if (!done.length) return '';
+  const item = a => { const f = Array.isArray(a.race.fin) ? a.race.fin : null; return `<span class="tk-i"><b>${esc(a.race.venue)} R${a.race.no}</b> ${a.race.result.slice(0, 3).map((n, i) => { const r = (a.race.runners || []).find(x => x.n === n), fx = f && f.find(x => x[0] === n), px = fx && fx[3] > 1 ? +fx[3] : r && r.win; return `${['1st', '2nd', '3rd'][i]} #${n}${r ? ' ' + esc(r.name) : ''}${px ? ' ' + odds$(px) : ''}`; }).join(' · ')}</span>`; };
+  const items = done.map(item).join('');
+  return `<div class="ticker" aria-label="Latest results"><div class="tk-t">${items}${items}</div></div>`;
+}
+function timelineHtml(C, picks) {
+  const races = C.list.filter(a => isFinite(startMs(a.race))); if (!races.length) return '';
+  const t0 = Math.min(...races.map(a => startMs(a.race))) - 15 * 60000, t1 = Math.max(...races.map(a => startMs(a.race))) + 15 * 60000, span = t1 - t0, x = ms => ((ms - t0) / span * 100).toFixed(2) + '%';
+  const now = Date.now(), hrs = []; for (let h = Math.ceil(t0 / 3600000) * 3600000; h < t1; h += 3600000) hrs.push(h);
+  const marks = picks.map(o => { const tg = timingTag(o.race, o.r), k = /tmg wait/.test(tg) ? 'wait' : /tmg now/.test(tg) ? 'now' : '', tp = o.a && topPickOf(o.a) === o.r.n;
+    return `<button class="tl-m ${k} ${tp ? 'tp' : ''} ${o.done ? 'done' : ''}" style="left:${x(o.ms)}" data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}" title="${esc(o.it.name)} · ${esc(o.it.venue)} R${o.it.no} ${clockTxt(o.ms)}${k ? ' · ' + (k === 'wait' ? 'wait for the price' : 'bet now') : ''}"><span>${esc(o.it.name.split(' ')[0])}</span></button>`; }).join('');
+  return `<div class="card td-card"><div class="pks-h"><h3>Day timeline</h3><span class="muted">your picks · green bet now · blue wait · gold top pick</span></div>
+    <div class="tl"><div class="tl-in">${races.map(a => `<i class="tl-r ${a.closed ? 'done' : ''}" style="left:${x(startMs(a.race))}" title="${esc(a.race.venue)} R${a.race.no} ${clockTxt(startMs(a.race))}"></i>`).join('')}
+      ${hrs.map(h => `<span class="tl-h" style="left:${x(h)}">${clockTxt(h).replace(':00', '')}</span>`).join('')}${now > t0 && now < t1 ? `<span class="tl-now" style="left:${x(now)}"></span>` : ''}${marks}</div></div></div>`;
+}
+function renderToday(C) {
+  loadClosed();
+  const st = S.settings, d = currentDate(), t = perthToday(), now = Date.now();
+  const rows = pickRows().filter(o => o.it.date === d && isFinite(o.ms));
+  rows.forEach(o => { if (o.race && o.r) o.a = o.a || (o.race.status !== 'closed' ? analyseCached(o.race) : null); });
+  const nextP = rows.filter(o => o.live && o.ms > now).sort((x, y) => x.ms - y.ms)[0];
+  const nextR = C.list.filter(a => !a.closed && startMs(a.race) > now).sort((x, y) => startMs(x.race) - startMs(y.race))[0];
+  // today's money: settled bets on this race day, open stakes, the stop-loss and the 1-4pm window
+  const bets = S.bets.filter(b => betDate(b) === d), settled = bets.filter(b => b.result !== 'pending');
+  const pl = settled.reduce((a, b) => { const x = settle(b); return a + x.ret - x.staked; }, 0), open = bets.filter(b => b.result === 'pending').reduce((a, b) => a + (b.type === 'bonus' ? 0 : +b.stake || 0), 0);
+  const stop = +st.stopLoss || 0, hr = b => perthHr(b.ts), mid = bets.filter(b => hr(b) >= 13 && hr(b) < 16).length, E = edgeBuild(), mw = E.P['time|Races 1–4pm'];
+  let h = dayBar() + tickerHtml(C) + `<div class="head-row"><h2>${esc(dayLabel(d) === dateTxt(d) ? dateTxt(d) : dayLabel(d) + ' · ' + dateTxt(d))}</h2><p>Your race day on one screen: next up, top picks, money, track patterns and alerts.</p></div>`;
+  if (stop > 0 && pl <= -stop) h += `<div class="td-warn stop">Stop-loss hit: down ${money(-pl, 2)} today against your ${money(stop)} limit. Done for the day.</div>`;
+  if (d === t && mid >= 2 && mw && mw.pl < 0) h += `<div class="td-warn">You're ${mid} bets into 1–4pm. That window is ${mw.w}/${mw.n} for you, ${sgnMoney(mw.pl)}. Slow down or stop here.</div>`;
+  // hero: countdown to your next pick (or the next race) + today's money
+  const nx = nextP ? { ms: nextP.ms, name: '#' + nextP.it.n + ' ' + nextP.it.name, sub: nextP.it.venue + ' R' + nextP.it.no, px: nextP.now, tag: timingTag(nextP.race, nextP.r), race: nextP.it.raceId } : nextR ? { ms: startMs(nextR.race), name: nextR.race.venue + ' R' + nextR.race.no, sub: 'next race (no pick in it)', px: null, tag: '', race: nextR.race.id } : null;
+  const frac = nx ? clamp(1 - (nx.ms - now) / 3600000, 0, 1) : 0;
+  h += `<div class="td-hero">`;
+  h += nx ? `<button class="card td-next" data-act="goraceday" data-race="${esc(nx.race)}" data-date="${d}"><svg class="td-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" style="stroke-dasharray:${(frac * 326.7).toFixed(1)} 326.7"/></svg><span class="td-cd">${cdSpan(nx.ms)}</span>
+      <span class="td-nw"><span class="k">${nextP ? 'Your next pick' : 'Next race'}</span><b>${esc(nx.name)}</b><small>${esc(nx.sub)} · ${clockTxt(nx.ms)}${nx.px ? ' · ' + odds$(nx.px) : ''}</small>${nx.tag}</span></button>` : `<div class="card td-next"><span class="td-nw"><b>No races left on this day</b><small>Pick another day above.</small></span></div>`;
+  h += `<div class="card td-money"><span class="k">Today's money</span><b class="num ${pl > 0 ? 'pos' : pl < 0 ? 'neg' : ''}">${settled.length ? sgnMoney(pl, 2) : '$0'}</b><small>${settled.length} settled · ${bets.length - settled.length} running${open ? ' (' + money(open, 2) + ' on)' : ''}</small>
+      ${stop > 0 ? `<div class="td-bar"><i style="width:${clamp(-pl / stop * 100, 0, 100)}%"></i></div><small>${pl < 0 ? money(-pl, 2) + ' of your ' + money(stop) + ' stop-loss used' : 'Stop-loss ' + money(stop) + ' a day'}</small>` : `<small>No daily stop-loss set. <button class="btn sm link" data-act="goto" data-tab="settings">Set one</button></small>`}
+      <small>Bankroll ${money(st.bankroll)} · stake plan in Snipes</small></div></div>`;
+  // top picks today
+  const tps = []; C.list.forEach(a => { const n = topPickOf(a); if (n) { const r = a.act.find(x => x.n === n); if (r) tps.push({ a, r }); } });
+  h += `<div class="card td-card"><div class="pks-h"><h3>Top picks</h3><span class="muted">value + Edge 70+ + 20% chance + no leaks</span></div>${tps.length ? `<div class="pkl">${tps.sort((x, y) => startMs(x.a.race) - startMs(y.a.race)).map(({ a, r }) => `<button class="bp-r tpk" data-act="gorace" data-race="${esc(a.race.id)}">${silkPic(r)}<span class="who"><b>#${r.n} ${esc(r.name)} <span class="tp-tag">★ TOP PICK</span></b><small>${esc(a.race.venue)} R${a.race.no} · ${clockTxt(startMs(a.race))} · ${pct(r.p, 0)} win · value ${evTxt(r.p * r.win - 1)} ${timingTag(a.race, r)}</small></span><span class="v num">${odds$(r.win)}</span></button>`).join('')}</div>` : `<p class="pk-foot" style="padding-top:10px">None on this day yet. They're meant to be rare: prices refresh about 8am and before each race, so check back.</p>`}</div>`;
+  // alerts: price alerts hit, leader scratched, class drops among the best fits
+  const al = [];
+  rows.forEach(o => { if (o.it.alertPx > 1 && o.now >= o.it.alertPx && o.live) al.push(`<b>${esc(o.it.name)}</b> hit your ${odds$(o.it.alertPx)} alert (now ${odds$(o.now)}), ${esc(o.it.venue)} R${o.it.no}`); });
+  C.list.forEach(a => { if (a.closed || jumped(a.race)) return; a.act.forEach(r => { const ls = leadShift(a.race, r); if (ls) al.push(`<b>${esc(r.name)}</b> is now the likely leader in ${esc(a.race.venue)} R${a.race.no} (${esc(ls.gone.name)} scratched)`);
+    const cd = r.win >= 1.7 && r.win <= 8 && classDrop(a.race, r); if (cd && (cd.won || cd.placed)) al.push(`<b>${esc(r.name)}</b> drops from ${esc(cd.from)} to ${esc(cd.to)} after ${cd.won ? 'winning' : 'placing'} at that level, ${esc(a.race.venue)} R${a.race.no} ${odds$(r.win)}`); }); });
+  h += `<div class="card td-card"><div class="pks-h"><h3>Alerts</h3><span class="muted">${al.length} today</span></div>${al.length ? `<ul class="td-al">${al.slice(0, 12).map(x => `<li>${x}</li>`).join('')}</ul>${al.length > 12 ? `<p class="pk-foot">+${al.length - 12} more</p>` : ''}` : '<p class="pk-foot" style="padding-top:10px">Nothing yet: price alerts, leaders scratched and class droppers show here.</p>'}</div>`;
+  // track bias per meeting
+  const meets = [...new Map(C.list.map(a => [slugify(a.race.venue), a.race])).values()];
+  const bs = meets.map(r => ({ r, b: trackBias(r) }));
+  h += `<div class="card td-card"><div class="pks-h"><h3>Track bias</h3><span class="muted">from today's results, after 3 races</span></div><div class="td-bias">${bs.map(({ r, b }) => `<div class="tb ${b && b.kind ? 'on' : ''}"><b>${esc(r.venue)}</b><small>${b ? esc(b.txt) : 'Waiting for 3 results'}</small>${b && b.kind ? `<span class="sig">Scores lifted for ${b.kind === 'pace' ? 'leaders and on-pace runners' : b.kind === 'back' ? 'backmarkers' : 'inside gates'}</span>` : ''}</div>`).join('')}</div></div>`;
+  h += timelineHtml(C, rows) + reviewHtml();
+  $('#v-today').innerHTML = h;
+}
+
+/* ============================ ACCURACY + P&L CALENDAR ============================ */
+const ACC = { key: '', rows: null };
+function accuracyHtml() {
+  const closed = poolRaces().filter(c => c.status === 'closed' && Array.isArray(c.result) && c.result.length);
+  if (closed.length < 30) return '';
+  if (ACC.key !== String(closed.length)) {
+    const B = [[0, .05], [.05, .1], [.1, .2], [.2, .3], [.3, .45], [.45, 1.01]].map(([lo, hi]) => ({ lo, hi, n: 0, w: 0, p: 0 }));
+    closed.forEach(c => { let a; try { a = analyseCached(c); } catch (e) { return; } a.act.forEach(r => { if (!(r.p > 0)) return; const b = B.find(x => r.p >= x.lo && r.p < x.hi); if (!b) return; b.n++; b.p += r.p; if (c.result[0] === r.n) b.w++; }); });
+    ACC.key = String(closed.length); ACC.rows = B;
+  }
+  const W = 300, H = 160, rows = ACC.rows.filter(b => b.n), mx = Math.max(0.5, ...rows.map(b => Math.max(b.p / b.n, b.w / b.n)));
+  const bw = W / rows.length;
+  return `<div class="card td-card"><div class="pks-h"><h3>How accurate is the app?</h3><span class="muted">${closed.length} finished races</span></div>
+    <p class="pk-foot" style="padding-top:8px">Grey is the chance the app gave, gold is how often those horses actually won. Gold above grey: the app is too cautious there. Below: too confident.</p>
+    <svg class="acc" viewBox="0 0 ${W} ${H + 34}" role="img" aria-label="Predicted against actual win rate by chance band">${rows.map((b, i) => { const pp = b.p / b.n, aw = b.w / b.n, x = i * bw + 6, hp = pp / mx * H, ha = aw / mx * H;
+      return `<rect class="pr" x="${x}" y="${H - hp}" width="${bw / 2 - 6}" height="${hp}"/><rect class="aw" x="${x + bw / 2 - 4}" y="${H - ha}" width="${bw / 2 - 6}" height="${ha}"><title>${Math.round(b.lo * 100)}–${Math.round(Math.min(1, b.hi) * 100)}%: said ${Math.round(pp * 100)}%, won ${Math.round(aw * 100)}% (${b.w}/${b.n})</title></rect><text x="${x + bw / 2 - 6}" y="${H + 14}" text-anchor="middle">${Math.round(b.lo * 100)}–${Math.round(Math.min(1, b.hi) * 100)}%</text><text class="v" x="${x + bw / 2 - 6}" y="${H + 28}" text-anchor="middle">${Math.round(aw * 100)}% won</text>`; }).join('')}</svg></div>`;
+}
+function plCalHtml() {
+  const days = {}; S.bets.forEach(b => { if (b.result === 'pending' || b.result === 'scratched') return; const d = betDate(b), x = settle(b); days[d] = (days[d] || 0) + x.ret - x.staked; });
+  const ds = Object.keys(days).sort(); if (!ds.length) return '';
+  const months = [...new Set(ds.map(d => d.slice(0, 7)))].slice(-3), mx = Math.max(10, ...Object.values(days).map(Math.abs));
+  // streaks, weekday and time of day
+  let cur = 0; for (let i = ds.length - 1; i >= 0; i--) { const s0 = Math.sign(days[ds[i]]); if (!s0) continue; if (!cur) cur = s0; else if (s0 !== Math.sign(cur)) break; else cur += s0; }
+  const wd = {}; ds.forEach(d => { const k = new Date(d + 'T12:00:00').toLocaleDateString('en-AU', { weekday: 'long' }); wd[k] = (wd[k] || 0) + days[d]; });
+  const wds = Object.entries(wd).sort((a, b) => b[1] - a[1]);
+  const tb = Object.values(edgeBuild().P).filter(x => x.dim === 'time' && x.n >= 3).sort((a, b) => a.pl - b.pl);
+  const cell = d => { const v = days[d], a = v === undefined ? 0 : Math.min(1, Math.abs(v) / mx); return `<i class="${v === undefined ? '' : v >= 0 ? 'up' : 'dn'}" style="--a:${(0.25 + a * 0.75).toFixed(2)}" title="${esc(dateTxt(d))}${v === undefined ? '' : ': ' + sgnMoney(v, 2)}">${+d.slice(8)}</i>`; };
+  return `<div class="card td-card"><div class="pks-h"><h3>Profit calendar</h3><span class="muted">${cur > 0 ? cur + ' winning day' + (cur > 1 ? 's' : '') + ' in a row' : cur < 0 ? -cur + ' losing day' + (cur < -1 ? 's' : '') + ' in a row' : ''}</span></div>
+    <div class="plc">${months.map(m => { const f = new Date(m + '-01T12:00:00'), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), lead = (f.getDay() + 6) % 7;
+      return `<div class="plc-m"><b>${f.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</b><div class="plc-g">${'<span></span>'.repeat(lead)}${Array.from({ length: n }, (_, i) => cell(m + '-' + String(i + 1).padStart(2, '0'))).join('')}</div></div>`; }).join('')}</div>
+    <div class="plc-f">${wds.length ? `<span>Best weekday: <b class="pos">${esc(wds[0][0])} ${sgnMoney(wds[0][1])}</b></span>${wds.length > 1 ? `<span>Worst: <b class="neg">${esc(wds[wds.length - 1][0])} ${sgnMoney(wds[wds.length - 1][1])}</b></span>` : ''}` : ''}${tb.length ? `<span>Worst time: <b class="neg">${esc(tb[0].val.replace('Races ', ''))} ${sgnMoney(tb[0].pl)}</b></span><span>Best time: <b class="pos">${esc(tb[tb.length - 1].val.replace('Races ', ''))} ${sgnMoney(tb[tb.length - 1].pl)}</b></span>` : ''}</div></div>`;
+}
+
 /* ============================ EDGE FINDER ============================ */
 // Scores the day's runners against the bets you've won on (your Tracker) and what has worked across every finished race in the app.
 const EDGE = { key: '', P: {}, used: 0, Q: {}, qroi: 0, qn: 0, H: {}, races: 0 };
@@ -3787,6 +4000,9 @@ function edgeScore(E, a, r) {
     const c = clamp((x.pl / x.n - E.qroi) * (x.n / (x.n + 150)) * 25, -8, 8); all += c;
     if (Math.abs(c) >= 2.5) why.push({ c, t: `${k.split('|')[1]}: ${Math.round(100 * x.w / x.n)}% win, all races` });
   });
+  const tb = trackBias(a.race); if (biasFits(tb, r)) { all += 6; why.push({ c: 6, t: `Track bias today: ${tb.txt.toLowerCase()}` }); }
+  const cdx = classDrop(a.race, r); if (cdx) { all += 4; why.push({ c: 4, t: `Class drop ${cdx.from} → ${cdx.to}` }); }
+  if (leadShift(a.race, r)) { all += 4; why.push({ c: 4, t: 'Now the likely leader' }); }
   const ev = r.p > 0 && r.win > 1 ? r.p * r.win - 1 : null;
   if (ev !== null) { mdl = clamp(ev * 60, -10, 15); if (ev >= 0.05) why.push({ c: mdl, t: `Value ${evTxt(ev)}` }); else if (ev <= -0.15) why.push({ c: mdl, t: `Price looks short (${evTxt(ev)})` }); }
   // your record counts most, then every finished race, then the app's price check; each is squashed so no one source runs away
@@ -4593,7 +4809,7 @@ function runnerRow(a, r0) {
   const isBest = live && bestPickOf(a) === r, cx = live ? chanceCls(r.p) : '', tp = live && topPickOf(a) === r.n;
   return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}${tp ? ' toppick' : ''}">${tp ? '<span class="tp-shim" aria-hidden="true"></span><span class="tp-rib" aria-hidden="true">TOP PICK</span>' : ''}
     <div class="c-s">${silk(r.name)}</div>
-    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${live ? edgeMini(a, r) + leakChip(a.race, r) : ''}${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
+    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${live ? edgeMini(a, r) + leakChip(a.race, r) + raceDayChips(a.race, r) : ''}${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
       <div class="l2">${r.wt ? 'W: ' + r.wt + 'kg · ' : ''}${r.form ? 'F: <span class="num">' + esc(r.form) + '</span>' : ''}</div>${!r.scr && r.win > 1 ? (() => { const op = (r.flucs && r.flucs[0]) || r.win, ch = (r.win - op) / op; return `<div class="opn"><span>Open <b>${odds$(op)}</b></span><span class="ar">→</span><span>Now <b>${odds$(r.win)}</b></span>${Math.abs(ch) >= 0.005 ? `<span class="mvp ${ch < 0 ? 'in' : 'out'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : '<span class="mvp">no move</span>'}${(() => { const fl = r.flucs || []; const lst = fl.length ? fl[fl.length - 1] : 0; if (!(lst > 1) || Math.abs(r.win - lst) / lst < 0.005) return ''; const c = (r.win - lst) / lst; return `<span class="mvp ${c < 0 ? 'in' : 'out'}" title="Since the last price change">${c < 0 ? '▼' : '▲'} ${Math.abs(c * 100).toFixed(0)}% latest</span>`; })()}</div>`; })() : ''}<div class="l2">${sub}</div>${clsLine(a.race, r)}${noteLine(key)}
       ${live && r.fi && r.fi.chips.length ? `<div class="chips">${r.fi.chips.slice(0, 5).map(c => `<span class="chip ${c[1]}">${esc(c[0])}</span>`).join('')}</div>` : ''}${live ? promoLine(a, r) : ''}</div>
     <div class="c-o odds2">
@@ -5057,6 +5273,7 @@ function renderResults(C) {
   let h = myResultsHtml();
   h += `<div class="card panel"><div class="ph"><h3>The app's own picks</h3><button class="btn sm" data-act="resmodel" aria-expanded="${!!S.resModel}">${S.resModel ? 'Hide' : 'Show'}</button></div><p class="muted" style="margin:4px 0 0;font-size:.86rem">How every pick the app made would have done at $1 a bet, and the race-type filter (Bet, Half or Skip) that tunes your staking plan.</p></div>`;
   if (S.resModel) h += modelResultsHtml(C);
+  h += accuracyHtml();
   $('#v-results').innerHTML = h;
 }
 function modelResultsHtml(C) {
@@ -5610,6 +5827,7 @@ function renderTracker() {
   const days = {}; [...bets].reverse().forEach(b => (days[perthDay(b.ts)] = days[perthDay(b.ts)] || []).push(b));
   h += Object.entries(days).map(([d, bs]) => { const p = bs.reduce((x, b) => x + plOfBet(b), 0), pend = bs.filter(b => b.result === 'pending').length;
     return `<div class="card"><div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding-bottom:4px"><h3 style="margin:0">${esc(dateTxt(d))}</h3><span>${bs.length} bets${pend ? ' · ' + pend + ' pending' : ''} · <b class="${p >= 0 ? 'pos' : 'neg'}">${p >= 0 ? '+' : ''}${money(p, 2)}</b></span></div>${bs.map(betRow).join('')}</div>`; }).join('') || '<p class="muted">No bets match these filters.</p>';
+  h += plCalHtml() + reviewHtml();
   $('#v-tracker').innerHTML = h;
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-act="tk"],[data-act="tkadd"],[data-act="tkq"],[data-act="tkins"],[data-act="tkcsv"],[data-act="tkpromo"],[data-act="tkmon"]'); if (!t) return;
@@ -5852,6 +6070,7 @@ function renderAll2() {
   if (S.emptyDay && (S.tab === 'snipes' || S.tab === 'tracks')) { if (Live.days.some(x => x.date === S.emptyDay)) S.emptyDay = null; else { $('#v-' + S.tab).innerHTML = emptyDayHtml(S.emptyDay); return; } }
   if (S.tab === 'snipes') renderSnipes(C);
   if (S.tab === 'picks') renderPicks(C);
+  if (S.tab === 'today') renderToday(C);
   if (S.tab === 'edge') renderEdge(C);
   if (S.tab === 'tracks') renderTracks(C);
   if (S.tab === 'promos') renderPromos(C);
