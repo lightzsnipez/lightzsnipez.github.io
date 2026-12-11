@@ -891,13 +891,13 @@ html:not(.noanim) .tp-shim{animation:tpShim 3.2s ease-in-out infinite}
 .tk-t{display:inline-flex;gap:28px;padding:8px 0;animation:tick 70s linear infinite}.tk-i b{color:var(--yellow);margin-right:4px}
 html.noanim .tk-t{animation:none}@keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tk-t{animation:none}}
-.tl{overflow-x:auto;padding:8px 12px 14px}.tl-in{position:relative;height:96px;min-width:760px}
-.tl-r{position:absolute;top:44px;width:2px;height:12px;background:var(--line);transform:translateX(-1px)}.tl-r.done{background:var(--muted)}
-.tl-h{position:absolute;top:62px;font-size:.7rem;color:var(--muted);transform:translateX(-50%)}
-.tl-now{position:absolute;top:30px;bottom:24px;width:2px;background:var(--neg);box-shadow:0 0 8px var(--neg)}
-.tl-m{position:absolute;top:6px;transform:translateX(-50%);border:0;border-radius:999px;padding:3px 8px;font-size:.72rem;font-weight:700;cursor:pointer;background:var(--surface-2);color:var(--ink);box-shadow:0 0 0 1px var(--line);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl-m::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:inherit}
-.tl-m.now{background:var(--pos);color:#fff}.tl-m.wait{background:var(--blue);color:#fff}.tl-m.tp{background:#ffc83d;color:#1a1a1a;box-shadow:0 0 12px rgba(255,200,61,.7)}.tl-m.done{opacity:.55}
+.dtl{overflow-x:auto;padding:8px 12px 14px}.dtl-in{position:relative;height:96px;min-width:760px}
+.dtl-r{position:absolute;top:44px;width:2px;height:12px;background:var(--line);transform:translateX(-1px)}.dtl-r.done{background:var(--muted)}
+.dtl-h{position:absolute;top:62px;font-size:.7rem;color:var(--muted);transform:translateX(-50%)}
+.dtl-now{position:absolute;top:30px;bottom:24px;width:2px;background:var(--neg);box-shadow:0 0 8px var(--neg)}
+.dtl-m{position:absolute;top:6px;transform:translateX(-50%);border:0;border-radius:999px;padding:3px 8px;font-size:.72rem;font-weight:700;cursor:pointer;background:var(--surface-2);color:var(--ink);box-shadow:0 0 0 1px var(--line);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtl-m::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:inherit}
+.dtl-m.now{background:var(--pos);color:#fff}.dtl-m.wait{background:var(--blue);color:#fff}.dtl-m.tp{background:#ffc83d;color:#1a1a1a;box-shadow:0 0 12px rgba(255,200,61,.7)}.dtl-m.done{opacity:.55}
 .rv-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
 .rv-c{display:grid;gap:3px;padding:12px;border-radius:12px;background:var(--surface-2);align-content:start}.rv-c .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .rv-c > b{font-size:1.6rem;font-weight:600}.rv-c small{font-size:.82rem;color:var(--muted)}.rv-c .pos{color:var(--pos)}.rv-c .neg{color:var(--neg)}
@@ -3864,10 +3864,10 @@ function timelineHtml(C, picks) {
   const t0 = Math.min(...races.map(a => startMs(a.race))) - 15 * 60000, t1 = Math.max(...races.map(a => startMs(a.race))) + 15 * 60000, span = t1 - t0, x = ms => ((ms - t0) / span * 100).toFixed(2) + '%';
   const now = Date.now(), hrs = []; for (let h = Math.ceil(t0 / 3600000) * 3600000; h < t1; h += 3600000) hrs.push(h);
   const marks = picks.map(o => { const tg = timingTag(o.race, o.r), k = /tmg wait/.test(tg) ? 'wait' : /tmg now/.test(tg) ? 'now' : '', tp = o.a && topPickOf(o.a) === o.r.n;
-    return `<button class="tl-m ${k} ${tp ? 'tp' : ''} ${o.done ? 'done' : ''}" style="left:${x(o.ms)}" data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}" title="${esc(o.it.name)} · ${esc(o.it.venue)} R${o.it.no} ${clockTxt(o.ms)}${k ? ' · ' + (k === 'wait' ? 'wait for the price' : 'bet now') : ''}"><span>${esc(o.it.name.split(' ')[0])}</span></button>`; }).join('');
+    return `<button class="dtl-m ${k} ${tp ? 'tp' : ''} ${o.done ? 'done' : ''}" style="left:${x(o.ms)}" data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}" title="${esc(o.it.name)} · ${esc(o.it.venue)} R${o.it.no} ${clockTxt(o.ms)}${k ? ' · ' + (k === 'wait' ? 'wait for the price' : 'bet now') : ''}"><span>${esc(o.it.name.split(' ')[0])}</span></button>`; }).join('');
   return `<div class="card td-card"><div class="pks-h"><h3>Day timeline</h3><span class="muted">your picks · green bet now · blue wait · gold top pick</span></div>
-    <div class="tl"><div class="tl-in">${races.map(a => `<i class="tl-r ${a.closed ? 'done' : ''}" style="left:${x(startMs(a.race))}" title="${esc(a.race.venue)} R${a.race.no} ${clockTxt(startMs(a.race))}"></i>`).join('')}
-      ${hrs.map(h => `<span class="tl-h" style="left:${x(h)}">${clockTxt(h).replace(':00', '')}</span>`).join('')}${now > t0 && now < t1 ? `<span class="tl-now" style="left:${x(now)}"></span>` : ''}${marks}</div></div></div>`;
+    <div class="dtl"><div class="dtl-in">${races.map(a => `<i class="dtl-r ${a.closed ? 'done' : ''}" style="left:${x(startMs(a.race))}" title="${esc(a.race.venue)} R${a.race.no} ${clockTxt(startMs(a.race))}"></i>`).join('')}
+      ${hrs.map(h => `<span class="dtl-h" style="left:${x(h)}">${clockTxt(h).replace(':00', '')}</span>`).join('')}${now > t0 && now < t1 ? `<span class="dtl-now" style="left:${x(now)}"></span>` : ''}${marks}</div></div></div>`;
 }
 function renderToday(C) {
   loadClosed();
