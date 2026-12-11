@@ -3894,7 +3894,7 @@ function renderToday(C) {
       <small>Bankroll ${money(st.bankroll)} · stake plan in Snipes</small></div></div>`;
   // top picks today
   const tps = []; C.list.forEach(a => { const n = topPickOf(a); if (n) { const r = a.act.find(x => x.n === n); if (r) tps.push({ a, r }); } });
-  h += `<div class="card td-card"><div class="pks-h"><h3>Top picks</h3><span class="muted">value + Edge 70+ + 20% chance + no leaks</span></div>${tps.length ? `<div class="pkl">${tps.sort((x, y) => startMs(x.a.race) - startMs(y.a.race)).map(({ a, r }) => `<button class="bp-r tpk" data-act="gorace" data-race="${esc(a.race.id)}">${silkPic(r)}<span class="who"><b>#${r.n} ${esc(r.name)} <span class="tp-tag">★ TOP PICK</span></b><small>${esc(a.race.venue)} R${a.race.no} · ${clockTxt(startMs(a.race))} · ${pct(r.p, 0)} win · value ${evTxt(r.p * r.win - 1)} ${timingTag(a.race, r)}</small></span><span class="v num">${odds$(r.win)}</span></button>`).join('')}</div>` : `<p class="pk-foot" style="padding-top:10px">None on this day yet. They're meant to be rare: prices refresh about 8am and before each race, so check back.</p>`}</div>`;
+  h += `<div class="card td-card"><div class="pks-h"><h3>Top picks</h3><span class="muted">beats the market + Edge 70+ + 20% chance + no leaks</span></div>${tps.length ? `<div class="pkl">${tps.sort((x, y) => startMs(x.a.race) - startMs(y.a.race)).map(({ a, r }) => `<button class="bp-r tpk" data-act="gorace" data-race="${esc(a.race.id)}">${silkPic(r)}<span class="who"><b>#${r.n} ${esc(r.name)} <span class="tp-tag">★ TOP PICK</span></b><small>${esc(a.race.venue)} R${a.race.no} · ${clockTxt(startMs(a.race))} · ${pct(r.p, 0)} win · value ${evTxt(r.p * r.win - 1)} ${timingTag(a.race, r)}</small></span><span class="v num">${odds$(r.win)}</span></button>`).join('')}</div>` : `<p class="pk-foot" style="padding-top:10px">None on this day yet. They're meant to be rare: prices refresh about 8am and before each race, so check back.</p>`}</div>`;
   // alerts: price alerts hit, leader scratched, class drops among the best fits
   const al = [];
   rows.forEach(o => { if (o.it.alertPx > 1 && o.now >= o.it.alertPx && o.live) al.push(`<b>${esc(o.it.name)}</b> hit your ${odds$(o.it.alertPx)} alert (now ${odds$(o.now)}), ${esc(o.it.venue)} R${o.it.no}`); });
@@ -4057,14 +4057,14 @@ function bonusPlanHtml(C) {
     <div class="card"><div class="pks-h"><h3>Where to spend a refund promo</h3><span class="muted">bonus back if 2nd–4th</span></div><p class="pk-foot" style="padding-top:8px">Value of a win bet with the promo, bonus refunds counted at 75c a dollar. Every runner in Tracks shows this too.</p><div class="pkl">${topP.map(x => row(x, evTxt(x.v.bonus234), `50% cash back 2nd/3rd ${evTxt(x.v.cash23)}`)).join('')}</div></div>
   </div>`;
 }
-// The very best pick in a race: a value bet (+3%) that fits your formula (Edge 70+), with a 20%+ chance and none of your leaks. Most races have none.
+// The very best pick in a race: the app rates its chance above the market's (bookie margin taken out), it fits your formula (Edge 70+), has a 20%+ chance and none of your leaks. Most races have none.
 function topPickOf(a) {
   if (a._tp !== undefined) return a._tp;
   let best = null;
   if (!a.closed && !jumped(a.race)) {
-    const E = edgeBuild();
+    const E = edgeBuild(), book = a.act.reduce((t, x) => t + (x.win > 1 ? 1 / x.win : 0), 0) || 1;
     a.act.forEach(r => {
-      if (!(r.win >= 1.7) || !(r.p >= 0.2) || r.p * r.win - 1 < 0.03) return;
+      if (!(r.win >= 1.7) || !(r.p >= 0.2) || r.p < (1 / r.win) / book) return;
       const sc = edgeScore(E, a, r).score; if (sc < 70 || leakHits(a.race, r).length) return;
       if (!best || sc > best.sc) best = { n: r.n, sc };
     });
