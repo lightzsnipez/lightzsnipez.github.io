@@ -862,6 +862,14 @@ button.fx{cursor:pointer}button.fx[aria-pressed="true"]{box-shadow:0 0 0 2px var
 .leak{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--neg-bg);color:var(--neg);white-space:nowrap;margin-left:4px;cursor:help}
 .edg{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;margin-left:5px;border-radius:999px;font:700 .72rem var(--mono);background:var(--surface-2);color:var(--muted);border:1px solid var(--line);cursor:help}
 .edg.ok{background:var(--pos-bg);color:var(--pos);border-color:transparent}.edg.hi{background:var(--mid);color:#fff;border-color:transparent;box-shadow:0 0 10px color-mix(in srgb,var(--mid) 55%,transparent)}
+.tmg{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;margin-left:4px}
+.tmg.now{background:var(--pos);color:#fff}.tmg.wait{background:var(--blue-bg);color:var(--blue)}
+.prl{font-size:.76rem;color:var(--muted);margin-top:3px}.prl b{font-weight:700}.prl .pos{color:var(--pos)}.prl .neg{color:var(--muted)}
+.bp{margin:0 0 12px}.bp .card{overflow:hidden}
+.bp-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 12px;border:1px solid transparent;border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer;font:inherit}
+.bp-r:hover{border-color:var(--blue)}.bp-r :is(.silk,.silkpic){width:30px;height:33px}
+.bp-r .who{display:grid;min-width:0}.bp-r .who b{font-weight:600}.bp-r .who small{font-size:.78rem;color:var(--muted)}
+.bp-r .v{display:grid;justify-items:end;font-weight:700;font-size:1.05rem;color:var(--pos)}.bp-r .v small{font-size:.7rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .pk-al{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.8rem;font-weight:600}
 .pk-al input{width:78px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:600 .85rem var(--mono)}
 .pk-al .muted{font-weight:500}
@@ -3647,9 +3655,10 @@ function renderPicks(C) {
     return `<div class="pk-r ${hot.cls} ${done || scr ? 'off' : ''}"${hot.attr}>
       ${pkSilk(o)}
       <div class="who"><b>#${it.n} ${esc(it.name)}</b>
-        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
+        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? timingTag(race, r) + leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
         <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
         <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
+        ${a && x && !done ? promoLine(a, x) : ''}
         ${done ? `<div class="sub"><span class="tag ${pos === 0 ? 'promo' : ''}">${pos >= 0 ? ['Won', '2nd', '3rd', '4th'][pos] : Array.isArray(race.result) && race.result.length ? 'Unplaced' : 'Race run'}</span>${Array.isArray(race.result) && race.result.length ? `<span class="muted">Result ${race.result.join('-')}</span>` : ''}</div>` : ''}
         ${noteAdd ? '' : noteBox(key, 'Note on this horse, e.g. only if over $5', 'Note')}
         <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}${noteAdd ? noteBox(key, '', 'Note') : ''}${race && r && !done ? `<button class="btn sm" data-act="pklog" data-key="${esc(key)}" aria-expanded="${S.pkLog === key}">Log bet</button>` : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
@@ -3793,6 +3802,38 @@ function edgeTop(picks, n = 10) {
     .sort((x, y) => y.edge - x.edge).forEach(s => { if (out.length >= n || seen.has(s.a.race.id)) return; seen.add(s.a.race.id); out.push(s); });
   return out;
 }
+// Promos and timing: what a refund promo turns a runner's value into, and when to take the price
+const PROMO_BONUS_VAL = 0.75; // a bonus bet is worth about 75c a dollar when it's used well
+function promoVals(a, r) {
+  if (!(r.p > 0) || !(r.win > 1)) return null;
+  const i = a.act.indexOf(r); if (i < 0) return null;
+  if (!a._p4) { try { a._p4 = fourthProbs(a.act.map(x => x.p)); } catch (e) { a._p4 = []; } }
+  const p2 = r.p2 || 0, p3 = r.p3 || 0, p4 = a._p4[i] || 0, ev = r.p * r.win - 1;
+  return { ev, cash23: ev + 0.5 * (p2 + p3), bonus234: ev + PROMO_BONUS_VAL * (p2 + p3 + p4) };
+}
+const promoLine = (a, r) => { const v = promoVals(a, r); if (!v) return ''; const c = x => `<b class="${x > 0 ? 'pos' : 'neg'}">${evTxt(x)}</b>`;
+  return `<div class="prl" title="Value of a win bet with each refund promo (bonus bets counted at 75c a dollar)">With a promo: 50% back 2nd/3rd ${c(v.cash23)} · bonus back 2nd–4th ${c(v.bonus234)}</div>`; };
+// From the price scan of every finished race (14 Nov to 9 Dec): favourites and $2-$4 runners shorten late, second favourites drift
+function timingTag(race, r) {
+  const ms = startMs(race), left = ms - Date.now(); if (!isFinite(ms) || left < 0 || !(r.win > 1)) return '';
+  if (left < 12 * 60000) return `<span class="tmg now">Bet now · jumps soon</span>`;
+  const f = fieldOf(race), rk = f.slice().sort((x, y) => x.win - y.win).findIndex(x => x.n === r.n) + 1, sm = f.length <= 8;
+  if (rk === 1) return `<span class="tmg now" title="Favourites shorten late: the night-before price lost 13.5c a dollar, the final price 17.9c${sm ? '. In fields of 8 or fewer: 22c against 36c' : ''}">Bet now · favs shorten${sm ? ' (small field)' : ''}</span>`;
+  if (rk === 2) return `<span class="tmg wait" title="Second favourites drift late: the final price lost 6.8c a dollar, the night-before price 8.5c">Wait · 2nd favs drift</span>`;
+  if (r.win >= 2 && r.win < 4) return `<span class="tmg now" title="$2-$4 runners shorten late: early prices lost 7.1c a dollar, final prices 10.5c">Bet now · $2–$4 shorten</span>`;
+  return '';
+}
+function bonusPlanHtml(C) {
+  const xs = []; C.list.forEach(a => { if (a.closed || jumped(a.race) || hiddenA(a)) return; a.act.forEach(r => { if (!(r.win >= 1.7) || !(r.p > 0)) return; xs.push({ a, r, bonus: r.p * (r.win - 1), v: promoVals(a, r) }); }); });
+  if (!xs.length) return '';
+  const topB = xs.slice().sort((x, y) => y.bonus - x.bonus).slice(0, 5), topP = xs.filter(x => x.v).sort((x, y) => y.v.bonus234 - x.v.bonus234).slice(0, 5);
+  const mine = S.bets.filter(b => b.type === 'bonus' && b.result !== 'pending' && b.result !== 'scratched'), back = mine.reduce((t, b) => t + settle(b).ret, 0);
+  const row = (x, val, sub) => `<button class="bp-r" data-act="gorace" data-race="${esc(x.a.race.id)}">${silkPic(x.r)}<span class="who"><b>#${x.r.n} ${esc(x.r.name)}</b><small>${esc(x.a.race.venue)} R${x.a.race.no}${isFinite(startMs(x.a.race)) ? ' · ' + clockTxt(startMs(x.a.race)) : ''} · ${odds$(x.r.win)} · ${pct(x.r.p, 0)} win</small></span><span class="v num">${val}<small>${sub}</small></span></button>`;
+  return `<div class="edh-w bp">
+    <div class="card"><div class="pks-h"><h3>Bonus bet planner</h3><span class="muted">${mine.length ? `your ${mine.length} bonus bets won ${money(back)}` : 'best use of a bonus bet'}</span></div><p class="pk-foot" style="padding-top:8px">A bonus bet only pays the winnings, so it's worth chance × (price − 1). These get the most from one.</p><div class="pkl">${topB.map(x => row(x, money(10 * x.bonus, 2), 'per $10 bonus')).join('')}</div></div>
+    <div class="card"><div class="pks-h"><h3>Where to spend a refund promo</h3><span class="muted">bonus back if 2nd–4th</span></div><p class="pk-foot" style="padding-top:8px">Value of a win bet with the promo, bonus refunds counted at 75c a dollar. Every runner in Tracks shows this too.</p><div class="pkl">${topP.map(x => row(x, evTxt(x.v.bonus234), `50% cash back 2nd/3rd ${evTxt(x.v.cash23)}`)).join('')}</div></div>
+  </div>`;
+}
 function renderEdge(C) {
   loadClosed();
   if (!S.edgeF) S.edgeF = new Set(LS.get('ls.edgef', ['fit']));
@@ -3816,6 +3857,7 @@ function renderEdge(C) {
     h += `<p class="muted edf-note">Small samples swing a lot, so the score only leans on these as your record grows. A run of luck can look like a pattern.</p>`;
   }
   h += `</div>`;
+  h += bonusPlanHtml(C);
   // filters
   const chips = [['fit', 'Score 65+'], ['pace', 'Leaders & on-pace'], ['top2', 'Fav or 2nd fav'], ['value', 'Value +5%'], bestBand ? ['band', 'Your best price ' + bestBand.val] : null, people.length ? ['mine', 'Your trainers & jockeys'] : null].filter(Boolean);
   h += `<div class="edc">${chips.map(([k, l]) => `<button class="pkq" data-act="edgef" data-v="${k}" aria-pressed="${F.has(k)}">${esc(l)}</button>`).join('')}${S.edgeWho ? `<button class="pkq" data-act="edgewho" data-v="${esc(S.edgeWho)}" aria-pressed="true">${esc(S.edgeWho.slice(2))} ✕</button>` : ''}</div>`;
@@ -3842,7 +3884,7 @@ function renderEdge(C) {
     return `<div class="edr ${hot ? 'glow glow-val' : ''}" style="--i:${i}">
       <span class="ring ${hot ? 'hi' : x.score >= 65 ? 'ok' : ''}" style="--v:${x.score}"><b class="num">${x.score}</b></span>
       ${silkPic(r)}
-      <div class="edr-w"><b>#${r.n} ${esc(r.name)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
+      <div class="edr-w"><b>#${r.n} ${esc(r.name)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)} ${timingTag(a.race, r)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
 </div>
       <div class="edr-m num"><b>${odds$(r.win)}</b>${r.p > 0 ? `<small>${pct(r.p, 0)} win</small>` : ''}${x.ev !== null ? `<small class="${x.ev > 0 ? 'v' : 'n'}">${evTxt(x.ev)}</small>` : ''}</div>
       <div class="edr-a">${pickBtn(a.race.id, r)}<button class="btn sm" data-act="gorace" data-race="${esc(a.race.id)}">Race</button></div>
@@ -4531,7 +4573,7 @@ function runnerRow(a, r0) {
     <div class="c-s">${silk(r.name)}</div>
     <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${live ? edgeMini(a, r) + leakChip(a.race, r) : ''}${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
       <div class="l2">${r.wt ? 'W: ' + r.wt + 'kg · ' : ''}${r.form ? 'F: <span class="num">' + esc(r.form) + '</span>' : ''}</div>${!r.scr && r.win > 1 ? (() => { const op = (r.flucs && r.flucs[0]) || r.win, ch = (r.win - op) / op; return `<div class="opn"><span>Open <b>${odds$(op)}</b></span><span class="ar">→</span><span>Now <b>${odds$(r.win)}</b></span>${Math.abs(ch) >= 0.005 ? `<span class="mvp ${ch < 0 ? 'in' : 'out'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : '<span class="mvp">no move</span>'}${(() => { const fl = r.flucs || []; const lst = fl.length ? fl[fl.length - 1] : 0; if (!(lst > 1) || Math.abs(r.win - lst) / lst < 0.005) return ''; const c = (r.win - lst) / lst; return `<span class="mvp ${c < 0 ? 'in' : 'out'}" title="Since the last price change">${c < 0 ? '▼' : '▲'} ${Math.abs(c * 100).toFixed(0)}% latest</span>`; })()}</div>`; })() : ''}<div class="l2">${sub}</div>${clsLine(a.race, r)}${noteLine(key)}
-      ${live && r.fi && r.fi.chips.length ? `<div class="chips">${r.fi.chips.slice(0, 5).map(c => `<span class="chip ${c[1]}">${esc(c[0])}</span>`).join('')}</div>` : ''}</div>
+      ${live && r.fi && r.fi.chips.length ? `<div class="chips">${r.fi.chips.slice(0, 5).map(c => `<span class="chip ${c[1]}">${esc(c[0])}</span>`).join('')}</div>` : ''}${live ? promoLine(a, r) : ''}</div>
     <div class="c-o odds2">
       <label for="w-${key}" data-px="${a.race.id}_${r.n}">Win<input id="w-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.win}" data-edit="win" data-key="${key}" class="${r.editedWin ? 'edited' : ''}"></label>
       <label for="p-${key}">Place<input id="p-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.place || ''}" data-edit="place" data-key="${key}" class="${r.editedPlace ? 'edited' : ''}"></label>
