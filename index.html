@@ -2126,7 +2126,7 @@ function pickList(C) {
 // One pick per race (two runners in one race can't both win). The main list needs a decent chance;
 // the price-range lists rank value first within the range.
 function bestPicks(list, tier, n = 10) {
-  const main = tier === 'all', pool = list.filter(s => main || s.tier === tier);
+     const main = tier === 'all', pool = list.filter(s => (main || s.tier === tier) && !(s.o && +s.o.odds > 0 && +s.o.odds < 1.5));
   const good = pool.filter(s => s.g > 0 && (!main || s.ok)).sort((x, y) => y.g - x.g || y.lk - x.lk);
   // gaps: other value bets, most likely first, then the most likely winners without value (shown as Watch)
   const value = pool.filter(s => s.g > 0 && !good.includes(s)).sort((x, y) => y.r.p - x.r.p);
