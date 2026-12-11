@@ -858,7 +858,18 @@ button.fx{cursor:pointer}button.fx[aria-pressed="true"]{box-shadow:0 0 0 2px var
 .edh-r{display:grid;grid-template-columns:minmax(0,1.6fr) .7fr .6fr .6fr .9fr .9fr;gap:6px;align-items:center;padding:7px 14px;font-size:.86rem}
 .edh-r + .edh-r{border-top:1px solid var(--line)}
 .edh-r.hd{font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.edh-r .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.edh-r .pkq{white-space:nowrap;padding:3px 9px}.edh-r .pos{color:var(--pos)}.edh-r .neg{color:var(--neg)}
+.edh-r .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.edh-r .pkq{white-space:nowrap;padding:3px 9px}
+.leak{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--neg-bg);color:var(--neg);white-space:nowrap;margin-left:4px;cursor:help}
+.edg{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;margin-left:5px;border-radius:999px;font:700 .72rem var(--mono);background:var(--surface-2);color:var(--muted);border:1px solid var(--line);cursor:help}
+.edg.ok{background:var(--pos-bg);color:var(--pos);border-color:transparent}.edg.hi{background:var(--mid);color:#fff;border-color:transparent;box-shadow:0 0 10px color-mix(in srgb,var(--mid) 55%,transparent)}
+.pk-al{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.8rem;font-weight:600}
+.pk-al input{width:78px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:600 .85rem var(--mono)}
+.pk-al .muted{font-weight:500}
+.pklog-f{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.pklog-f label{display:grid;gap:2px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.pklog-f :is(select,input){padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.88rem;min-width:0}
+.pklog-f input{width:90px}
+.leak-w{flex-basis:100%;font-size:.82rem;font-weight:600;color:var(--neg);background:var(--neg-bg);padding:6px 10px;border-radius:8px}.edh-r .pos{color:var(--pos)}.edh-r .neg{color:var(--neg)}
 @media (max-width:640px){.edr{grid-template-columns:42px 30px minmax(0,1fr) auto;gap:6px 10px;padding:10px}.edr .ring{width:42px;height:42px}.edr .ring b{width:33px;height:33px;font-size:.85rem}.edr :is(.silk,.silkpic){width:30px;height:33px}.edr-a{grid-column:1/-1;flex-direction:row;justify-content:flex-end;order:2}.edr-why{grid-column:1/-1;order:1}.edf-row .k{width:100%}.edh-r{grid-template-columns:minmax(0,1.4fr) .7fr .6fr .8fr .9fr;padding:7px 10px}.edh-r > :nth-child(4){display:none}}
 .hidt{padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 @media (max-width:560px){.pk-r{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px 12px} .pkday .pk-r{margin:6px} .pk-r :is(.silk,.silkpic){width:34px;height:38px} .pkr{padding:9px 10px;gap:6px 8px;grid-template-columns:24px 30px minmax(0,1fr) auto} .pkr :is(.silk,.silkpic){width:30px;height:33px} .pk-seg button{font-size:.8rem;padding:8px 4px} .srch-r{grid-template-columns:30px minmax(0,1fr) auto} .srch-r .acts-r{grid-column:2/-1}}
@@ -1641,7 +1652,7 @@ const DEFAULTS = {
   resFrom: '2026-11-29' // the Results tab counts tracker bets from this Perth date (Start fresh moves it to today)
 };
 const clone = o => JSON.parse(JSON.stringify(o));
-const S = { tab: 'snipes', meet: null, raceId: null, tier: 'all', rtier: (() => { try { const v = localStorage.getItem('ls.rtier'); return ['low', 'mid', 'high'].includes(v) ? v : 'low'; } catch (e) { return 'low'; } })(), pkView: (() => { try { const v = localStorage.getItem('ls.pkview'); return ['day', 'win', 'value', 'next', 'res'].includes(v) ? v : 'day'; } catch (e) { return 'day'; } })(), settings: clone(DEFAULTS), odds: {}, imported: [], bets: [], blackbook: [], open: new Set(), impPreview: null, pickDate: null,
+const S = { tab: 'snipes', meet: null, raceId: null, tier: 'all', rtier: (() => { try { const v = localStorage.getItem('ls.rtier'); return ['low', 'mid', 'high'].includes(v) ? v : 'low'; } catch (e) { return 'low'; } })(), snSort: (() => { try { return localStorage.getItem('ls.snsort') === 'edge' ? 'edge' : 'app'; } catch (e) { return 'app'; } })(), pkView: (() => { try { const v = localStorage.getItem('ls.pkview'); return ['day', 'win', 'value', 'next', 'res'].includes(v) ? v : 'day'; } catch (e) { return 'day'; } })(), settings: clone(DEFAULTS), odds: {}, imported: [], bets: [], blackbook: [], open: new Set(), impPreview: null, pickDate: null,
   legs: [], q: { meet: null, set: 'main', budget: 20, picks: {} }, calWeek: null, why: new Set(), noteOpen: new Set(), shortlist: [], notes: {}, search: '' };
 const Live = { db: null, promos: [], days: [], date: null, cards: {}, raw: {}, res: {}, resAt: {}, fin: {}, odds: {}, oddsAt: {}, unsub: null, closed: null, closedAt: 0, closedBusy: false, cal: {} };
 // "Now a bet" alerts: the plan before the last price update, and the bets already announced
@@ -2519,7 +2530,7 @@ function renderSnipes(C) {
     $('#v-snipes').innerHTML = `<div class="skel" aria-busy="true" aria-label="Loading race cards"><i class="sk-h"></i><i class="sk-p"></i><i class="sk-hero"></i>${'<i class="sk-r"></i>'.repeat(6)}</div>`;
     return;
   }
-  const st = S.settings, P = C.plan, B = st.bankroll, all = snipes(C), picks = pickList(C), list = bestPicks(picks, 'all');
+  const st = S.settings, P = C.plan, B = st.bankroll, all = snipes(C), picks = pickList(C), list = S.snSort === 'edge' ? edgeTop(picks) : bestPicks(picks, 'all');
   const promosOn = st.bb.on || st.boost.on;
   let h = dayBar() + searchBox() + `<div class="head-row"><h2>${isScout() ? 'Snipes for ' + esc(dateTxt(Live.date)) : "Today's snipes"}</h2><p>The best bets from every open race: horses priced above what they're worth, with a real chance of winning.</p></div>` + scoutNote() + dayReview(C);
   { const ms = [...new Set(C.list.map(a => a.race.slug))], on = S.settings.snipeMeets || [];
@@ -2780,7 +2791,7 @@ function t11Row(s, rank) {
   const row = `<tr class="row${rank <= 3 ? ' top3' : ''}" style="--i:${rank}">
     <td class="c-rk"><span class="rk">${rank}</span></td>
     <td class="c-sk"><span class="sbox">${silkPic(r)}</span></td>
-    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}</span>
+    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}${edgeMini(a, r)}${leakChip(a.race, r, o.odds)}</span>
       <span class="ln">${esc(raceLabel(a.race))}, ${raceWhen(a)}${a.race.dist ? ', ' + a.race.dist + 'm' : ''} ${clsChip(a.race)}</span>
       <span class="ln m">${[jockeyTxt(r), r.bar ? 'barrier ' + r.bar : ''].filter(Boolean).join(', ') || '&nbsp;'}</span></td>
     <td class="c-wy"><p class="wy" title="${esc(shortWhy(s))}">${esc(shortWhy(s))}</p><span class="sub">${whyBtn(s)}${pickBtn(a.race.id, r)}${o.promo ? '<span class="tag promo">Promo</span>' : ''}</span></td>
@@ -2801,7 +2812,7 @@ function t11Enter(list) {
 }
 function t11(list) {
   if (!list.length) return `<div class="card empty"><h3>No open races</h3><p class="muted">Check another day, or wait for the next refresh.</p></div>`;
-  return `<div class="head-row t11-h"><h2>Top 10 picks</h2><p>The best bets across all meetings: priced above what they're worth, with a real chance. Form reads oldest to latest; records read starts: wins-seconds-thirds.</p></div>
+  return `<div class="head-row t11-h"><h2>Top 10 picks</h2><div class="seg" role="group" aria-label="Sort the top 10"><button data-act="snsort" data-v="app" aria-pressed="${S.snSort !== 'edge'}">App's picks</button><button data-act="snsort" data-v="edge" aria-pressed="${S.snSort === 'edge'}">By Edge score</button></div><p>The best bets across all meetings: priced above what they're worth, with a real chance. Form reads oldest to latest; records read starts: wins-seconds-thirds.</p></div>
   <div class="card t11${t11Enter(list)}"><table>
     <colgroup><col class="w-rk"><col class="w-sk"><col><col><col class="w-ch"><col class="w-fm"><col class="w-rc"><col class="w-pr"><col class="w-bt"></colgroup>
     <thead><tr><th>#</th><th><span class="sr">Silks</span></th><th>Horse and jockey</th><th>Why we like it</th><th>Chance</th><th>Form</th><th>Records</th><th class="r">Price</th><th class="r">Bet</th></tr></thead>
@@ -3552,6 +3563,38 @@ function pkCalendar(sel, byDate, t) {
     ${up.length ? `<div class="pkcal-q"><span class="muted">Coming up</span>${up.map(d => `<button class="pkq" data-act="pkday" data-v="${d}" aria-pressed="${d === sel}">${esc(dayLabel(d) === dateTxt(d) ? dateTxt(d) : dayLabel(d))} <b class="num">${byDate[d].length}</b></button>`).join('')}</div>` : ''}
   </div>`;
 }
+// Log a pick straight into the Tracker (you place the bet yourself; this records it)
+const PKBOOKS = ['Sportsbet', 'Betr', 'Picklebet', 'TAB', 'Ladbrokes', 'Neds', 'PointsBet', 'Other'];
+function pkLogForm(it, race, r, px) {
+  const L = leakHits(race, r, px), bk = S.lastBook && PKBOOKS.includes(S.lastBook) ? S.lastBook : 'Sportsbet';
+  return `<form class="pklog-f" data-race="${esc(race.id)}" data-n="${r.n}" data-date="${esc(it.date)}">
+    ${L.length ? `<div class="leak-w">⚠ ${L.map(x => `${esc(EDGE_WHO[x.dim] || '')}${esc(x.val)}: you ${x.w}/${x.n}, ${sgnMoney(x.pl)}`).join(' · ')}. Still want it?</div>` : ''}
+    <label>Bookie<select name="book">${PKBOOKS.map(b => `<option${b === bk ? ' selected' : ''}>${b}</option>`).join('')}</select></label>
+    <label>Bet<select name="type"><option value="win">Win</option><option value="place">Place</option><option value="bonus">Bonus bet</option></select></label>
+    <label>Price $<input name="odds" type="number" step="0.01" min="1.01" inputmode="decimal" value="${px > 1 ? px.toFixed(2) : ''}" required></label>
+    <label>Stake $<input name="stake" type="number" step="0.5" min="0.5" inputmode="decimal" value="10" required></label>
+    <button class="btn sm pri" type="submit">Save to Tracker</button>
+  </form>`;
+}
+document.addEventListener('submit', e => {
+  const f = e.target.closest && e.target.closest('.pklog-f'); if (!f) return; e.preventDefault();
+  const fd = new FormData(f), odds = parseFloat(fd.get('odds')), stake = parseFloat(fd.get('stake')), type = fd.get('type'), book = fd.get('book');
+  if (!(odds > 1) || !(stake > 0)) { toast('Enter a price above $1 and a stake'); return; }
+  const race = findRace(f.dataset.race, f.dataset.date), n = +f.dataset.n, r = race && (race.runners || []).find(x => x.n === n);
+  if (!race || !r) { toast("Couldn't find that race"); return; }
+  S.lastBook = book; S.pkLog = null;
+  saveBet({ ts: Date.now(), raceId: race.id, race: raceLabel(race), n, name: r.name, type, label: { win: 'Win', place: 'Place', bonus: 'Bonus bet' }[type], odds, stake, ev: 0, places: 3, result: 'pending', book, manual: true, promo: '', promoBack: 0, j: r.j || '', silk: r.silk || '' },
+    `Logged ${money(stake, 2)} on ${r.name} @ ${odds$(odds)}`);
+});
+// Price alert on a pick: reported by the hourly price check (lsLate) once it reaches the price or longer
+document.addEventListener('change', e => {
+  const el = e.target.closest && e.target.closest('[data-pkalert]'); if (!el) return;
+  const k = el.dataset.pkalert, i = k.lastIndexOf(':'), raceId = k.slice(0, i), n = +k.slice(i + 1), v = parseFloat(el.value);
+  const it = S.shortlist.find(x => x.raceId === raceId && x.n === n); if (!it) return;
+  if (v > 1) { it.alertPx = Math.round(v * 100) / 100; it.alertSent = null; toast(`Alert set: ${it.name} at ${odds$(it.alertPx)} or longer`); }
+  else { delete it.alertPx; delete it.alertSent; toast('Alert removed'); }
+  Store.putSoon('shortlist', { list: S.shortlist }); renderAll();
+});
 function renderPicks(C) {
   const st = S.settings, t = perthToday(), v = S.pkView || 'day';
   [...new Set(S.shortlist.map(x => x.date))].forEach(fetchDay);
@@ -3603,12 +3646,14 @@ function renderPicks(C) {
     return `<div class="pk-r ${hot.cls} ${done || scr ? 'off' : ''}"${hot.attr}>
       ${pkSilk(o)}
       <div class="who"><b>#${it.n} ${esc(it.name)}</b>
-        ${hot.chips ? `<div class="hots">${hot.chips}</div>` : ''}
+        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
         <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
         <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
         ${done ? `<div class="sub"><span class="tag ${pos === 0 ? 'promo' : ''}">${pos >= 0 ? ['Won', '2nd', '3rd', '4th'][pos] : Array.isArray(race.result) && race.result.length ? 'Unplaced' : 'Race run'}</span>${Array.isArray(race.result) && race.result.length ? `<span class="muted">Result ${race.result.join('-')}</span>` : ''}</div>` : ''}
         ${noteAdd ? '' : noteBox(key, 'Note on this horse, e.g. only if over $5', 'Note')}
-        <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}${noteAdd ? noteBox(key, '', 'Note') : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
+        <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}${noteAdd ? noteBox(key, '', 'Note') : ''}${race && r && !done ? `<button class="btn sm" data-act="pklog" data-key="${esc(key)}" aria-expanded="${S.pkLog === key}">Log bet</button>` : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
+        ${!done && !scr ? `<label class="pk-al">Alert me at $<input type="number" step="0.05" min="1.01" inputmode="decimal" data-pkalert="${esc(key)}" value="${it.alertPx > 1 ? it.alertPx : ''}" placeholder="${now ? (Math.ceil(now * 1.3 * 10) / 10).toFixed(2) : '4.00'}" aria-label="Price alert for ${esc(it.name)}"><span class="muted">${it.alertPx > 1 ? (it.alertSent ? 'sent' : 'or longer, checked hourly') : 'if it drifts out'}</span></label>` : ''}
+        ${S.pkLog === key && race && r ? pkLogForm(it, race, r, now || was) : ''}
       </div>
       <div class="pk-pr num"><b>${now ? odds$(now) : was ? odds$(was) : '–'}</b>${o.p !== null ? `<small>${pct(o.p, 0)} win</small>` : ''}${o.val !== null && o.live ? `<small class="${o.val > 0 ? 'v' : 'n'}">${o.val > 0 ? '+' : ''}${Math.round(o.val * 100)}% value</small>` : ''}</div>
     </div>`;
@@ -3708,7 +3753,8 @@ function edgeBuild() {
       if (c.date >= since) [['j', jName(r.j)], ['t', r.t]].forEach(([kind, nm]) => { if (!nm) return; const k = kind + '|' + nm, x = H[k] = H[k] || { kind, nm, n: 0, w: 0, pl: 0, p3: 0 }; x.n++; if (won) x.w++; x.pl += pl; if (c.result.slice(0, 3).includes(r.n)) x.p3++; });
     });
   });
-  Object.assign(EDGE, { key, P, used, Q, H, qn, qroi: qn ? qpl / qn : 0, races: closed.length });
+  const leaks = Object.values(P).filter(x => x.n >= 5 && x.st > 0 && x.pl / x.st <= -0.2);
+  Object.assign(EDGE, { key, P, used, Q, H, leaks, qn, qroi: qn ? qpl / qn : 0, races: closed.length });
   return EDGE;
 }
 function edgeScore(E, a, r) {
@@ -3729,6 +3775,22 @@ function edgeScore(E, a, r) {
   // your record counts most, then every finished race, then the app's price check; each is squashed so no one source runs away
   const score = 50 + 24 * Math.tanh(me / 24) + 10 * Math.tanh(all / 10) + mdl;
   return { score: clamp(Math.round(score), 1, 99), why: why.sort((x, y) => Math.abs(y.c) - Math.abs(x.c)).slice(0, 4), F, ev };
+}
+// Leak warning: the runner falls in a group that has cost you money (5+ bets, down 20%+), from your Tracker
+function leakHits(c, r, price) {
+  const E = edgeBuild(); if (!E.leaks || !E.leaks.length) return [];
+  const field = fieldOf(c), F = edgeFeats(c, r, field.length ? field : [r], price || r.win);
+  return E.leaks.filter(x => F[x.dim] === x.val);
+}
+const leakChip = (c, r, price) => { const L = leakHits(c, r, price); if (!L.length) return '';
+  return `<span class="leak" title="${esc('Costing you: ' + L.map(x => `${EDGE_WHO[x.dim] || ''}${x.val} (you ${x.w}/${x.n}, ${sgnMoney(x.pl)})`).join(' · '))}">⚠ ${esc(L.length === 1 ? (EDGE_WHO[L[0].dim] || '') + L[0].val : L.length + ' of your leaks')}</span>`; };
+const edgeMini = (a, r) => { if (!r || !(r.win > 1) || a.closed) return ''; const x = edgeScore(edgeBuild(), a, r);
+  return `<span class="edg ${x.score >= 80 ? 'hi' : x.score >= 65 ? 'ok' : ''}" title="Edge score: how well it fits the bets you win on (see the Edge tab)">${x.score}</span>`; };
+function edgeTop(picks, n = 10) {
+  const E = edgeBuild(), seen = new Set(), out = [];
+  picks.filter(s => !(s.o && +s.o.odds > 0 && +s.o.odds < 1.7)).map(s => Object.assign(s, { edge: edgeScore(E, s.a, s.r).score }))
+    .sort((x, y) => y.edge - x.edge).forEach(s => { if (out.length >= n || seen.has(s.a.race.id)) return; seen.add(s.a.race.id); out.push(s); });
+  return out;
 }
 function renderEdge(C) {
   loadClosed();
@@ -4242,7 +4304,14 @@ window.lsLate = async (D, races, note) => {
   const w = await window.lsWrite([{ op: 'set', path: 'odds/' + D, data: doc }]);
   Live.odds[D] = out; Live.oddsAt[D] = nowIso; NOWBET.tick = true; reOverlay();
   let C = null; try { C = compute(); } catch (e) {}
-  return Object.assign({ written: w.written }, C ? lateReport(C, ids) : { refreshed: ids.length, bets: [], watch: [] });
+  const alerts = [];
+  S.shortlist.forEach(it => {
+    if (!(it.alertPx > 1) || it.alertSent || !ids.includes(it.raceId)) return;
+    const q = out[it.raceId] && out[it.raceId].px && out[it.raceId].px[it.n], now = q && q[0] > 1 ? q[0] : null;
+    if (now && now >= it.alertPx) { it.alertSent = Date.now(); alerts.push({ horse: it.name, race: it.venue + ' R' + it.no, jumps: it.start || null, now, target: it.alertPx }); }
+  });
+  if (alerts.length) Store.putSoon('shortlist', { list: S.shortlist });
+  return Object.assign({ written: w.written, alerts }, C ? lateReport(C, ids) : { refreshed: ids.length, bets: [], watch: [] });
 };
 // Things that live outside the page sections: bet slip button, compare bar, alerts, an open pop-up
 const BOOT_AT = Date.now(); setTimeout(() => { try { renderAll(); } catch (e) {} }, 12100);
@@ -4360,7 +4429,7 @@ setInterval(cdBarPaint, 15000);
 const lenOf = m => { const t = String(m || '').trim().toUpperCase(), x = /^(\d+(?:\.\d+)?)L?$/.exec(t);
   return x ? +x[1] : { NSE: .05, NOSE: .05, SHD: .1, SH: .1, HD: .2, HFHD: .1, NK: .3, LNK: .4, DH: 0 }[t.replace(/[^A-Z]/g, '')] ?? null; };
 function finishLine(a) {
-  const r0 = a.race, src = Array.isArray(r0.fin) && r0.fin.length ? r0.fin : Array.isArray(r0.result) && r0.result.length ? r0.result.slice(0, 4).map((n, i) => [n, i + 1]) : null;
+  const r0 = a.race, src = Array.isArray(r0.fin) && r0.fin.length ? r0.fin.slice(0, 4) : Array.isArray(r0.result) && r0.result.length ? r0.result.slice(0, 4).map((n, i) => [n, i + 1]) : null;
   if (!src) return '';
   const byN = new Map((a.rs || a.act).map(r => [r.n, r])), pk = bestPickOf(a) || a.ranked[0];
   const myBets = S.bets.filter(b => b.raceId === r0.id), betOn = r => myBets.some(b => (b.n && b.n === r.n) || normName(b.name) === normName(r.name));
@@ -4459,7 +4528,7 @@ function runnerRow(a, r0) {
   const isBest = live && bestPickOf(a) === r, cx = live ? chanceCls(r.p) : '';
   return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}">
     <div class="c-s">${silk(r.name)}</div>
-    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
+    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${live ? edgeMini(a, r) + leakChip(a.race, r) : ''}${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
       <div class="l2">${r.wt ? 'W: ' + r.wt + 'kg · ' : ''}${r.form ? 'F: <span class="num">' + esc(r.form) + '</span>' : ''}</div>${!r.scr && r.win > 1 ? (() => { const op = (r.flucs && r.flucs[0]) || r.win, ch = (r.win - op) / op; return `<div class="opn"><span>Open <b>${odds$(op)}</b></span><span class="ar">→</span><span>Now <b>${odds$(r.win)}</b></span>${Math.abs(ch) >= 0.005 ? `<span class="mvp ${ch < 0 ? 'in' : 'out'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : '<span class="mvp">no move</span>'}${(() => { const fl = r.flucs || []; const lst = fl.length ? fl[fl.length - 1] : 0; if (!(lst > 1) || Math.abs(r.win - lst) / lst < 0.005) return ''; const c = (r.win - lst) / lst; return `<span class="mvp ${c < 0 ? 'in' : 'out'}" title="Since the last price change">${c < 0 ? '▼' : '▲'} ${Math.abs(c * 100).toFixed(0)}% latest</span>`; })()}</div>`; })() : ''}<div class="l2">${sub}</div>${clsLine(a.race, r)}${noteLine(key)}
       ${live && r.fi && r.fi.chips.length ? `<div class="chips">${r.fi.chips.slice(0, 5).map(c => `<span class="chip ${c[1]}">${esc(c[0])}</span>`).join('')}</div>` : ''}</div>
     <div class="c-o odds2">
@@ -4549,7 +4618,8 @@ function bbScan(days) {
   };
   const sig = (pos, mg, px, open, prep, lead) => {
     let pts = 0; const chips = [];
-    if (mg !== null && mg <= 1.5) { pts += 3; chips.push({ k: 'close', t: `${ordTxt(pos)}, beaten ${mg}L` }); }
+    if (pos > 4) { pts += 1; chips.push({ k: 'close', t: `${ordTxt(pos)}, only ${mg}L back` }); }
+    else if (mg !== null && mg <= 1.5) { pts += 3; chips.push({ k: 'close', t: `${ordTxt(pos)}, beaten ${mg}L` }); }
     else chips.push({ k: 'pos', t: `Ran ${ordTxt(pos)}${mg !== null ? ', ' + mg + 'L back' : ''}` });
     if (prep && (mg === null ? pos <= 3 : mg <= 2.5)) { pts += 3; chips.push({ k: 'up2', t: prep === 'next' ? 'First-up run: second-up next' : 'Second-up today' }); }
     if (open > 1 && px > 1 && px < open * 0.8) { pts += 4; chips.push({ k: 'backed', t: `Backed ${odds$(open)} → ${odds$(px)}` }); }
@@ -4562,8 +4632,9 @@ function bbScan(days) {
   win.forEach(c => {
     const field = fieldOf(c); if (field.length < 5) return;
     field.forEach(r => {
-      const pos = c.result.indexOf(r.n) + 1; if (pos < 2 || pos > 4) return;
-      const f = Array.isArray(c.fin) ? c.fin.find(x => x[0] === r.n) : null, mg = f ? mgNum(f[2]) : null, px = f && f[3] > 1 ? +f[3] : r.win;
+      const f = Array.isArray(c.fin) ? c.fin.find(x => x[0] === r.n) : null, pos = f && f[1] > 0 ? +f[1] : c.result.indexOf(r.n) + 1;
+      const mg = f ? mgNum(f[2]) : null, px = f && f[3] > 1 ? +f[3] : r.win;
+      if (pos < 2 || pos > 8 || (pos > 4 && !(mg !== null && mg <= 2.5))) return;
       const { pts, chips } = sig(pos, mg, px, (r.flucs || [])[0], prepOf(r) === 0 ? 'next' : null, /^Leader/i.test(r.esp || ''));
       if (pts >= 4) add({ name: r.name, d: c.date, pts, chips, r, run: { d: c.date, venue: c.venue, no: c.no, dist: c.dist, track: c.track, pos, mg, px, id: c.id } });
     });
@@ -5763,6 +5834,8 @@ document.addEventListener('click', e => {
     case 'edgef': { const k = t.dataset.v; if (!S.edgeF) S.edgeF = new Set(['fit']); if (S.edgeF.has(k)) S.edgeF.delete(k); else S.edgeF.add(k); LS.set('ls.edgef', [...S.edgeF]); S.edgeN = 20; renderAll(); break; }
     case 'edgewho': S.edgeWho = S.edgeWho === t.dataset.v ? null : t.dataset.v; S.edgeN = 20; renderAll(); try { $('#v-edge').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} break;
     case 'edgemore': S.edgeN = (S.edgeN || 20) + 20; renderAll(); break;
+    case 'pklog': S.pkLog = S.pkLog === t.dataset.key ? null : t.dataset.key; renderAll(); break;
+    case 'snsort': S.snSort = t.dataset.v; try { localStorage.setItem('ls.snsort', S.snSort); } catch (e) {} renderAll(); break;
     case 'pkday': S.pkDay = t.dataset.v; S.pkMonth = t.dataset.v.slice(0, 7); renderAll(); break;
     case 'pkmon': { const m = new Date((S.pkMonthShown || perthToday().slice(0, 7)) + '-01T12:00:00'); m.setMonth(m.getMonth() + (+t.dataset.v)); S.pkMonth = m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0'); renderAll(); break; }
     case 'pkview': S.pkView = t.dataset.v; try { localStorage.setItem('ls.pkview', S.pkView); } catch (e) {} renderAll(); break;
