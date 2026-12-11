@@ -862,6 +862,13 @@ button.fx{cursor:pointer}button.fx[aria-pressed="true"]{box-shadow:0 0 0 2px var
 .leak{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--neg-bg);color:var(--neg);white-space:nowrap;margin-left:4px;cursor:help}
 .edg{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;margin-left:5px;border-radius:999px;font:700 .72rem var(--mono);background:var(--surface-2);color:var(--muted);border:1px solid var(--line);cursor:help}
 .edg.ok{background:var(--pos-bg);color:var(--pos);border-color:transparent}.edg.hi{background:var(--mid);color:#fff;border-color:transparent;box-shadow:0 0 10px color-mix(in srgb,var(--mid) 55%,transparent)}
+.rr.toppick{position:relative;overflow:hidden;background:color-mix(in srgb,#ffc83d 11%,var(--surface))!important;box-shadow:inset 6px 0 0 #ffc83d,0 0 0 1px color-mix(in srgb,#ffc83d 55%,transparent)!important}
+.tp-shim{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,215,90,.24),transparent);transform:translateX(-120%);pointer-events:none}
+html:not(.noanim) .tp-shim{animation:tpShim 3.2s ease-in-out infinite}
+@keyframes tpShim{0%{transform:translateX(-120%)}60%,100%{transform:translateX(380%)}}
+.tp-rib{position:absolute;top:12px;right:-38px;transform:rotate(35deg);background:#ffc83d;color:#1a1a1a;font-size:.66rem;font-weight:800;letter-spacing:.09em;padding:3px 42px;pointer-events:none;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tp-tag{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:1px 8px;border-radius:999px;background:#ffc83d;color:#1a1a1a;margin-left:4px;white-space:nowrap;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.tp-shim{animation:none!important}}
 .tmg{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;margin-left:4px}
 .tmg.now{background:var(--pos);color:#fff}.tmg.wait{background:var(--blue-bg);color:var(--blue)}
 .prl{font-size:.76rem;color:var(--muted);margin-top:3px}.prl b{font-weight:700}.prl .pos{color:var(--pos)}.prl .neg{color:var(--muted)}
@@ -2800,7 +2807,7 @@ function t11Row(s, rank) {
   const row = `<tr class="row${rank <= 3 ? ' top3' : ''}" style="--i:${rank}">
     <td class="c-rk"><span class="rk">${rank}</span></td>
     <td class="c-sk"><span class="sbox">${silkPic(r)}</span></td>
-    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}${edgeMini(a, r)}${leakChip(a.race, r, o.odds)}</span>
+    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}${edgeMini(a, r)}${tpTag(a, r)}${leakChip(a.race, r, o.odds)}</span>
       <span class="ln">${esc(raceLabel(a.race))}, ${raceWhen(a)}${a.race.dist ? ', ' + a.race.dist + 'm' : ''} ${clsChip(a.race)}</span>
       <span class="ln m">${[jockeyTxt(r), r.bar ? 'barrier ' + r.bar : ''].filter(Boolean).join(', ') || '&nbsp;'}</span></td>
     <td class="c-wy"><p class="wy" title="${esc(shortWhy(s))}">${esc(shortWhy(s))}</p><span class="sub">${whyBtn(s)}${pickBtn(a.race.id, r)}${o.promo ? '<span class="tag promo">Promo</span>' : ''}</span></td>
@@ -3655,7 +3662,7 @@ function renderPicks(C) {
     return `<div class="pk-r ${hot.cls} ${done || scr ? 'off' : ''}"${hot.attr}>
       ${pkSilk(o)}
       <div class="who"><b>#${it.n} ${esc(it.name)}</b>
-        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? timingTag(race, r) + leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
+        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? tpTag(a, x) + timingTag(race, r) + leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
         <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
         <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
         ${a && x && !done ? promoLine(a, x) : ''}
@@ -3834,6 +3841,21 @@ function bonusPlanHtml(C) {
     <div class="card"><div class="pks-h"><h3>Where to spend a refund promo</h3><span class="muted">bonus back if 2nd–4th</span></div><p class="pk-foot" style="padding-top:8px">Value of a win bet with the promo, bonus refunds counted at 75c a dollar. Every runner in Tracks shows this too.</p><div class="pkl">${topP.map(x => row(x, evTxt(x.v.bonus234), `50% cash back 2nd/3rd ${evTxt(x.v.cash23)}`)).join('')}</div></div>
   </div>`;
 }
+// The very best pick in a race: a value bet (+3%) that fits your formula (Edge 70+), with a 20%+ chance and none of your leaks. Most races have none.
+function topPickOf(a) {
+  if (a._tp !== undefined) return a._tp;
+  let best = null;
+  if (!a.closed && !jumped(a.race)) {
+    const E = edgeBuild();
+    a.act.forEach(r => {
+      if (!(r.win >= 1.7) || !(r.p >= 0.2) || r.p * r.win - 1 < 0.03) return;
+      const sc = edgeScore(E, a, r).score; if (sc < 70 || leakHits(a.race, r).length) return;
+      if (!best || sc > best.sc) best = { n: r.n, sc };
+    });
+  }
+  a._tp = best ? best.n : null; return a._tp;
+}
+const tpTag = (a, r) => a && r && topPickOf(a) === r.n ? '<span class="tp-tag">★ TOP PICK</span>' : '';
 function renderEdge(C) {
   loadClosed();
   if (!S.edgeF) S.edgeF = new Set(LS.get('ls.edgef', ['fit']));
@@ -3884,7 +3906,7 @@ function renderEdge(C) {
     return `<div class="edr ${hot ? 'glow glow-val' : ''}" style="--i:${i}">
       <span class="ring ${hot ? 'hi' : x.score >= 65 ? 'ok' : ''}" style="--v:${x.score}"><b class="num">${x.score}</b></span>
       ${silkPic(r)}
-      <div class="edr-w"><b>#${r.n} ${esc(r.name)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)} ${timingTag(a.race, r)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
+      <div class="edr-w"><b>#${r.n} ${esc(r.name)} ${tpTag(a, r)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)} ${timingTag(a.race, r)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
 </div>
       <div class="edr-m num"><b>${odds$(r.win)}</b>${r.p > 0 ? `<small>${pct(r.p, 0)} win</small>` : ''}${x.ev !== null ? `<small class="${x.ev > 0 ? 'v' : 'n'}">${evTxt(x.ev)}</small>` : ''}</div>
       <div class="edr-a">${pickBtn(a.race.id, r)}<button class="btn sm" data-act="gorace" data-race="${esc(a.race.id)}">Race</button></div>
@@ -4568,8 +4590,8 @@ function runnerRow(a, r0) {
   else if (live) { const tg = targetFor(a, r); bet = `<span class="lab">No bet${tg ? ' · watch ' + odds$(tg) + '+' : ' · no value price'}</span>`; }
   else if (pos >= 0) bet = `<span class="tag ${pos === 0 ? 'promo' : ''}">${['1st', '2nd', '3rd'][pos] || ''}</span>`;
   const flucs = (r.flucs || []).map(x => x >= 100 ? x.toFixed(0) : x.toFixed(2)).join(' › ');
-  const isBest = live && bestPickOf(a) === r, cx = live ? chanceCls(r.p) : '';
-  return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}">
+  const isBest = live && bestPickOf(a) === r, cx = live ? chanceCls(r.p) : '', tp = live && topPickOf(a) === r.n;
+  return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}${tp ? ' toppick' : ''}">${tp ? '<span class="tp-shim" aria-hidden="true"></span><span class="tp-rib" aria-hidden="true">TOP PICK</span>' : ''}
     <div class="c-s">${silk(r.name)}</div>
     <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted" style="font-size:.85rem">(${r.bar})</span>${live ? edgeMini(a, r) + leakChip(a.race, r) : ''}${r.plan && !a.closed ? `<span class="betbadge">BET ${money(r.plan.stake)} ${r.plan.o.type === 'place' ? 'PLACE' : r.plan.o.type === 'win' ? 'WIN' : 'PROMO'}</span>` : ''}${isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${live ? agreeChip(a, r) + moneyChip(r) : ''}${live && !r.scr ? (() => { const bp = bestPrice(r); return Object.keys(r.odds || {}).length && bp.v > r.win * 1.005 ? `<span class="bestbk" style="background:${bookOf(bp.k).bg};color:${bookOf(bp.k).fg}">Best ${esc(bookOf(bp.k).short || bookOf(bp.k).name)} ${odds$(bp.v)}</span>` : ''; })() : ''}<button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}" aria-label="${bk ? 'Remove from' : 'Add to'} blackbook" title="${bk ? 'In your blackbook' : 'Add to blackbook'}">${bk ? '★ Blackbook' : '+ Blackbook'}</button>${tag}${r.scr ? '' : pickBtn(a.race.id, r)}</div>
       <div class="l2">${r.wt ? 'W: ' + r.wt + 'kg · ' : ''}${r.form ? 'F: <span class="num">' + esc(r.form) + '</span>' : ''}</div>${!r.scr && r.win > 1 ? (() => { const op = (r.flucs && r.flucs[0]) || r.win, ch = (r.win - op) / op; return `<div class="opn"><span>Open <b>${odds$(op)}</b></span><span class="ar">→</span><span>Now <b>${odds$(r.win)}</b></span>${Math.abs(ch) >= 0.005 ? `<span class="mvp ${ch < 0 ? 'in' : 'out'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : '<span class="mvp">no move</span>'}${(() => { const fl = r.flucs || []; const lst = fl.length ? fl[fl.length - 1] : 0; if (!(lst > 1) || Math.abs(r.win - lst) / lst < 0.005) return ''; const c = (r.win - lst) / lst; return `<span class="mvp ${c < 0 ? 'in' : 'out'}" title="Since the last price change">${c < 0 ? '▼' : '▲'} ${Math.abs(c * 100).toFixed(0)}% latest</span>`; })()}</div>`; })() : ''}<div class="l2">${sub}</div>${clsLine(a.race, r)}${noteLine(key)}
