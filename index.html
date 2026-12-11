@@ -721,35 +721,79 @@ html.noanim .pxa{display:none}
 .pk-r .sub{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:3px}
 .pk-r .note-in,.pk-r .note-add{margin-top:8px}
 .pk-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-/* My picks: day cards, ranked lists (win chance, value), next to jump */
-.pk-seg{margin:0 0 12px}
+/* My picks: view switch, calendar + day card, ranked lists (win chance, value), next to jump, glows */
+.pk-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:640px}
+.pk-seg button{border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:9px 6px;min-height:40px;cursor:pointer;line-height:1.15}
+.pk-seg button:hover{color:var(--ink);background:var(--surface-2)}
+.pk-seg button[aria-pressed="true"]{background:var(--navy-2);color:var(--on-navy);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pkday-w{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:900px){.pkday-w{grid-template-columns:minmax(290px,340px) minmax(0,1fr)}.pkcal{position:sticky;top:12px}}
+.pkcal{padding:12px;display:grid;gap:10px}
+.pkcal-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pkcal-h b{font-family:var(--head);font-size:1.3rem}
+.pkcal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pkcal-w{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);padding:2px 0}
+.pkcal-d{position:relative;aspect-ratio:1;min-height:38px;border:1px solid transparent;border-radius:10px;background:var(--surface-2);color:var(--ink);font-weight:600;font-size:.92rem;cursor:pointer;display:grid;place-items:center;padding:0}
+.pkcal-d:hover{border-color:var(--blue)}
+.pkcal-d.past{color:var(--muted)}
+.pkcal-d.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.pkcal-d.has{background:color-mix(in srgb,var(--yellow) 22%,var(--surface-2))}
+.pkcal-d.has.past{background:var(--surface-2)}
+.pkcal-d i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--yellow);color:var(--on-yellow);font:700 .68rem/18px var(--mono);font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pkcal-d.past i{background:var(--line);color:var(--ink)}
+.pkcal-d i.won{background:var(--pos);color:#fff}
+.pkcal-d[aria-pressed="true"]{background:var(--navy-2);color:var(--on-navy);border-color:var(--navy-2)}
+.pkcal-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem}
+.pkq{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;font-weight:600;font-size:.8rem;cursor:pointer}
+.pkq b{color:var(--mid);margin-left:2px}
+.pkq[aria-pressed="true"]{background:var(--navy-2);color:var(--on-navy);border-color:transparent}
+.pkq[aria-pressed="true"] b{color:var(--yellow)}
+.pk-none{display:grid;gap:4px;padding:22px 16px;font-size:.9rem}
 .pkd-h{justify-content:flex-start;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:var(--navy-2);color:var(--on-navy);border-bottom:0}
-.pkd-h h3{color:inherit}
+.pkd-h h3{color:inherit;font-size:1.35rem}
 .pkd-d{font-size:.9rem;opacity:.8}
 .pkd-c{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--yellow)}
 .pkd-h .btn.link{color:var(--on-navy)}
+.pkday{overflow:visible}
+.pkday .pk-r{margin:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.pkday .pk-r + .pk-r{border-top:1px solid var(--line)}
+.pk-r.off{opacity:.72}
+.pk-r :is(.silk,.silkpic){width:38px;height:42px}
 .pk-pr{display:grid;justify-items:end;gap:2px;text-align:right}
-.pk-pr b{font-size:1.08rem;font-weight:600}
+.pk-pr b{font-size:1.15rem;font-weight:600}
 .pk-pr small{font-size:.78rem;font-weight:600;color:var(--pos)}
-.pkl{display:grid;gap:6px;padding:10px}
-.pkr{display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:6px 10px;align-items:center;width:100%;text-align:left;background:var(--surface-2);color:var(--ink);border:1px solid transparent;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
-.pkr:hover{border-color:var(--blue)}
-.pkr.soon2{border-color:var(--mid)}
-.pkr :is(.silk,.silkpic){width:30px;height:33px}
-.pkr-n{font-size:.9rem;font-weight:600;color:var(--muted)}
-.pkr-w{display:grid;min-width:0}
+.pk-pr small.v{color:var(--mid)}.pk-pr small.n{color:var(--muted);font-weight:500}
+.pkl{display:grid;gap:8px;padding:10px}
+.pkr{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;gap:6px 10px;align-items:center;width:100%;text-align:left;background:var(--surface-2);color:var(--ink);border:1px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;transition:border-color .15s,transform .15s}
+.pkr:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pkr :is(.silk,.silkpic){width:34px;height:38px}
+.pkr-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted);background:var(--surface)}
+.pkr-n.m1{background:#ffd200;color:#142841}.pkr-n.m2{background:#c9d1db;color:#142841}.pkr-n.m3{background:#d9a066;color:#142841}
+.pkr-w{display:grid;min-width:0;gap:1px}
 .pkr-w b{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkr-w small{font-size:.8rem;color:var(--muted)}
-.pkr-m{display:grid;justify-items:end;gap:2px;font-size:1.12rem;font-weight:600}
+.pkr-m{display:grid;justify-items:end;gap:2px;font-size:1.15rem;font-weight:600}
 .pkr-m small{font-size:.78rem;font-weight:500;color:var(--muted)}
 .pkr-m .cd{font-size:.9rem}
 .pkr-m.pos{color:var(--pos)}.pkr-m.val{color:var(--mid)}.pkr-m.neg{color:var(--neg)}
 .pkr-bar{grid-column:3/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .pkr-bar i{display:block;height:100%;border-radius:3px;background:var(--pos)}
 .pkr-bar.val i{background:var(--mid)}
+.hots{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 1px}
+.hot{font-size:.7rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:999px;line-height:1.3}
+.hot-win{background:var(--pos);color:#fff}.hot-val{background:var(--mid);color:#fff}.hot-soon{background:#ffc400;color:#142841}
+:root[data-theme="dark"] .hot-val{color:#142841}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hot-val{color:#142841}}
+.glow{--gc:var(--pos);position:relative;border-color:var(--gc)!important;box-shadow:0 0 0 1px var(--gc),0 0 16px 2px color-mix(in srgb,var(--gc) 50%,transparent)}
+.glow-win{--gc:var(--pos)}.glow-val{--gc:var(--mid)}.glow-soon{--gc:#ffc400}
+@keyframes pkGlow{0%,100%{box-shadow:0 0 0 1px var(--gc),0 0 10px 1px color-mix(in srgb,var(--gc) 40%,transparent)}50%{box-shadow:0 0 0 1px var(--gc),0 0 24px 6px color-mix(in srgb,var(--gc) 70%,transparent)}}
+html:not(.noanim) .glow{animation:pkGlow 2.6s ease-in-out infinite}
+html:not(.noanim) .glow.g-now{animation-duration:.9s}
+@media (prefers-reduced-motion:reduce){.glow{animation:none!important}.pkr:hover{transform:none}}
 .pk-foot{margin:0;padding:2px 16px 12px;font-size:.84rem;color:var(--muted)}
+.pk-acts .note-add{margin-top:0;align-self:center;padding:5px 10px}
 .hidt{padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-@media (max-width:560px){.pk-r{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:10px 12px} .pkr{padding:8px 10px;gap:6px 8px} .srch-r{grid-template-columns:30px minmax(0,1fr) auto} .srch-r .acts-r{grid-column:2/-1}}
+@media (max-width:560px){.pk-r{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px 12px} .pkday .pk-r{margin:6px} .pk-r :is(.silk,.silkpic){width:34px;height:38px} .pkr{padding:9px 10px;gap:6px 8px;grid-template-columns:24px 30px minmax(0,1fr) auto} .pkr :is(.silk,.silkpic){width:30px;height:33px} .pk-seg button{font-size:.8rem;padding:8px 4px} .srch-r{grid-template-columns:30px minmax(0,1fr) auto} .srch-r .acts-r{grid-column:2/-1}}
 /* day switcher: the week ahead, scrolls sideways on a phone */
 .daybar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .dayb{flex:0 0 auto;display:grid;gap:1px;min-width:104px;text-align:left;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.2}
@@ -3374,6 +3418,8 @@ function pickRunner(it) {
   return { race, r, x, a, scr };
 }
 const PK_VIEWS = [['day', 'By day'], ['win', 'Most likely'], ['value', 'Best value'], ['next', 'Next to jump']];
+// Glow rules: a strong win chance, hot value (with a real chance), and races about to jump
+const PK_HOT_WIN = 0.40, PK_HOT_VAL = 0.20, PK_HOT_VAL_P = 0.15, PK_SOON = 30 * 60000, PK_NOW = 10 * 60000;
 // Each saved pick with its live price, win chance and value (win chance x price - 1)
 function pickRows() {
   return S.shortlist.map(it => {
@@ -3384,76 +3430,121 @@ function pickRows() {
     o.p = o.x && typeof o.x.p === 'number' ? o.x.p : null;
     o.val = o.p !== null && o.now ? o.p * o.now - 1 : null;
     o.live = !o.done && !o.scr && !(isFinite(o.ms) && Date.now() > o.ms + JUMP_GRACE);
+    o.hotWin = o.live && o.p !== null && o.p >= PK_HOT_WIN;
+    o.hotVal = o.live && o.val !== null && o.val >= PK_HOT_VAL && o.p >= PK_HOT_VAL_P;
+    const d = o.ms - Date.now();
+    o.soon = o.live && isFinite(d) && d > -JUMP_GRACE && d < PK_SOON;
     return o;
   });
 }
 const pkSilk = o => o.r ? silkPic(o.r) : silk(o.it.name);
 const pkWhere = o => `${esc(dayLabel(o.it.date))}${isFinite(o.ms) ? ' ' + clockTxt(o.ms) : ''} · ${esc(o.it.venue)} R${o.it.no}`;
-const pkRank = (o, i, metric, cls, bar, sub, extra) => `<button class="pkr ${extra || ''}" data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}">
-    <span class="pkr-n num">${i + 1}</span>${pkSilk(o)}
-    <span class="pkr-w"><b>#${o.it.n} ${esc(o.it.name)}</b><small>${sub}</small></span>
+// Glow classes + chips for a row; which glows to allow depends on the view
+function pkHot(o, kinds) {
+  const k = kinds || 'soon val win', cls = [], chips = [];
+  if (k.includes('soon') && o.soon) { cls.push('glow-soon'); if (o.ms - Date.now() < PK_NOW) cls.push('g-now'); chips.push('<span class="hot hot-soon">Jumping soon</span>'); }
+  if (k.includes('val') && o.hotVal) { cls.push('glow-val'); chips.push('<span class="hot hot-val">Hot value</span>'); }
+  if (k.includes('win') && o.hotWin) { cls.push('glow-win'); chips.push('<span class="hot hot-win">Strong chance</span>'); }
+  if (cls.length) cls.unshift('glow');
+  return { cls: cls.join(' '), chips: chips.join(''), attr: k.includes('soon') && o.live && isFinite(o.ms) ? ` data-gstart="${o.ms}"` : '' };
+}
+// Keeps the "about to jump" glow current between renders
+function pkGlowTick() {
+  document.querySelectorAll('[data-gstart]').forEach(el => {
+    const d = +el.dataset.gstart - Date.now(), soon = d > -JUMP_GRACE && d < PK_SOON;
+    el.classList.toggle('glow-soon', soon); el.classList.toggle('g-now', soon && d < PK_NOW);
+    el.classList.toggle('glow', soon || el.classList.contains('glow-val') || el.classList.contains('glow-win'));
+  });
+}
+setInterval(pkGlowTick, 15000);
+const pkRank = (o, i, metric, cls, bar, sub, hot) => `<button class="pkr ${hot.cls}"${hot.attr} data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}">
+    <span class="pkr-n num ${i < 3 ? 'm' + (i + 1) : ''}">${i + 1}</span>${pkSilk(o)}
+    <span class="pkr-w"><b>#${o.it.n} ${esc(o.it.name)}</b><small>${sub}</small>${hot.chips ? `<span class="hots">${hot.chips}</span>` : ''}</span>
     <span class="pkr-m num ${cls}">${metric}</span>
     ${bar === null ? '' : `<span class="pkr-bar ${cls}"><i style="width:${bar}%"></i></span>`}
   </button>`;
+// Month calendar for By day: days with picks carry a count; tap one to show it
+function pkCalendar(sel, byDate, t) {
+  const m = S.pkMonth || sel.slice(0, 7); S.pkMonthShown = m;
+  const first = new Date(m + '-01T12:00:00'), y = first.getFullYear(), mo = first.getMonth();
+  const days = new Date(y, mo + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const title = first.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
+  let g = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span class="pkcal-w" aria-hidden="true">${d}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let i = 1; i <= days; i++) {
+    const d = m + '-' + String(i).padStart(2, '0'), n = (byDate[d] || []).length;
+    const won = (byDate[d] || []).some(o => o.race && Array.isArray(o.race.result) && o.race.result[0] === o.it.n);
+    g += `<button class="pkcal-d ${n ? 'has' : ''} ${d === t ? 'today' : ''} ${d < t ? 'past' : ''}" data-act="pkday" data-v="${d}" aria-pressed="${d === sel}" aria-label="${esc(dateTxt(d))}${n ? ', ' + n + ' pick' + (n > 1 ? 's' : '') : ''}"><span>${i}</span>${n ? `<i class="${won ? 'won' : ''}">${n}</i>` : ''}</button>`;
+  }
+  const up = Object.keys(byDate).filter(d => d >= t).sort().slice(0, 6);
+  return `<div class="card pkcal">
+    <div class="pkcal-h"><button class="btn sm ico" data-act="pkmon" data-v="-1" aria-label="Previous month">‹</button><b>${esc(title)}</b><button class="btn sm ico" data-act="pkmon" data-v="1" aria-label="Next month">›</button></div>
+    <div class="pkcal-g">${g}</div>
+    ${up.length ? `<div class="pkcal-q"><span class="muted">Coming up</span>${up.map(d => `<button class="pkq" data-act="pkday" data-v="${d}" aria-pressed="${d === sel}">${esc(dayLabel(d) === dateTxt(d) ? dateTxt(d) : dayLabel(d))} <b class="num">${byDate[d].length}</b></button>`).join('')}</div>` : ''}
+  </div>`;
+}
 function renderPicks(C) {
   const st = S.settings, t = perthToday(), v = S.pkView || 'day';
   [...new Set(S.shortlist.map(x => x.date))].forEach(fetchDay);
   let h = `<div class="head-row"><h2>My picks</h2><p>Tap “+ Pick” on any horse to save it here with its price.${st.alertJump !== false ? ' You get a phone reminder 5–40 minutes before each one runs.' : ''}</p></div>`;
   h += searchBox();
   if (!S.shortlist.length) { h += `<div class="card empty"><h3>No picks saved yet</h3><p class="muted">While you scout, tap “+ Pick” on a horse in Snipes, Tracks or search. It shows up here with the price you saw, so you can check later whether it firmed or drifted.</p></div>`; $('#v-picks').innerHTML = h; return; }
-  h += `<div class="seg pk-seg" role="group" aria-label="Show my picks">${PK_VIEWS.map(([k, l]) => `<button data-act="pkview" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`;
+  h += `<div class="pk-seg" role="group" aria-label="Show my picks">${PK_VIEWS.map(([k, l]) => `<button data-act="pkview" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`;
   const rows = pickRows();
   if (v !== 'day') {
     let list, title, note, body;
     if (v === 'win') {
       list = rows.filter(o => o.live && o.p !== null).sort((x, y) => y.p - x.p);
       const top = list.length ? list[0].p : 1;
-      title = 'Most likely to win'; note = 'Best chance first, across every day you’ve saved.';
-      body = list.map((o, i) => pkRank(o, i, pct(o.p, 0), 'pos', Math.max(3, Math.round(o.p / top * 100)), pkWhere(o))).join('');
+      title = 'Most likely to win'; note = `Best chance first, across every day you’ve saved. ${Math.round(PK_HOT_WIN * 100)}%+ glows green.`;
+      body = list.map((o, i) => pkRank(o, i, pct(o.p, 0), 'pos', Math.max(3, Math.round(o.p / top * 100)), pkWhere(o), pkHot(o, 'win'))).join('');
     } else if (v === 'value') {
       list = rows.filter(o => o.live && o.val !== null).sort((x, y) => y.val - x.val);
       const top = list.length && list[0].val > 0 ? list[0].val : 1;
-      title = 'Best value'; note = 'Value = win chance × price − 1: how far the price beats the horse’s real chance. Biggest edge first.';
+      title = 'Best value'; note = `Value = win chance × price − 1: how far the price beats the horse’s real chance. +${Math.round(PK_HOT_VAL * 100)}% or better glows gold.`;
       body = list.map((o, i) => pkRank(o, i, (o.val > 0 ? '+' : '') + Math.round(o.val * 100) + '%', o.val > 0 ? 'val' : 'neg', o.val > 0 ? Math.max(3, Math.round(o.val / top * 100)) : null,
-        `${esc(dayLabel(o.it.date))} · ${odds$(o.now)} · ${pct(o.p, 0)} to win`)).join('');
+        `${esc(dayLabel(o.it.date))} · ${odds$(o.now)} · ${pct(o.p, 0)} to win`, pkHot(o, 'val'))).join('');
     } else {
       list = rows.filter(o => o.live && isFinite(o.ms)).sort((x, y) => x.ms - y.ms);
-      title = 'Next to jump'; note = 'Soonest first. Anything jumping inside 2 hours is outlined.';
-      body = list.map((o, i) => pkRank(o, i, `${cdSpan(o.ms)}${o.now ? `<small>${odds$(o.now)}</small>` : ''}`, '', null, pkWhere(o), o.ms - Date.now() < 2 * 3600000 ? 'soon2' : '')).join('');
+      title = 'Next to jump'; note = 'Soonest first. Glows inside 30 minutes and pulses inside 10.';
+      body = list.map((o, i) => pkRank(o, i, `${cdSpan(o.ms)}${o.now ? `<small>${odds$(o.now)}</small>` : ''}`, '', null, pkWhere(o), pkHot(o, 'soon'))).join('');
     }
     const left = rows.length - list.length;
     h += `<div class="card pks"><div class="pks-h"><h3>${title}</h3></div><p class="pk-foot" style="padding-top:10px">${note}</p>`;
     h += list.length ? `<div class="pkl">${body}</div>` : `<p class="pk-foot">Nothing still to run with a price yet.</p>`;
     if (left) h += `<p class="pk-foot">${left} more ${left === 1 ? 'pick has' : 'picks have'} already run, been scratched or ${left === 1 ? 'has' : 'have'} no price yet. They’re under By day.</p>`;
     h += `</div>`;
-    $('#v-picks').innerHTML = h; return;
+    $('#v-picks').innerHTML = h; pkGlowTick(); return;
   }
-  const dates = [...new Set(S.shortlist.map(x => x.date))].sort((x, y) => (x < t) - (y < t) || (x < y ? -1 : 1));
-  dates.forEach(d => {
-    const items = rows.filter(o => o.it.date === d).sort((x, y) => (x.ms || 0) - (y.ms || 0));
-    const lb = dayLabel(d);
-    h += `<div class="card pks"><div class="pks-h pkd-h"><h3>${esc(lb)}</h3>${lb !== dateTxt(d) ? `<span class="pkd-d">${esc(dateTxt(d))}</span>` : ''}<span class="pkd-c num">${items.length} pick${items.length === 1 ? '' : 's'}</span>${d < t ? `<button class="btn sm link" data-act="pickclear" data-date="${d}">Clear these</button>` : ''}</div>`;
-    h += items.map(o => {
-      const { it, race, r, x, a, scr, ms, now, done } = o, was = it.price;
-      const ch = now && was ? (now - was) / was : 0;
-      const pos = race && Array.isArray(race.result) ? race.result.indexOf(it.n) : -1;
-      const mvTxt = now && was && Math.abs(ch) >= 0.01 ? `<span class="money ${ch < 0 ? 'firm' : 'drift'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : now && was ? '<span class="muted" style="font-size:.78rem">no change</span>' : '';
-      const key = it.raceId + ':' + it.n;
-      return `<div class="pk-r">
-        ${pkSilk(o)}
-        <div class="who"><b>#${it.n} ${esc(it.name)}</b>
-          <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
-          <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
-          ${done ? `<div class="sub"><span class="tag ${pos === 0 ? 'promo' : ''}">${pos >= 0 ? ['Won', '2nd', '3rd', '4th'][pos] : Array.isArray(race.result) && race.result.length ? 'Unplaced' : 'Race run'}</span>${Array.isArray(race.result) && race.result.length ? `<span class="muted">Result ${race.result.join('-')}</span>` : ''}</div>` : ''}
-          ${noteBox(key, 'Note on this horse, e.g. only if over $5', 'Note')}
-          <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
-        </div>
-        <div class="pk-pr num"><b>${now ? odds$(now) : was ? odds$(was) : '–'}</b>${o.p !== null ? `<small>${pct(o.p, 0)} win</small>` : ''}</div>
-      </div>`;
-    }).join('');
-    h += `</div>`;
-  });
-  $('#v-picks').innerHTML = h;
+  // By day: choose a date on the calendar, see that day's picks
+  const byDate = {}; rows.forEach(o => (byDate[o.it.date] = byDate[o.it.date] || []).push(o));
+  const pd = Object.keys(byDate).sort();
+  const sel = S.pkDay || (byDate[t] ? t : pd.find(d => d > t) || pd[pd.length - 1] || t);
+  const items = (byDate[sel] || []).slice().sort((x, y) => (x.ms || 0) - (y.ms || 0));
+  const lb = dayLabel(sel);
+  let day = `<div class="card pks pkday"><div class="pks-h pkd-h"><h3>${esc(lb)}</h3>${lb !== dateTxt(sel) ? `<span class="pkd-d">${esc(dateTxt(sel))}</span>` : ''}<span class="pkd-c num">${items.length} pick${items.length === 1 ? '' : 's'}</span>${sel < t && items.length ? `<button class="btn sm link" data-act="pickclear" data-date="${sel}">Clear these</button>` : ''}</div>`;
+  if (!items.length) day += `<div class="pk-none"><b>No picks on ${esc(dateTxt(sel))}</b><span class="muted">Tap “+ Pick” on a horse running that day and it lands here. Days with picks show a number on the calendar.</span></div>`;
+  day += items.map(o => {
+    const { it, race, r, x, a, scr, ms, now, done } = o, was = it.price, d = it.date;
+    const ch = now && was ? (now - was) / was : 0;
+    const pos = race && Array.isArray(race.result) ? race.result.indexOf(it.n) : -1;
+    const mvTxt = now && was && Math.abs(ch) >= 0.01 ? `<span class="money ${ch < 0 ? 'firm' : 'drift'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : now && was ? '<span class="muted" style="font-size:.78rem">no change</span>' : '';
+    const key = it.raceId + ':' + it.n, hot = pkHot(o), noteAdd = !noteOf(key) && !S.noteOpen.has(key);
+    return `<div class="pk-r ${hot.cls} ${done || scr ? 'off' : ''}"${hot.attr}>
+      ${pkSilk(o)}
+      <div class="who"><b>#${it.n} ${esc(it.name)}</b>
+        ${hot.chips ? `<div class="hots">${hot.chips}</div>` : ''}
+        <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
+        <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
+        ${done ? `<div class="sub"><span class="tag ${pos === 0 ? 'promo' : ''}">${pos >= 0 ? ['Won', '2nd', '3rd', '4th'][pos] : Array.isArray(race.result) && race.result.length ? 'Unplaced' : 'Race run'}</span>${Array.isArray(race.result) && race.result.length ? `<span class="muted">Result ${race.result.join('-')}</span>` : ''}</div>` : ''}
+        ${noteAdd ? '' : noteBox(key, 'Note on this horse, e.g. only if over $5', 'Note')}
+        <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}${noteAdd ? noteBox(key, '', 'Note') : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
+      </div>
+      <div class="pk-pr num"><b>${now ? odds$(now) : was ? odds$(was) : '–'}</b>${o.p !== null ? `<small>${pct(o.p, 0)} win</small>` : ''}${o.val !== null && o.live ? `<small class="${o.val > 0 ? 'v' : 'n'}">${o.val > 0 ? '+' : ''}${Math.round(o.val * 100)}% value</small>` : ''}</div>
+    </div>`;
+  }).join('');
+  day += `</div>`;
+  h += `<div class="pkday-w">${pkCalendar(sel, byDate, t)}${day}</div>`;
+  $('#v-picks').innerHTML = h; pkGlowTick();
 }
 
 /* ============================ TRACKS ============================ */
@@ -5309,6 +5400,8 @@ document.addEventListener('click', e => {
     case 'tkwk': TK.wk = Math.min(0, (TK.wk || 0) + +t.dataset.d); renderAll(); break;
     case 'pfilter': S.pfilter = t.dataset.v; renderAll(); break;
     case 'ptype': S.ptype = t.dataset.v; renderAll(); break;
+    case 'pkday': S.pkDay = t.dataset.v; S.pkMonth = t.dataset.v.slice(0, 7); renderAll(); break;
+    case 'pkmon': { const m = new Date((S.pkMonthShown || perthToday().slice(0, 7)) + '-01T12:00:00'); m.setMonth(m.getMonth() + (+t.dataset.v)); S.pkMonth = m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0'); renderAll(); break; }
     case 'pkview': S.pkView = t.dataset.v; try { localStorage.setItem('ls.pkview', S.pkView); } catch (e) {} renderAll(); break;
     case 'rtier': S.rtier = t.dataset.v; try { localStorage.setItem('ls.rtier', S.rtier); } catch (e) {} renderAll(); break;
     case 'reloadres': loadClosed(true); toast('Checking for new results'); break;
