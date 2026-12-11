@@ -4565,7 +4565,7 @@ function bbScan(days) {
       const pos = c.result.indexOf(r.n) + 1; if (pos < 2 || pos > 4) return;
       const f = Array.isArray(c.fin) ? c.fin.find(x => x[0] === r.n) : null, mg = f ? mgNum(f[2]) : null, px = f && f[3] > 1 ? +f[3] : r.win;
       const { pts, chips } = sig(pos, mg, px, (r.flucs || [])[0], prepOf(r) === 0 ? 'next' : null, /^Leader/i.test(r.esp || ''));
-      if (pts >= 3) add({ name: r.name, d: c.date, pts, chips, r, run: { d: c.date, venue: c.venue, no: c.no, dist: c.dist, track: c.track, pos, mg, px, id: c.id } });
+      if (pts >= 4) add({ name: r.name, d: c.date, pts, chips, r, run: { d: c.date, venue: c.venue, no: c.no, dist: c.dist, track: c.track, pos, mg, px, id: c.id } });
     });
   });
   // 2) upcoming cards: horses whose form-guide last start fits the same signals
@@ -4578,7 +4578,7 @@ function bbScan(days) {
     const ls = x.r.ls; if (m.has(k) || !ls || !(ls.pl >= 2 && ls.pl <= 4)) return;
     if (ls.d && ls.d < from) return;
     const { pts, chips } = sig(ls.pl, mgNum(ls.mg), +ls.sp || 0, 0, prepOf(x.r) === 1 ? 'today' : null, false);
-    if (pts >= 3) add({ name: x.r.name, d: ls.d || '', pts, chips, r: x.r, run: { d: ls.d || '', venue: ls.tk || '', no: null, dist: ls.ds, track: ls.tc, pos: ls.pl, mg: mgNum(ls.mg), px: +ls.sp || null, of: ls.of } });
+    if (pts >= 4) add({ name: x.r.name, d: ls.d || '', pts, chips, r: x.r, run: { d: ls.d || '', venue: ls.tk || '', no: null, dist: ls.ds, track: ls.tc, pos: ls.pl, mg: mgNum(ls.mg), px: +ls.sp || null, of: ls.of } });
   });
   const list = [...m.values()].map(o => Object.assign(o, { next: up.get(normName(o.name)) || null, score: Math.min(99, Math.round(40 + o.pts * 5)) }))
     .sort((a, b) => (b.score - a.score) || ((b.next ? 1 : 0) - (a.next ? 1 : 0)) || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
@@ -4602,7 +4602,7 @@ function bbRecHtml() {
     const note = o.chips.filter(c => c.k !== 'pos').map(c => c.t).join(', ') + (run.venue ? ` (${run.venue}${run.d ? ' ' + dateTxt(run.d) : ''})` : '');
     const runTxt = `${ordTxt(run.pos)}${run.mg !== null && run.mg !== undefined ? ' by ' + run.mg + 'L' : ''}${run.px > 1 ? ' at ' + odds$(run.px) : ''} · ${esc(run.venue || '')}${run.no ? ' R' + run.no : ''}${run.d ? ' · ' + esc(dateTxt(run.d)) : ''}${run.dist ? ' · ' + run.dist + 'm' : ''}${run.track ? ' ' + esc(run.track) : ''}`;
     return `<div class="bbr-i ${o.score >= 80 ? 'glow glow-val' : ''}" style="--i:${i}">
-      <div class="bbr-top">${silkPic(o.r)}<div class="who"><b>${esc(o.name)}</b><small>${o.next ? '' : 'Last start: '}${runTxt}</small></div><span class="ring ${o.score >= 80 ? 'hi' : o.score >= 62 ? 'ok' : ''}" style="--v:${o.score}" title="How strongly the signals point to this horse"><b class="num">${o.score}</b></span></div>
+      <div class="bbr-top">${silkPic(o.r)}<div class="who"><b>${esc(o.name)}</b><small>Last run: ${runTxt}</small></div><span class="ring ${o.score >= 80 ? 'hi' : o.score >= 62 ? 'ok' : ''}" style="--v:${o.score}" title="How strongly the signals point to this horse"><b class="num">${o.score}</b></span></div>
       <div class="hots">${o.chips.map(c => `<span class="why ${c.k === 'pos' ? '' : 'p'}">${esc(c.t)}</span>`).join('')}</div>
       <div class="bbr-f">${nx ? `<button class="bbr-next" data-act="bbgo" data-date="${nx.d}" data-race="${esc(nx.race.id)}">Runs ${esc(dayLabel(nx.d))} · ${esc(nx.race.venue)} R${nx.race.no}${isFinite(Date.parse(nx.race.start)) ? ' ' + clockTxt(Date.parse(nx.race.start)) : ''}${nx.r.win > 1 ? ' · ' + odds$(nx.r.win) : ''}</button>` : `<span class="muted" style="font-size:.8rem">Next run not loaded yet</span>`}
         ${inBB ? `<span class="tag promo">★ In blackbook</span>` : `<button class="btn sm pri" data-act="bbrecadd" data-name="${esc(o.name)}" data-note="${esc(note)}">★ Add</button>`}</div>
