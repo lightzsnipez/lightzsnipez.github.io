@@ -720,9 +720,36 @@ html.noanim .pxa{display:none}
 .pk-r .who b{font-weight:600;font-size:1.02rem}
 .pk-r .sub{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:3px}
 .pk-r .note-in,.pk-r .note-add{margin-top:8px}
-.pk-acts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:170px}
+.pk-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+/* My picks: day cards, ranked lists (win chance, value), next to jump */
+.pk-seg{margin:0 0 12px}
+.pkd-h{justify-content:flex-start;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:var(--navy-2);color:var(--on-navy);border-bottom:0}
+.pkd-h h3{color:inherit}
+.pkd-d{font-size:.9rem;opacity:.8}
+.pkd-c{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--yellow)}
+.pkd-h .btn.link{color:var(--on-navy)}
+.pk-pr{display:grid;justify-items:end;gap:2px;text-align:right}
+.pk-pr b{font-size:1.08rem;font-weight:600}
+.pk-pr small{font-size:.78rem;font-weight:600;color:var(--pos)}
+.pkl{display:grid;gap:6px;padding:10px}
+.pkr{display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:6px 10px;align-items:center;width:100%;text-align:left;background:var(--surface-2);color:var(--ink);border:1px solid transparent;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.pkr:hover{border-color:var(--blue)}
+.pkr.soon2{border-color:var(--mid)}
+.pkr :is(.silk,.silkpic){width:30px;height:33px}
+.pkr-n{font-size:.9rem;font-weight:600;color:var(--muted)}
+.pkr-w{display:grid;min-width:0}
+.pkr-w b{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkr-w small{font-size:.8rem;color:var(--muted)}
+.pkr-m{display:grid;justify-items:end;gap:2px;font-size:1.12rem;font-weight:600}
+.pkr-m small{font-size:.78rem;font-weight:500;color:var(--muted)}
+.pkr-m .cd{font-size:.9rem}
+.pkr-m.pos{color:var(--pos)}.pkr-m.val{color:var(--mid)}.pkr-m.neg{color:var(--neg)}
+.pkr-bar{grid-column:3/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pkr-bar i{display:block;height:100%;border-radius:3px;background:var(--pos)}
+.pkr-bar.val i{background:var(--mid)}
+.pk-foot{margin:0;padding:2px 16px 12px;font-size:.84rem;color:var(--muted)}
 .hidt{padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-@media (max-width:560px){.pk-r{grid-template-columns:30px minmax(0,1fr)} .pk-acts{grid-column:1/-1;justify-content:flex-start;max-width:none} .srch-r{grid-template-columns:30px minmax(0,1fr) auto} .srch-r .acts-r{grid-column:2/-1}}
+@media (max-width:560px){.pk-r{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:10px 12px} .pkr{padding:8px 10px;gap:6px 8px} .srch-r{grid-template-columns:30px minmax(0,1fr) auto} .srch-r .acts-r{grid-column:2/-1}}
 /* day switcher: the week ahead, scrolls sideways on a phone */
 .daybar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .dayb{flex:0 0 auto;display:grid;gap:1px;min-width:104px;text-align:left;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.2}
@@ -1500,7 +1527,7 @@ const DEFAULTS = {
   resFrom: '2026-11-29' // the Results tab counts tracker bets from this Perth date (Start fresh moves it to today)
 };
 const clone = o => JSON.parse(JSON.stringify(o));
-const S = { tab: 'snipes', meet: null, raceId: null, tier: 'all', rtier: (() => { try { const v = localStorage.getItem('ls.rtier'); return ['low', 'mid', 'high'].includes(v) ? v : 'low'; } catch (e) { return 'low'; } })(), settings: clone(DEFAULTS), odds: {}, imported: [], bets: [], blackbook: [], open: new Set(), impPreview: null, pickDate: null,
+const S = { tab: 'snipes', meet: null, raceId: null, tier: 'all', rtier: (() => { try { const v = localStorage.getItem('ls.rtier'); return ['low', 'mid', 'high'].includes(v) ? v : 'low'; } catch (e) { return 'low'; } })(), pkView: (() => { try { const v = localStorage.getItem('ls.pkview'); return ['day', 'win', 'value', 'next'].includes(v) ? v : 'day'; } catch (e) { return 'day'; } })(), settings: clone(DEFAULTS), odds: {}, imported: [], bets: [], blackbook: [], open: new Set(), impPreview: null, pickDate: null,
   legs: [], q: { meet: null, set: 'main', budget: 20, picks: {} }, calWeek: null, why: new Set(), noteOpen: new Set(), shortlist: [], notes: {}, search: '' };
 const Live = { db: null, promos: [], days: [], date: null, cards: {}, raw: {}, res: {}, resAt: {}, fin: {}, odds: {}, oddsAt: {}, unsub: null, closed: null, closedAt: 0, closedBusy: false, cal: {} };
 // "Now a bet" alerts: the plan before the last price update, and the bets already announced
@@ -3346,31 +3373,82 @@ function pickRunner(it) {
   const a = race.status === 'closed' || !r || scr ? null : analyseCached(race), x = a ? a.act.find(y => y.n === it.n) : null;
   return { race, r, x, a, scr };
 }
+const PK_VIEWS = [['day', 'By day'], ['win', 'Most likely'], ['value', 'Best value'], ['next', 'Next to jump']];
+// Each saved pick with its live price, win chance and value (win chance x price - 1)
+function pickRows() {
+  return S.shortlist.map(it => {
+    const o = Object.assign({ it }, pickRunner(it)), race = o.race, r = o.r;
+    o.ms = race ? startMs(race) : Date.parse(it.start);
+    o.now = r && r.win > 1 ? r.win : null;
+    o.done = !!(race && race.status === 'closed');
+    o.p = o.x && typeof o.x.p === 'number' ? o.x.p : null;
+    o.val = o.p !== null && o.now ? o.p * o.now - 1 : null;
+    o.live = !o.done && !o.scr && !(isFinite(o.ms) && Date.now() > o.ms + JUMP_GRACE);
+    return o;
+  });
+}
+const pkSilk = o => o.r ? silkPic(o.r) : silk(o.it.name);
+const pkWhere = o => `${esc(dayLabel(o.it.date))}${isFinite(o.ms) ? ' ' + clockTxt(o.ms) : ''} · ${esc(o.it.venue)} R${o.it.no}`;
+const pkRank = (o, i, metric, cls, bar, sub, extra) => `<button class="pkr ${extra || ''}" data-act="goraceday" data-race="${esc(o.it.raceId)}" data-date="${o.it.date}">
+    <span class="pkr-n num">${i + 1}</span>${pkSilk(o)}
+    <span class="pkr-w"><b>#${o.it.n} ${esc(o.it.name)}</b><small>${sub}</small></span>
+    <span class="pkr-m num ${cls}">${metric}</span>
+    ${bar === null ? '' : `<span class="pkr-bar ${cls}"><i style="width:${bar}%"></i></span>`}
+  </button>`;
 function renderPicks(C) {
-  const st = S.settings, t = perthToday();
+  const st = S.settings, t = perthToday(), v = S.pkView || 'day';
   [...new Set(S.shortlist.map(x => x.date))].forEach(fetchDay);
   let h = `<div class="head-row"><h2>My picks</h2><p>Tap “+ Pick” on any horse to save it here with its price.${st.alertJump !== false ? ' You get a phone reminder 5–40 minutes before each one runs.' : ''}</p></div>`;
   h += searchBox();
   if (!S.shortlist.length) { h += `<div class="card empty"><h3>No picks saved yet</h3><p class="muted">While you scout, tap “+ Pick” on a horse in Snipes, Tracks or search. It shows up here with the price you saw, so you can check later whether it firmed or drifted.</p></div>`; $('#v-picks').innerHTML = h; return; }
+  h += `<div class="seg pk-seg" role="group" aria-label="Show my picks">${PK_VIEWS.map(([k, l]) => `<button data-act="pkview" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`;
+  const rows = pickRows();
+  if (v !== 'day') {
+    let list, title, note, body;
+    if (v === 'win') {
+      list = rows.filter(o => o.live && o.p !== null).sort((x, y) => y.p - x.p);
+      const top = list.length ? list[0].p : 1;
+      title = 'Most likely to win'; note = 'Best chance first, across every day you’ve saved.';
+      body = list.map((o, i) => pkRank(o, i, pct(o.p, 0), 'pos', Math.max(3, Math.round(o.p / top * 100)), pkWhere(o))).join('');
+    } else if (v === 'value') {
+      list = rows.filter(o => o.live && o.val !== null).sort((x, y) => y.val - x.val);
+      const top = list.length && list[0].val > 0 ? list[0].val : 1;
+      title = 'Best value'; note = 'Value = win chance × price − 1: how far the price beats the horse’s real chance. Biggest edge first.';
+      body = list.map((o, i) => pkRank(o, i, (o.val > 0 ? '+' : '') + Math.round(o.val * 100) + '%', o.val > 0 ? 'val' : 'neg', o.val > 0 ? Math.max(3, Math.round(o.val / top * 100)) : null,
+        `${esc(dayLabel(o.it.date))} · ${odds$(o.now)} · ${pct(o.p, 0)} to win`)).join('');
+    } else {
+      list = rows.filter(o => o.live && isFinite(o.ms)).sort((x, y) => x.ms - y.ms);
+      title = 'Next to jump'; note = 'Soonest first. Anything jumping inside 2 hours is outlined.';
+      body = list.map((o, i) => pkRank(o, i, `${cdSpan(o.ms)}${o.now ? `<small>${odds$(o.now)}</small>` : ''}`, '', null, pkWhere(o), o.ms - Date.now() < 2 * 3600000 ? 'soon2' : '')).join('');
+    }
+    const left = rows.length - list.length;
+    h += `<div class="card pks"><div class="pks-h"><h3>${title}</h3></div><p class="pk-foot" style="padding-top:10px">${note}</p>`;
+    h += list.length ? `<div class="pkl">${body}</div>` : `<p class="pk-foot">Nothing still to run with a price yet.</p>`;
+    if (left) h += `<p class="pk-foot">${left} more ${left === 1 ? 'pick has' : 'picks have'} already run, been scratched or ${left === 1 ? 'has' : 'have'} no price yet. They’re under By day.</p>`;
+    h += `</div>`;
+    $('#v-picks').innerHTML = h; return;
+  }
   const dates = [...new Set(S.shortlist.map(x => x.date))].sort((x, y) => (x < t) - (y < t) || (x < y ? -1 : 1));
   dates.forEach(d => {
-    const items = S.shortlist.filter(x => x.date === d).map(it => Object.assign({ it }, pickRunner(it))).sort((x, y) => (Date.parse(x.it.start) || 0) - (Date.parse(y.it.start) || 0));
-    h += `<div class="card pks"><div class="pks-h"><h3>${esc(dayLabel(d))}${d !== t && dayLabel(d) !== dateTxt(d) ? ' <span class="muted" style="font-size:.9rem;font-family:var(--body);font-weight:500">' + esc(dateTxt(d)) + '</span>' : ''}</h3>${d < t ? `<button class="btn sm link" data-act="pickclear" data-date="${d}">Clear these</button>` : ''}</div>`;
-    h += items.map(({ it, race, r, x, a, scr }) => {
-      const ms = race ? startMs(race) : Date.parse(it.start), now = r && r.win > 1 ? r.win : null, was = it.price;
+    const items = rows.filter(o => o.it.date === d).sort((x, y) => (x.ms || 0) - (y.ms || 0));
+    const lb = dayLabel(d);
+    h += `<div class="card pks"><div class="pks-h pkd-h"><h3>${esc(lb)}</h3>${lb !== dateTxt(d) ? `<span class="pkd-d">${esc(dateTxt(d))}</span>` : ''}<span class="pkd-c num">${items.length} pick${items.length === 1 ? '' : 's'}</span>${d < t ? `<button class="btn sm link" data-act="pickclear" data-date="${d}">Clear these</button>` : ''}</div>`;
+    h += items.map(o => {
+      const { it, race, r, x, a, scr, ms, now, done } = o, was = it.price;
       const ch = now && was ? (now - was) / was : 0;
-      const pos = race && Array.isArray(race.result) ? race.result.indexOf(it.n) : -1, done = race && race.status === 'closed';
+      const pos = race && Array.isArray(race.result) ? race.result.indexOf(it.n) : -1;
       const mvTxt = now && was && Math.abs(ch) >= 0.01 ? `<span class="money ${ch < 0 ? 'firm' : 'drift'}">${ch < 0 ? '▼ firmed' : '▲ drifted'} ${Math.abs(ch * 100).toFixed(0)}%</span>` : now && was ? '<span class="muted" style="font-size:.78rem">no change</span>' : '';
       const key = it.raceId + ':' + it.n;
       return `<div class="pk-r">
-        ${silk(it.name)}
+        ${pkSilk(o)}
         <div class="who"><b>#${it.n} ${esc(it.name)}</b>
           <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
-          <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'}${now ? ' · now ' + odds$(now) : ''} ${mvTxt}${x && x.p !== undefined ? ` · ${pct(x.p, 0)} to win` : ''}</div>
+          <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
           ${done ? `<div class="sub"><span class="tag ${pos === 0 ? 'promo' : ''}">${pos >= 0 ? ['Won', '2nd', '3rd', '4th'][pos] : Array.isArray(race.result) && race.result.length ? 'Unplaced' : 'Race run'}</span>${Array.isArray(race.result) && race.result.length ? `<span class="muted">Result ${race.result.join('-')}</span>` : ''}</div>` : ''}
           ${noteBox(key, 'Note on this horse, e.g. only if over $5', 'Note')}
+          <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
         </div>
-        <div class="pk-acts">${race ? `<button class="btn sm" data-act="goraceday" data-race="${esc(it.raceId)}" data-date="${d}">Race</button>` : ''}${race ? sbLink(race) : it.url ? sbLink(it) : ''}${race && r ? copyBtn(race, r, null) : ''}<button class="btn sm ico" data-act="pick" data-race="${esc(it.raceId)}" data-n="${it.n}" aria-label="Remove from My picks" title="Remove">✕</button></div>
+        <div class="pk-pr num"><b>${now ? odds$(now) : was ? odds$(was) : '–'}</b>${o.p !== null ? `<small>${pct(o.p, 0)} win</small>` : ''}</div>
       </div>`;
     }).join('');
     h += `</div>`;
@@ -5231,6 +5309,7 @@ document.addEventListener('click', e => {
     case 'tkwk': TK.wk = Math.min(0, (TK.wk || 0) + +t.dataset.d); renderAll(); break;
     case 'pfilter': S.pfilter = t.dataset.v; renderAll(); break;
     case 'ptype': S.ptype = t.dataset.v; renderAll(); break;
+    case 'pkview': S.pkView = t.dataset.v; try { localStorage.setItem('ls.pkview', S.pkView); } catch (e) {} renderAll(); break;
     case 'rtier': S.rtier = t.dataset.v; try { localStorage.setItem('ls.rtier', S.rtier); } catch (e) {} renderAll(); break;
     case 'reloadres': loadClosed(true); toast('Checking for new results'); break;
     case 'resmodel': S.resModel = !S.resModel; renderAll(); break;
