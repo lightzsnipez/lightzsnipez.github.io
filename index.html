@@ -867,6 +867,27 @@ button.fx{cursor:pointer}button.fx[aria-pressed="true"]{box-shadow:0 0 0 2px var
 html:not(.noanim) .tp-shim{animation:tpShim 3.2s ease-in-out infinite}
 @keyframes tpShim{0%{transform:translateX(-120%)}60%,100%{transform:translateX(380%)}}
 .tp-rib{position:absolute;top:12px;right:-38px;transform:rotate(35deg);background:#ffc83d;color:#1a1a1a;font-size:.66rem;font-weight:800;letter-spacing:.09em;padding:3px 42px;pointer-events:none;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.rsk{display:inline-flex;align-items:center;font-size:.7rem;font-weight:800;padding:1px 8px;border-radius:999px;white-space:nowrap;margin-left:4px;cursor:help;vertical-align:middle}
+.rsk.dodge{background:#e5484d;color:#fff}.rsk.tricky{background:var(--neg-bg);color:var(--neg)}.rsk.clear{background:var(--pos-bg);color:var(--pos)}
+.rchip .rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e5484d;margin-left:4px;vertical-align:middle;box-shadow:0 0 0 2px rgba(229,72,77,.25)}
+.rsk-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:.88rem;line-height:1.45;border:1px solid var(--line)}
+.rsk-box.dodge{background:rgba(229,72,77,.08);border-color:rgba(229,72,77,.5)}.rsk-box.tricky{background:var(--neg-bg)}.rsk-box.clear{background:var(--pos-bg)}
+.rsk-box ul{margin:6px 0 0 18px;padding:0}.rsk-box small{display:block;margin-top:6px;color:var(--muted)}
+.rcp{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.88rem;line-height:1.5}
+.rcp-t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.rcp p{margin:2px 0}
+.rcp-tag{font-size:.7rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink);white-space:nowrap}
+.rcp-tag.fav{background:var(--pos-bg);color:var(--pos)}.rcp-tag.up{background:#ffe9b3;color:#7a4b00}.rcp-tag.close{background:#e8e4ff;color:#4b3aa8}.rcp-tag.dodge{background:#e5484d;color:#fff}
+.drc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.drc-c{padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.drc-c .k{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.drc-c b{font-size:1.15rem}
+.drc-c small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+ul.drc-l{margin:10px 0 0 18px;padding:0;font-size:.9rem;line-height:1.55}
+.drc details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.drc summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:4px 0}
+.drc-row{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.85rem;line-height:1.45}.drc-row:last-child{border-bottom:0}
+.drc-row .rcp-t{margin:0 0 3px}
+.disc-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.df{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--neg-bg);color:var(--neg);cursor:help}.df.ok{background:var(--pos-bg);color:var(--pos)}
+.lg-warn{margin:0 0 8px;padding:7px 10px;border-radius:10px;background:var(--neg-bg);color:var(--neg);font-size:.84rem;font-weight:600;line-height:1.4}.lg-warn.dodge{background:#e5484d;color:#fff}
 .tp-tag{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:1px 8px;border-radius:999px;background:#ffc83d;color:#1a1a1a;margin-left:4px;white-space:nowrap;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.tp-shim{animation:none!important}}
 /* Today dashboard */
@@ -1706,7 +1727,7 @@ function allocate(items, budget) {
 
 /* ============================ state ============================ */
 const DEFAULTS = {
-  v: 3, bankroll: 100, stakeMode: 'spread', maxBetPct: 25, stopLoss: 0, lossCut: 50, kelly: 0.25, maxPct: 5,
+  v: 3, bankroll: 100, stakeMode: 'spread', maxBetPct: 25, stopLoss: 0, lossCut: 50, betCap: 8, stakeCap: 0, kelly: 0.25, maxPct: 5,
   bb: { on: false, positions: '23', max: 50, scope: 'all', races: [], refund: 'bonus' },
   boost: { on: false, pct: 10, tokens: 1 },
   mboost: { on: false, pct: 10 },
@@ -2856,7 +2877,7 @@ function t11Row(s, rank) {
   const row = `<tr class="row${rank <= 3 ? ' top3' : ''}" style="--i:${rank}">
     <td class="c-rk"><span class="rk">${rank}</span></td>
     <td class="c-sk"><span class="sbox">${silkPic(r)}</span></td>
-    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}${edgeMini(a, r)}${tpTag(a, r)}${leakChip(a.race, r, o.odds)}</span>
+    <td class="c-hn"><span class="hn"><b>${horseBtn(a, r, (bk ? '★ ' : '') + esc(r.name))}</b><span class="tier ${s.tier}" title="${esc(TIERS[s.tier][0])}, ${esc(TIERS[s.tier][1])}">${{ low: 'Low', mid: 'Mid', high: 'High' }[s.tier]}</span>${agreeMark(a, r)}${edgeMini(a, r)}${tpTag(a, r)}${riskChip(a)}${leakChip(a.race, r, o.odds)}</span>
       <span class="ln">${esc(raceLabel(a.race))}, ${raceWhen(a)}${a.race.dist ? ', ' + a.race.dist + 'm' : ''} ${clsChip(a.race)}</span>
       <span class="ln m">${[jockeyTxt(r), r.bar ? 'barrier ' + r.bar : ''].filter(Boolean).join(', ') || '&nbsp;'}</span></td>
     <td class="c-wy"><p class="wy" title="${esc(shortWhy(s))}">${esc(shortWhy(s))}</p><span class="sub">${whyBtn(s)}${pickBtn(a.race.id, r)}${o.promo ? '<span class="tag promo">Promo</span>' : ''}</span></td>
@@ -3633,6 +3654,7 @@ const PKBOOKS = ['Sportsbet', 'Betr', 'Picklebet', 'TAB', 'Ladbrokes', 'Neds', '
 function pkLogForm(it, race, r, px) {
   const L = leakHits(race, r, px), bk = S.lastBook && PKBOOKS.includes(S.lastBook) ? S.lastBook : 'Sportsbet';
   return `<form class="pklog-f" data-race="${esc(race.id)}" data-n="${r.n}" data-date="${esc(it.date)}">
+    ${warnHtml(betWarns(race, r.n).filter(x => !/Not one of your picks/.test(x[1])))}
     ${L.length ? `<div class="leak-w">⚠ ${L.map(x => `${esc(EDGE_WHO[x.dim] || '')}${esc(x.val)}: you ${x.w}/${x.n}, ${sgnMoney(x.pl)}`).join(' · ')}. Still want it?</div>` : ''}
     <label>Bookie<select name="book">${PKBOOKS.map(b => `<option${b === bk ? ' selected' : ''}>${b}</option>`).join('')}</select></label>
     <label>Bet<select name="type"><option value="win">Win</option><option value="place">Place</option><option value="bonus">Bonus bet</option></select></label>
@@ -3648,7 +3670,7 @@ document.addEventListener('submit', e => {
   const race = findRace(f.dataset.race, f.dataset.date), n = +f.dataset.n, r = race && (race.runners || []).find(x => x.n === n);
   if (!race || !r) { toast("Couldn't find that race"); return; }
   S.lastBook = book; S.pkLog = null;
-  saveBet({ ts: Date.now(), raceId: race.id, race: raceLabel(race), n, name: r.name, type, label: { win: 'Win', place: 'Place', bonus: 'Bonus bet' }[type], odds, stake, ev: 0, places: 3, result: 'pending', book, manual: true, promo: '', promoBack: 0, j: r.j || '', silk: r.silk || '' },
+  saveBet({ ts: Date.now(), raceId: race.id, race: raceLabel(race), n, name: r.name, type, label: { win: 'Win', place: 'Place', bonus: 'Bonus bet' }[type], odds, stake, ev: 0, places: 3, result: 'pending', book, manual: true, promo: '', promoBack: 0, j: r.j || '', silk: r.silk || '', pick: true },
     `Logged ${money(stake, 2)} on ${r.name} @ ${odds$(odds)}`);
 });
 // Price alert on a pick: reported by the hourly price check (lsLate) once it reaches the price or longer
@@ -3711,7 +3733,7 @@ function renderPicks(C) {
     return `<div class="pk-r ${hot.cls} ${done || scr ? 'off' : ''}"${hot.attr}>
       ${pkSilk(o)}
       <div class="who"><b>#${it.n} ${esc(it.name)}</b>
-        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? tpTag(a, x) + timingTag(race, r) + leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
+        ${hot.chips || (race && r && !done) ? `<div class="hots">${hot.chips}${race && r && !done ? tpTag(a, x) + riskChip(a) + timingTag(race, r) + leakChip(race, r, now || was) : ''}${it.alertPx > 1 && now >= it.alertPx ? `<span class="hot hot-val">Hit your ${odds$(it.alertPx)} alert</span>` : ''}</div>` : ''}
         <div class="sub"><span>${esc(it.venue)} R${it.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''}</span>${isFinite(ms) && !done ? cdSpan(ms) : ''}${x && a ? agreeChip(a, x) + moneyChip(x) : ''}${scr && !done ? '<span class="tag">Scratched</span>' : ''}</div>
         <div class="sub num">${was ? 'Saved at ' + odds$(was) : 'No price when saved'} ${mvTxt}</div>
         ${a && x && !done ? promoLine(a, x) : ''}
@@ -3892,6 +3914,7 @@ function renderToday(C) {
   h += `<div class="card td-money"><span class="k">Today's money</span><b class="num ${pl > 0 ? 'pos' : pl < 0 ? 'neg' : ''}">${settled.length ? sgnMoney(pl, 2) : '$0'}</b><small>${settled.length} settled · ${bets.length - settled.length} running${open ? ' (' + money(open, 2) + ' on)' : ''}</small>
       ${stop > 0 ? `<div class="td-bar"><i style="width:${clamp(-pl / stop * 100, 0, 100)}%"></i></div><small>${pl < 0 ? money(-pl, 2) + ' of your ' + money(stop) + ' stop-loss used' : 'Stop-loss ' + money(stop) + ' a day'}</small>` : `<small>No daily stop-loss set. <button class="btn sm link" data-act="goto" data-tab="settings">Set one</button></small>`}
       <small>Bankroll ${money(st.bankroll)} · stake plan in Snipes</small></div></div>`;
+  h += discHtml(d);
   // top picks today
   const tps = []; C.list.forEach(a => { const n = topPickOf(a); if (n) { const r = a.act.find(x => x.n === n); if (r) tps.push({ a, r }); } });
   h += `<div class="card td-card"><div class="pks-h"><h3>Top picks</h3><span class="muted">beats the market + Edge 70+ + 20% chance + no leaks</span></div>${tps.length ? `<div class="pkl">${tps.sort((x, y) => startMs(x.a.race) - startMs(y.a.race)).map(({ a, r }) => `<button class="bp-r tpk" data-act="gorace" data-race="${esc(a.race.id)}">${silkPic(r)}<span class="who"><b>#${r.n} ${esc(r.name)} <span class="tp-tag">★ TOP PICK</span></b><small>${esc(a.race.venue)} R${a.race.no} · ${clockTxt(startMs(a.race))} · app ${pct(r.p, 0)} vs market ${pct((1 / r.win) / (a.act.reduce((t, x) => t + (x.win > 1 ? 1 / x.win : 0), 0) || 1), 0)} ${timingTag(a.race, r)}</small></span><span class="v num">${odds$(r.win)}</span></button>`).join('')}</div>` : `<p class="pk-foot" style="padding-top:10px">None on this day yet. They're meant to be rare: prices refresh about 8am and before each race, so check back.</p>`}</div>`;
@@ -3905,7 +3928,7 @@ function renderToday(C) {
   const meets = [...new Map(C.list.map(a => [slugify(a.race.venue), a.race])).values()];
   const bs = meets.map(r => ({ r, b: trackBias(r) }));
   h += `<div class="card td-card"><div class="pks-h"><h3>Track bias</h3><span class="muted">from today's results, after 3 races</span></div><div class="td-bias">${bs.map(({ r, b }) => `<div class="tb ${b && b.kind ? 'on' : ''}"><b>${esc(r.venue)}</b><small>${b ? esc(b.txt) : 'Waiting for 3 results'}</small>${b && b.kind ? `<span class="sig">Scores lifted for ${b.kind === 'pace' ? 'leaders and on-pace runners' : b.kind === 'back' ? 'backmarkers' : 'inside gates'}</span>` : ''}</div>`).join('')}</div></div>`;
-  h += timelineHtml(C, rows) + reviewHtml();
+  h += dayRecapHtml(C) + timelineHtml(C, rows) + reviewHtml();
   $('#v-today').innerHTML = h;
 }
 
@@ -4061,7 +4084,8 @@ function bonusPlanHtml(C) {
 function topPickOf(a) {
   if (a._tp !== undefined) return a._tp;
   let best = null;
-  if (!a.closed && !jumped(a.race)) {
+  const rk0 = !a.closed && !jumped(a.race) ? riskOf(a) : null;
+  if (!a.closed && !jumped(a.race) && !(rk0 && rk0.lvl === 'dodge')) {
     const E = edgeBuild(), book = a.act.reduce((t, x) => t + (x.win > 1 ? 1 / x.win : 0), 0) || 1;
     a.act.forEach(r => {
       if (!(r.win >= 1.7) || !(r.p >= 0.2) || r.p < (1 / r.win) / book) return;
@@ -4071,6 +4095,215 @@ function topPickOf(a) {
   }
   a._tp = best ? best.n : null; return a._tp;
 }
+
+/* ============================ RACE RISK: Dodge / Tricky / Clear ============================ */
+// Learned from every finished race in the app: how often the app's top two had the winner, by kind of race.
+// A small logistic model over each race's features scores how readable it is. The least readable fifth of
+// past races sets the Dodge line (next fifth Tricky), the most readable fifth the Clear line. Relearns as results land.
+const RISK = { key: '', at: 0, W: null, b: 0, cut: [0, 0, 1], n: 0, base: 0, R: {}, ev: null, memo: new Map() };
+const riskBand = {
+  fav: v => v < 2.2 ? 'Favourite under $2.20' : v < 3 ? 'Favourite $2.20–$3' : v < 4 ? 'Favourite $3–$4' : 'Favourite $4 or longer (open betting)',
+  size: v => v <= 8 ? '8 or fewer runners' : v <= 11 ? '9–11 runners' : v <= 13 ? '12–13 runners' : '14 or more runners',
+  conf: v => v < 0.2 ? "App unsure (top chance under 20%)" : v < 0.28 ? 'App top chance 20–28%' : v < 0.38 ? 'App top chance 28–38%' : 'App confident (top chance 38%+)',
+  gap: v => v < 0.04 ? 'Top two almost level' : v < 0.12 ? 'Clear top pick' : 'Standout top pick'
+};
+function riskKeys(a) {
+  const act = a.act.filter(r => r.win > 1), out = [];
+  if (act.length < 3 || !a.ranked.length) return out;
+  const fav = Math.min(...act.map(r => r.win)), p1 = a.ranked[0].p || 0, p2 = a.ranked[1] ? a.ranked[1].p || 0 : 0;
+  out.push('fav|' + riskBand.fav(fav), 'size|' + riskBand.size(act.length), 'conf|' + riskBand.conf(p1), 'gap|' + riskBand.gap(p1 - p2));
+  RF_GROUPS.forEach(([g, , fn]) => { if (!/^(kind|region|going|dist)$/.test(g)) return; let k = null; try { k = fn(a); } catch (e) {} if (k) out.push(g + '|' + k[1]); });
+  const deb = act.filter(r => !/\d/.test(String(r.form || ''))).length;
+  if (deb) out.push('deb|' + (deb >= 3 ? '3 or more first starters' : '1–2 first starters'));
+  return out;
+}
+const sigm = z => 1 / (1 + Math.exp(-z));
+function riskBuild() {
+  if (RISK.at && Date.now() - RISK.at < 3000) return RISK;
+  RISK.at = Date.now();
+  const closed = poolRaces().filter(c => c.status === 'closed' && Array.isArray(c.result) && c.result.length);
+  const key = closed.length + '|' + S.settings.market;
+  if (RISK.key === key) return RISK;
+  const rows = [];
+  closed.forEach(c => { let a; try { a = analyse(c); } catch (e) { return; } const ks = riskKeys(a); if (!ks.length) return;
+    const w = c.result[0], t = a.ranked[0], fav = a.act.filter(r => r.win > 1).sort((x, y) => x.win - y.win)[0];
+    rows.push({ ks, y: a.ranked.slice(0, 2).some(r => r.n === w) ? 1 : 0, hit: t.n === w ? 1 : 0, px: t.win, fw: fav && fav.n === w ? 1 : 0 }); });
+  Object.assign(RISK, { key, n: rows.length, memo: new Map(), W: null, R: {}, ev: null });
+  if (rows.length < 120) return RISK;
+  const n = rows.length, base = rows.reduce((t, x) => t + x.y, 0) / n, W = {}, R = {};
+  rows.forEach(x => x.ks.forEach(k => { W[k] = 0; const q = R[k] || (R[k] = { n: 0, y: 0, hit: 0 }); q.n++; q.y += x.y; q.hit += x.hit; }));
+  let b = Math.log(base / (1 - base));
+  for (let it = 0; it < 300; it++) {
+    const G = {}; let gb = 0;
+    rows.forEach(x => { let z = b; x.ks.forEach(k => { z += W[k]; }); const e = sigm(z) - x.y; gb += e; x.ks.forEach(k => { G[k] = (G[k] || 0) + e; }); });
+    b -= gb / n; Object.keys(W).forEach(k => { W[k] -= 1.5 * ((G[k] || 0) / n + 0.01 * W[k]); });
+  }
+  const sc = rows.map(x => { let z = b; x.ks.forEach(k => { z += W[k]; }); return sigm(z); }), srt = sc.slice().sort((p, q) => p - q), qt = f => srt[Math.min(n - 1, Math.floor(f * n))];
+  const cut = [qt(0.2), qt(0.4), qt(0.8)];
+  const grp = (lo, hi) => { const xs = rows.filter((x, i) => sc[i] > lo && sc[i] <= hi), m = xs.length, avg = f => m ? xs.reduce((t, x) => t + f(x), 0) / m : 0;
+    return { n: m, hit: avg(x => x.hit), in2: avg(x => x.y), fav: avg(x => x.fw), roi: avg(x => x.hit ? x.px - 1 : -1) }; };
+  Object.assign(RISK, { W, b, R, base, cut, ev: { dodge: grp(-1, cut[0]), tricky: grp(cut[0], cut[1]), ok: grp(cut[1], cut[2]), clear: grp(cut[2], 2), all: grp(-1, 2) } });
+  return RISK;
+}
+function riskOf(a) {
+  if (!a || !a.race || !a.act) return null;
+  const R = riskBuild(), mk = a.race.id + '|' + (a.race.updatedAt || '') + '|' + R.key + '|' + (a.closed ? 1 : 0);
+  if (R.memo.has(mk)) return R.memo.get(mk);
+  const ks = riskKeys(a); let out = null;
+  if (ks.length && !R.W) { // not enough finished races yet: plain rules
+    const act = a.act.filter(r => r.win > 1), fav = Math.min(...act.map(r => r.win)), p1 = a.ranked[0].p || 0, why = [];
+    if (fav >= 4 && act.length >= 12) why.push({ t: 'Open betting in a big field', n: 0 });
+    if (ks.includes('deb|3 or more first starters')) why.push({ t: '3 or more first starters', n: 0 });
+    if (p1 < 0.18) why.push({ t: 'App unsure (top chance under 18%)', n: 0 });
+    out = { lvl: why.length ? 'dodge' : 'ok', s: null, why };
+  } else if (ks.length) {
+    let z = R.b; ks.forEach(k => { z += R.W[k] || 0; }); const sv = sigm(z);
+    const lvl = sv <= R.cut[0] ? 'dodge' : sv <= R.cut[1] ? 'tricky' : sv > R.cut[2] ? 'clear' : 'ok';
+    const fx = k => { const q = R.R[k] || { n: 0, y: 0, hit: 0 }; return { k, w: R.W[k] || 0, t: k.split('|')[1], n: q.n, in2: q.n ? q.y / q.n : 0, hit: q.n ? q.hit / q.n : 0 }; };
+    const all = ks.map(fx).filter(x => x.n >= 15);
+    const why = lvl === 'clear' ? all.filter(x => x.w > 0.08).sort((x, y) => y.w - x.w).slice(0, 3) : all.filter(x => x.w < -0.08).sort((x, y) => x.w - y.w).slice(0, 3);
+    out = { lvl, s: sv, why };
+  }
+  R.memo.set(mk, out); if (R.memo.size > 800) R.memo.delete(R.memo.keys().next().value);
+  return out;
+}
+const RISK_NAME = { dodge: '⛔ Dodge', tricky: '⚠ Tricky', clear: '✓ Clear race', ok: '' };
+const riskWhy = x => `${x.t}${x.n ? `: the app's top two had the winner ${pct(x.in2)} of the time (${x.n} races)` : ''}`;
+function riskTip(k) {
+  const e = RISK.ev && RISK.ev[k.lvl];
+  const head = { dodge: 'Dodge: one of the hardest kinds of race to read.', tricky: 'Tricky: harder to read than most races.', clear: 'Clear: one of the easiest kinds of race to read.' }[k.lvl] || '';
+  return head + (k.why.length ? ' ' + k.why.map(riskWhy).join('; ') + '.' : '') + (e && e.n ? ` In races like this the app's top pick won ${pct(e.hit)} (${e.n} races, ${evTxt(e.roi)} at $1 a bet).` : '');
+}
+const riskChip = (a, all) => { if (!a || a.closed) return ''; const k = riskOf(a); if (!k || !RISK_NAME[k.lvl] || (k.lvl === 'tricky' && !all)) return '';
+  return `<span class="rsk ${k.lvl}" title="${esc(riskTip(k))}">${RISK_NAME[k.lvl]}</span>`; };
+function riskBox(a) {
+  const k = riskOf(a); if (!k || k.lvl === 'ok') return '';
+  const e = RISK.ev && RISK.ev[k.lvl], all = RISK.ev && RISK.ev.all;
+  const head = { dodge: '⛔ Dodge this race', tricky: '⚠ Tricky race', clear: '✓ Clear race' }[k.lvl];
+  const sub = a.closed ? 'This is how it read before the jump.' : { dodge: 'One of the hardest kinds of race to read. Skip it, or keep the stake tiny.', tricky: 'Harder to read than most. Only bet a strong pick, at a normal stake or less.', clear: 'One of the easiest kinds of race to read. If you bet today, bet races like this.' }[k.lvl];
+  return `<div class="rsk-box ${k.lvl}"><b>${head}.</b> ${sub}${k.why.length ? `<ul>${k.why.map(x => `<li>${esc(riskWhy(x))}${x.n && RISK.base ? `, against ${pct(RISK.base)} in all races` : ''}</li>`).join('')}</ul>` : ''}${e && e.n && all ? `<small>Over ${RISK.n} finished races, the app's top pick won ${pct(e.hit)} in ${{ dodge: 'Dodge', tricky: 'Tricky', clear: 'Clear' }[k.lvl]} races (${evTxt(e.roi)} at $1 a bet) against ${pct(all.hit)} overall.</small>` : ''}</div>`;
+}
+
+/* ============================ RACE RECAP: why it went like it did ============================ */
+const STYLE_TXT = { 'Leaders': 'led', 'On-pace runners': 'raced on the pace', 'Off-pace runners': 'sat just off the pace', 'Midfield runners': 'came from midfield', 'Backmarkers': 'came from the back' };
+function recapOf(a) {
+  const c = a.race, res = Array.isArray(c.result) && c.result.length ? c.result : null; if (!res) return null;
+  const w = (c.runners || []).find(r => r.n === res[0]); if (!w) return null;
+  const f = Array.isArray(c.fin) ? c.fin : [], fx = n => f.find(x => x[0] === n), sp = r => { const x = fx(r.n); return x && x[3] > 1 ? +x[3] : r.win; };
+  const mk = a.act.filter(r => r.win > 1).slice().sort((x, y) => x.win - y.win), mr = mk.findIndex(r => r.n === w.n) + 1;
+  const aw = a.ranked.find(r => r.n === w.n), top = a.ranked[0], fav = mk[0], pos = n => res.indexOf(n) + 1;
+  const favPos = fav ? pos(fav.n) : 0, topPos = top ? pos(top.n) : 0, wpx = sp(w);
+  const m2 = mgNum(f[1] && f[1][2]), m5 = mgNum(f[4] && f[4][2]), st = styleOf(w), rk = riskOf(a), close = (m2 !== null && m2 > 0 && m2 <= 0.3) || (m5 !== null && m5 <= 2);
+  const tags = [];
+  if (mr === 1) tags.push(['fav', 'Favourite won']); else if (wpx >= 10) tags.push(['up', 'Upset at ' + odds$(wpx)]); else if (mr) tags.push(['', ordTxt(mr) + ' favourite won']);
+  if (m2 !== null && m2 > 0 && m2 <= 0.3) tags.push(['close', 'Photo finish']); else if (m5 !== null && m5 <= 2) tags.push(['close', 'Blanket finish']);
+  if (st === 'Leaders' || st === 'On-pace runners') tags.push(['', 'On-pace winner']); else if (st === 'Backmarkers') tags.push(['', 'Came from the back']);
+  if (rk && rk.lvl === 'dodge') tags.push(['dodge', 'Was a Dodge race']); else if (rk && rk.lvl === 'clear') tags.push(['fav', 'Was a Clear race']);
+  const L = [`<b>${esc(w.name)}</b> won at ${odds$(wpx)}, ${mr ? ordTxt(mr) + ' in the betting' : 'unbacked'}${STYLE_TXT[st] ? '. It ' + STYLE_TXT[st] : ''}${w.bar ? ' from barrier ' + w.bar : ''}${m2 !== null && m2 > 0 ? ` and won by ${m2}L` : ''}.`];
+  const plus = [], cd = classDrop(c, w), pr = prepOf(w);
+  if (cd) plus.push(`down in class (${cd.from} to ${cd.to})`);
+  if (pr === 1) plus.push('second-up'); else if (pr === 0) plus.push('first-up');
+  if (w.ls && w.ls.pl >= 1 && w.ls.pl <= 3) plus.push(`${ordTxt(w.ls.pl)} last start${w.ls.pl > 1 && mgNum(w.ls.mg) !== null ? ' by ' + mgNum(w.ls.mg) + 'L' : ''}`);
+  const fl = (w.flucs || []).map(Number).filter(v => v > 1);
+  if (fl.length && wpx > 1) { if (wpx <= fl[0] * 0.8) plus.push(`backed in from ${odds$(fl[0])}`); else if (wpx >= fl[0] * 1.25) plus.push(`drifted from ${odds$(fl[0])}`); }
+  if (biasFits(trackBias(c), w)) plus.push("suited the day's track pattern");
+  if (plus.length) L.push('In its favour: ' + plus.join(', ') + '.');
+  if (fav && favPos !== 1) L.push(`Favourite ${esc(fav.name)} (${odds$(sp(fav))}) ran ${favPos ? ordTxt(favPos) : 'unplaced'}${favPos === 2 && m2 !== null && m2 > 0 ? ', beaten ' + m2 + 'L' : ''}.`);
+  if (top) L.push(top.n === w.n ? `The app's top-rated horse won (${pct(top.p)}).` : `The app's top-rated ${esc(top.name)} ran ${topPos ? ordTxt(topPos) : 'unplaced'}. It had the winner ${aw ? ordTxt(aw.rank) + ' (' + pct(aw.p) + ')' : 'unrated'}.`);
+  if (m5 !== null && m5 <= 2) L.push(`The first five finished within ${m5}L: anyone's race.`);
+  return { tags, lines: L, mr, wpx, favPos, topPos, top1: !!top && top.n === w.n, m2, m5, close, lvl: rk ? rk.lvl : 'ok', st, bar: w.bar || 0, name: w.name };
+}
+function recapHtml(a) {
+  const x = recapOf(a); if (!x) return '';
+  return `<div class="rcp"><div class="rcp-t"><b style="font-size:.8rem;margin-right:2px">Why it went this way</b>${x.tags.map(([k, t]) => `<span class="rcp-tag ${k}">${esc(t)}</span>`).join('')}</div>${x.lines.map(l => `<p>${l}</p>`).join('')}${riskBox(a)}</div>`;
+}
+// The day's results in one card: how the favourites, the app and the Dodge marks went, what worked, and your bets
+function dayRecapHtml(C) {
+  const d = currentDate(), X = C.list.filter(a => Array.isArray(a.race.result) && a.race.result.length).map(a => ({ a, x: recapOf(a) })).filter(o => o.x);
+  const n = X.length; if (n < 3) return '';
+  const cnt = f => X.filter(f).length, fr = (k, m) => m ? `${k}/${m} (${pct(k / m)})` : '—';
+  const favW = cnt(o => o.x.mr === 1), topW = cnt(o => o.x.top1), up = cnt(o => o.x.wpx >= 10), close = cnt(o => o.x.close);
+  const pace = cnt(o => o.x.st === 'Leaders' || o.x.st === 'On-pace runners'), ins = cnt(o => o.x.bar && o.x.bar <= 4);
+  const dz = X.filter(o => o.x.lvl === 'dodge'), cl = X.filter(o => o.x.lvl === 'clear'), all = RISK.ev && RISK.ev.all;
+  const M = {}; X.forEach(o => { const v = o.a.race.venue, m = M[v] || (M[v] = { v, n: 0, fav: 0, top: 0 }); m.n++; if (o.x.mr === 1) m.fav++; if (o.x.top1) m.top++; });
+  const ms = Object.values(M).filter(m => m.n >= 4), hard = ms.filter(m => m.fav / m.n <= 0.25).sort((x, y) => x.fav / x.n - y.fav / y.n), easy = ms.filter(m => m.fav / m.n >= 0.5).sort((x, y) => y.fav / y.n - x.fav / x.n);
+  const bets = S.bets.filter(b => betDate(b) === d && b.result !== 'pending' && b.result !== 'scratched' && b.type !== 'multi');
+  const plOf = bs => bs.reduce((t, b) => { const z = settle(b); return t + z.ret - z.staked; }, 0);
+  const sec = bets.filter(b => b.result === 'second'), meetOf = b => String(b.race || '').replace(/ R\d+$/, '');
+  const L = [];
+  if (hard.length) L.push(`Hard meetings: ${hard.map(m => `<b>${esc(m.v)}</b> (favourites won ${m.fav} of ${m.n})`).join(', ')}.${easy.length ? ` Easier: ${easy.slice(0, 4).map(m => `${esc(m.v)} (${m.fav} of ${m.n})`).join(', ')}.` : ''}`);
+  if (bets.length && hard.length) { const inH = bets.filter(b => hard.some(m => m.v === meetOf(b))); if (inH.length) L.push(`${inH.length} of your ${bets.length} bets were at those hard meetings (${sgnMoney(plOf(inH), 2)}).`); }
+  if (dz.length || cl.length) L.push(`Dodge marks: the app's top pick won ${dz.filter(o => o.x.top1).length} of ${dz.length} Dodge races${cl.length ? ` and ${cl.filter(o => o.x.top1).length} of ${cl.length} Clear races` : ''}.`);
+  if (sec.length >= 3) L.push(`${sec.length} of your ${bets.length} bets ran 2nd${sec.length >= bets.length / 4 ? ': you were on the right kind of horse, but a win bet pays nothing for 2nd. In open races even the best horse often gets beaten' : ''}.`);
+  const F = discFlags(d), off = F.filter(x => x.f.includes('off')), ch = F.filter(x => x.f.includes('chase'));
+  if (off.length) L.push(`Off your picks: ${off.length} bet${off.length === 1 ? '' : 's'}, ${sgnMoney(plOf(off.map(x => x.b).filter(b => b.result !== 'pending')), 2)}. On your picks: ${sgnMoney(plOf(F.filter(x => !x.f.includes('off')).map(x => x.b).filter(b => b.result !== 'pending')), 2)}.`);
+  if (ch.length) L.push(`Chasing: ${ch.length} bet${ch.length === 1 ? '' : 's'} bigger than your usual stake after a loss (${sgnMoney(plOf(ch.map(x => x.b).filter(b => b.result !== 'pending')), 2)}).`);
+  const card = (k, v, sub) => `<div class="drc-c"><span class="k">${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const rows = X.slice().sort((p, q) => (startMs(p.a.race) || 0) - (startMs(q.a.race) || 0));
+  return `<div class="card td-card drc"><div class="pks-h"><h3>Day recap · ${esc(dateTxt(d))}</h3><span class="muted">${n} race${n === 1 ? '' : 's'} run</span></div>
+    <div class="drc-g">${card('Favourites won', fr(favW, n), all && all.fav ? 'usually ' + pct(all.fav) : '')}${card("App's top pick won", fr(topW, n), all && all.hit ? 'usually ' + pct(all.hit) : '')}${card('Upsets ($10+)', up, '')}${card('Close finishes', close, 'photo or first five within 2L')}${card('On-pace winners', fr(pace, n), '')}${card('Barriers 1–4 won', fr(ins, n), '')}</div>
+    ${L.length ? `<ul class="drc-l">${L.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    <details><summary>Race by race: why each one went the way it did</summary>${rows.map(({ a, x }) => `<div class="drc-row"><button class="btn sm link" data-act="gorace" data-race="${esc(a.race.id)}">${esc(a.race.venue)} R${a.race.no}</button><div><div class="rcp-t">${x.tags.map(([k, t]) => `<span class="rcp-tag ${k}">${esc(t)}</span>`).join('')}</div>${x.lines.slice(0, 1).concat(x.lines.filter(l => /^Favourite|^The app/.test(l))).join(' ')}</div></div>`).join('')}</details></div>`;
+}
+
+/* ============================ DISCIPLINE: off-pick bets, chasing, daily limits ============================ */
+const hadPicks = d => S.shortlist.some(x => x.date === d);
+const discOff = b => b.offPick === true || (b.pick !== true && hadPicks(betDate(b)) && !inPicks(b.raceId, b.n));
+const capOf = () => { const st = S.settings; return { bets: st.betCap ?? 8, stake: +st.stakeCap > 0 ? +st.stakeCap : Math.max(5, Math.round((+st.bankroll || 100) * 0.1)) }; };
+function discFlags(d) {
+  const bets = S.bets.filter(b => betDate(b) === d && b.result !== 'scratched' && b.type !== 'multi').slice().sort((x, y) => (x.ts || 0) - (y.ts || 0));
+  const cap = capOf(), out = [];
+  bets.forEach((b, i) => {
+    const prev = bets.slice(0, i), f = [];
+    if (discOff(b)) f.push('off');
+    if (prev.some(x => x.raceId === b.raceId)) f.push('repeat');
+    const lost = prev.some(x => { const rc = findRace(x.raceId, d), ms = rc ? startMs(rc) : NaN; return isFinite(ms) && ms + 120000 < (b.ts || 0) && x.result !== 'pending' && settle(x).ret <= 0; });
+    const stakes = prev.filter(x => x.type !== 'bonus').map(x => +x.stake || 0).filter(v => v > 0).sort((p, q) => p - q), med = stakes.length ? stakes[Math.floor(stakes.length / 2)] : 0;
+    if (b.type !== 'bonus' && lost && med && +b.stake >= med * 1.5) f.push('chase');
+    if (b.type !== 'bonus' && +b.stake > cap.stake) f.push('big');
+    if (cap.bets > 0 && i >= cap.bets) f.push('cap');
+    out.push({ b, f });
+  });
+  return out;
+}
+function discHtml(d) {
+  const F = discFlags(d); if (!F.length) return '';
+  const cap = capOf(), st = S.settings, n = F.length, cash = F.reduce((t, x) => t + (x.b.type === 'bonus' ? 0 : +x.b.stake || 0), 0);
+  const grp = k => F.filter(x => x.f.includes(k)), plOf = xs => xs.reduce((t, x) => { if (x.b.result === 'pending') return t; const z = settle(x.b); return t + z.ret - z.staked; }, 0);
+  const on = F.filter(x => !x.f.includes('off')), sh = st.bankroll > 0 ? cash / st.bankroll : 0;
+  const chip = (cls, t, xs) => xs.length ? `<span class="df ${cls}" title="${esc(xs.map(x => `${x.b.name} ${money(+x.b.stake || 0, 2)}`).join(', '))}">${t} ${xs.length} · ${sgnMoney(plOf(xs), 2)}</span>` : '';
+  return `<div class="card td-card disc"><div class="pks-h"><h3>Discipline check</h3><span class="muted">${n} bet${n === 1 ? '' : 's'}${cap.bets ? ` · limit ${cap.bets} a day` : ''}</span></div>
+    ${cap.bets && n > cap.bets ? `<div class="td-warn">${n - cap.bets} bet${n - cap.bets === 1 ? '' : 's'} over your ${cap.bets}-a-day limit.</div>` : ''}
+    <p class="pk-foot" style="padding-top:8px">Staked ${money(cash, 2)}, ${pct(sh)} of your ${money(st.bankroll)} bankroll.${sh > 0.5 ? ' More than half the bankroll in one day: one bad run wipes it out. A quarter is plenty.' : ''}</p>
+    <div class="disc-f">${chip('ok', 'On your picks', on)}${chip('', 'Off your picks', grp('off'))}${chip('', 'Chasing', grp('chase'))}${chip('', 'Doubled up', grp('repeat'))}${chip('', 'Over ' + money(cap.stake), grp('big'))}</div></div>`;
+}
+// Warnings shown when logging a bet
+function betWarns(race, n) {
+  const d = race.date || currentDate(), w = [], st = S.settings, cap = capOf(), F = discFlags(d);
+  let a = null; try { a = race.status !== 'closed' ? analyseCached(race) : null; } catch (e) {}
+  const k = a ? riskOf(a) : null;
+  if (k && k.lvl === 'dodge') w.push(['dodge', '⛔ Dodge race: one of the hardest kinds to read.' + (k.why[0] ? ' ' + k.why[0].t + '.' : '')]);
+  if (hadPicks(d) && !inPicks(race.id, n)) w.push(['', 'Not one of your picks for today.']);
+  if (F.some(x => x.b.raceId === race.id)) w.push(['', 'You already have a bet in this race.']);
+  if (cap.bets && F.length >= cap.bets) w.push(['', `This is bet ${F.length + 1} today, over your ${cap.bets}-a-day limit.`]);
+  const pl = dayPL(d); if (+st.stopLoss > 0 && pl <= -st.stopLoss) w.push(['', `Stop-loss hit: down ${money(-pl, 2)} today.`]);
+  else if (F.length && F[F.length - 1].b.result !== 'pending' && settle(F[F.length - 1].b).ret <= 0) w.push(['', `Your last bet lost. Same stake or smaller, never bigger (limit ${money(cap.stake)}).`]);
+  return w;
+}
+const warnHtml = w => w.map(([k, t]) => `<div class="lg-warn ${k}">${esc(t)}</div>`).join('');
+// Read-only scan of a day for the race-day review: the model's numbers and a line per finished race
+window.lsDayScan = async (D) => {
+  const day = D || perthToday();
+  if (Live.db && Live.date !== day) { S.pickDate = day; subscribeDay(day); }
+  for (let i = 0; i < 25 && !Object.keys(Live.cards[day] || {}).length; i++) await new Promise(r => setTimeout(r, 400));
+  loadClosed(true); for (let i = 0; i < 80 && (Live.closedBusy || Live.closed === null); i++) await new Promise(r => setTimeout(r, 500));
+  RISK.key = ''; RISK.at = 0; const R = riskBuild(), C = compute();
+  const X = C.list.filter(a => Array.isArray(a.race.result) && a.race.result.length).map(a => ({ a, x: recapOf(a) })).filter(o => o.x).sort((p, q) => (startMs(p.a.race) || 0) - (startMs(q.a.race) || 0));
+  const W = R.W ? Object.entries(R.W).map(([k, w]) => [k, +w.toFixed(2), (R.R[k] || {}).n || 0, R.R[k] && R.R[k].n ? +(R.R[k].y / R.R[k].n).toFixed(2) : 0, R.R[k] && R.R[k].n ? +(R.R[k].hit / R.R[k].n).toFixed(2) : 0]).sort((p, q) => p[1] - q[1]) : [];
+  const open = C.list.filter(a => !a.closed).map(a => { const k = riskOf(a); return a.race.venue + ' R' + a.race.no + '|' + (k ? k.lvl : '?'); });
+  return { trained: R.n, base: R.base, cut: R.cut, ev: R.ev, W, open, rows: X.map(({ a, x }) => [a.race.venue + ' R' + a.race.no, x.lvl, x.mr, x.wpx, x.favPos, x.topPos, x.top1 ? 1 : 0, x.st, x.bar, x.m2, x.m5].join('|')) };
+};
+
 const tpTag = (a, r) => a && r && topPickOf(a) === r.n ? '<span class="tp-tag">★ TOP PICK</span>' : '';
 function renderEdge(C) {
   loadClosed();
@@ -4122,7 +4355,7 @@ function renderEdge(C) {
     return `<div class="edr ${hot ? 'glow glow-val' : ''}" style="--i:${i}">
       <span class="ring ${hot ? 'hi' : x.score >= 65 ? 'ok' : ''}" style="--v:${x.score}"><b class="num">${x.score}</b></span>
       ${silkPic(r)}
-      <div class="edr-w"><b>#${r.n} ${esc(r.name)} ${tpTag(a, r)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)} ${timingTag(a.race, r)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
+      <div class="edr-w"><b>#${r.n} ${esc(r.name)} ${tpTag(a, r)}${riskChip(a)}</b><small>${esc(a.race.venue)} R${a.race.no}${isFinite(ms) ? ' · ' + clockTxt(ms) : ''} ${cdSpan(ms)} ${timingTag(a.race, r)}</small><small>${jName(r.j) ? 'J ' + esc(jName(r.j)) : ''}${r.t ? ' · T ' + esc(r.t) : ''}${styleOf(r) ? ' · ' + esc(styleOf(r).replace(/s$/, '').replace('runner', '')) : ''}</small>
 </div>
       <div class="edr-m num"><b>${odds$(r.win)}</b>${r.p > 0 ? `<small>${pct(r.p, 0)} win</small>` : ''}${x.ev !== null ? `<small class="${x.ev > 0 ? 'v' : 'n'}">${evTxt(x.ev)}</small>` : ''}</div>
       <div class="edr-a">${pickBtn(a.race.id, r)}<button class="btn sm" data-act="gorace" data-race="${esc(a.race.id)}">Race</button></div>
@@ -4175,7 +4408,7 @@ function renderTracks(C) {
   h += `<div class="racebar"><button class="rchip" data-act="race" data-race="" aria-current="${!a}">All races</button>${arr.map(x => {
     const dot = x.act.some(r => r.plan), bk = x.rs.some(r => inBlackbook(r.name));
     const ms = startMs(x.race);
-    return `<button class="rchip ${x.closed ? 'closed' : ''}" data-act="race" data-race="${x.race.id}" aria-current="${a && a.race.id === x.race.id}">R${x.race.no}${isFinite(ms) ? `<span class="tm">${clockTxt(ms)}</span>` : ''}${dot ? '<span class="dot" title="Bet in your plan"></span>' : ''}${bk ? '<span class="bk">★</span>' : ''}</button>`;
+    return `<button class="rchip ${x.closed ? 'closed' : ''}" data-act="race" data-race="${x.race.id}" aria-current="${a && a.race.id === x.race.id}">R${x.race.no}${isFinite(ms) ? `<span class="tm">${clockTxt(ms)}</span>` : ''}${dot ? '<span class="dot" title="Bet in your plan"></span>' : ''}${bk ? '<span class="bk">★</span>' : ''}${(() => { const k = !x.closed && riskOf(x); return k && k.lvl === 'dodge' ? '<span class="rdot" title="Dodge race"></span>' : ''; })()}</button>`;
   }).join('')}</div>`;
   const tb = biasFor(Object.assign({}, r0, { no: 99 }));
   if (!a) h += trackGuide(arr, r0);
@@ -4214,7 +4447,7 @@ function raceLine(a) {
   const planned = a.act.filter(r => r.plan), stake = planned.reduce((s, r) => s + r.plan.stake, 0);
   return `<button class="rl" data-act="race" data-race="${a.race.id}">
     <span class="no">R${a.race.no}${clsChip(a.race)}</span><span class="dist">${isFinite(startMs(a.race)) ? clockTxt(startMs(a.race)) + '<br>' : ''}${a.race.dist ? a.race.dist + 'm' : ''}</span>
-    <span class="pk">${silk(t.name)}<span class="cloth lead">${t.n}</span><b>${esc(t.name)}</b>${(() => { const bp = bestPickOf(a); return bp ? `<span class="tag bestp" title="Best pick: ${esc(bp.name)}">${bp === t ? 'Best pick' : 'Best #' + bp.n}</span>` : ''; })()}${(() => { const v = valueAlt(a); return v ? `<i class="rl-br"></i><span class="tag valp" title="${esc(valueTip(v))}">Value #${v.r.n} ${odds$(v.r.win)}</span>` : ''; })()}</span>
+    <span class="pk">${silk(t.name)}<span class="cloth lead">${t.n}</span><b>${esc(t.name)}</b>${riskChip(a)}${(() => { const bp = bestPickOf(a); return bp ? `<span class="tag bestp" title="Best pick: ${esc(bp.name)}">${bp === t ? 'Best pick' : 'Best #' + bp.n}</span>` : ''; })()}${(() => { const v = valueAlt(a); return v ? `<i class="rl-br"></i><span class="tag valp" title="${esc(valueTip(v))}">Value #${v.r.n} ${odds$(v.r.win)}</span>` : ''; })()}</span>
     <span class="n">${odds$(t.win)}</span><span class="n pc muted">${pct(t.p, 0)}</span>
     <span class="bet">${a.closed ? `<span class="muted">${Array.isArray(a.race.result) && a.race.result.length ? 'Result ' + a.race.result.join('-') : 'Run'}</span>` : stake ? `<span class="tag promo">${money(stake)} · ${planned.length} bet${planned.length > 1 ? 's' : ''}</span>` : '<span class="muted">No bet</span>'}</span>
     ${(() => { const p = racePromos(a); return p && p.here.length ? `<span class="rl-pr">${p.here.map(promoChip).join('')}</span>` : ''; })()}
@@ -4555,7 +4788,7 @@ window.lsResults = async (D, races, note) => {
   if (!window.lsGet || !window.lsWrite) throw new Error('lsResults needs the signed-in app');
   const old = (await window.lsGet('results/' + D)) || {}, r = Object.assign({}, old.r || {}), f = Object.assign({}, old.f || {}), done = [];
   Object.entries(races || {}).forEach(([id, x]) => { const fin = x && Array.isArray(x.fin) ? x.fin.filter(y => Array.isArray(y) && y[0] > 0 && y[1] > 0) : [];
-    if (!fin.length) return; f[id] = fin.slice(0, 6); if (!Array.isArray(r[id]) || r[id].length < fin.length) r[id] = fin.map(y => y[0]); done.push(id); });
+    if (!fin.length) return; f[id] = fin.slice(0, 30).map((y, i) => i < 4 ? y : y.slice(0, 5)); if (!Array.isArray(r[id]) || r[id].length < fin.length) r[id] = fin.map(y => y[0]); done.push(id); });
   const nowIso = new Date().toISOString(), doc = { date: D, updatedAt: nowIso, note: note || old.note || 'Sportsbet results', r, f };
   const w = await window.lsWrite([{ op: 'set', path: 'results/' + D, data: doc }]);
   Live.res[D] = r; Live.fin[D] = f; Live.resAt[D] = nowIso; reOverlay(); try { renderAll(); } catch (e) {}
@@ -4731,13 +4964,13 @@ function raceCard(a) {
   let h = `<article class="card race">${a.closed ? '' : cdBar(startMs(r0))}
     <div class="race-h">
       <div><h2>${esc(r0.venue)} R${r0.no}</h2><div class="sub">${esc(r0.name || '')}</div>
-        <div class="facts">${clsChip(r0)}${isFinite(startMs(r0)) ? `<span>Jumps <b>${clockTxt(startMs(r0))}</b></span>${a.closed ? '' : cdSpan(startMs(r0))}` : ''}${r0.dist ? `<span><b>${r0.dist}m</b></span>` : ''}${r0.track ? `<span>${esc(r0.track)}</span>` : ''}<span><b>${a.n}</b> runners</span><span>${a.places ? `<b>${a.places}</b> places paid` : 'No place betting'}</span><span>Margin <b>${pct(a.book - 1, 0)}</b></span>${r0.updatedAt ? `<span>Odds ${timeTxt(r0.updatedAt)}</span>` : ''}${inRace && !a.closed ? `<span class="tag promo">${money(inRace)} staked here</span>` : ''}${a.closed ? `<span class="tag">${res ? 'Result ' + res.join('-') : 'Race run'}</span>` : ''}</div>
+        <div class="facts">${clsChip(r0)}${riskChip(a, true)}${isFinite(startMs(r0)) ? `<span>Jumps <b>${clockTxt(startMs(r0))}</b></span>${a.closed ? '' : cdSpan(startMs(r0))}` : ''}${r0.dist ? `<span><b>${r0.dist}m</b></span>` : ''}${r0.track ? `<span>${esc(r0.track)}</span>` : ''}<span><b>${a.n}</b> runners</span><span>${a.places ? `<b>${a.places}</b> places paid` : 'No place betting'}</span><span>Margin <b>${pct(a.book - 1, 0)}</b></span>${r0.updatedAt ? `<span>Odds ${timeTxt(r0.updatedAt)}</span>` : ''}${inRace && !a.closed ? `<span class="tag promo">${money(inRace)} staked here</span>` : ''}${a.closed ? `<span class="tag">${res ? 'Result ' + res.join('-') : 'Race run'}</span>` : ''}</div>
         ${(r0.scr || []).length ? `<div class="facts"><span>Scratched: ${esc(r0.scr.join(', '))}</span></div>` : ''}
         <div class="race-note">${noteBox(r0.id, 'Note on this race, e.g. watch the pace, track bias', 'Race note')}</div>
         <div class="facts"><span>Chances from <b>${a.nBooks > 1 ? a.books.map(k => bookOf(k).name).join(' + ') : 'Sportsbet only'}</b></span>${a.ctx && a.ctx.src === 'tab' ? '<span>Pace from TAB speed map</span>' : ''}${a.ctx && a.ctx.bias && (Math.abs(a.ctx.bias.inside) >= .2 || Math.abs(a.ctx.bias.lead) >= .2) ? `<span class="tag str">${biasTxt(a.ctx.bias)}</span>` : ''}</div></div>
       <div class="ra">${a.closed ? '' : `<button class="btn sm ${PINS.has(r0.id) ? 'pri' : ''}" data-act="pinrace" data-race="${r0.id}">${PINS.has(r0.id) ? '📌 Pinned' : '📌 Pin'}</button>`}<a class="btn sm" href="${esc(r0.url || '#')}" target="_blank" rel="noopener">Sportsbet ↗</a><button class="btn sm" data-act="reset-race" data-race="${r0.id}">Reset prices</button></div>
     </div>
-    ${a.closed ? finishLine(a) : ''}
+    ${a.closed ? finishLine(a) + recapHtml(a) : riskBox(a)}
     ${promoPanel(a)}
     ${pickBox(a)}
     ${raceStrip(a)}
@@ -5096,6 +5329,8 @@ function renderSettings(C) {
       <div class="field"><label for="bank">Bankroll ($)</label><input id="bank" type="number" min="1" step="1" value="${st.bankroll}"></div>
       <div class="field"><label for="maxbet">Most on one bet (%)</label><input id="maxbet" type="number" min="1" max="100" step="1" value="${st.maxBetPct}"></div>
       <div class="field"><label for="stoploss">Daily stop-loss ($, 0 = off)</label><input id="stoploss" type="number" min="0" step="1" value="${st.stopLoss || 0}"></div>
+      <div class="field"><label for="betcap">Most bets a day (0 = off)</label><input id="betcap" type="number" min="0" max="100" step="1" value="${st.betCap ?? 8}"></div>
+      <div class="field"><label for="stakecap">Biggest single stake ($, 0 = 10% of bankroll)</label><input id="stakecap" type="number" min="0" step="1" value="${st.stakeCap || 0}"></div>
       <div class="field"><label for="losscut">Stakes after a losing day (%)</label><input id="losscut" type="number" min="10" max="100" step="5" value="${st.lossCut || 100}"></div>
     </div>
     <div class="field"><span class="lbl">Staking</span><div class="seg" role="group"><button data-act="stakemode" data-v="spread" aria-pressed="${st.stakeMode === 'spread'}">Spread whole bankroll</button><button data-act="stakemode" data-v="kelly" aria-pressed="${st.stakeMode === 'kelly'}">Cautious</button></div>
@@ -5270,7 +5505,7 @@ function myResultsHtml() {
 }
 function renderResults(C) {
   loadClosed();
-  let h = myResultsHtml();
+  let h = dayRecapHtml(C) + myResultsHtml();
   h += `<div class="card panel"><div class="ph"><h3>The app's own picks</h3><button class="btn sm" data-act="resmodel" aria-expanded="${!!S.resModel}">${S.resModel ? 'Hide' : 'Show'}</button></div><p class="muted" style="margin:4px 0 0;font-size:.86rem">How every pick the app made would have done at $1 a bet, and the race-type filter (Bet, Half or Skip) that tunes your staking plan.</p></div>`;
   if (S.resModel) h += modelResultsHtml(C);
   h += accuracyHtml();
@@ -6013,6 +6248,7 @@ function openLog(raceId, n, type, planStake) {
   const stake = planStake || (r.plan && r.plan.o.type === o.type ? r.plan.stake : 0) || (type === 'bonus' ? (S.settings.bonusBets > 0 ? Math.min(S.settings.bonusBets, 50) : 10) : 5);
   $('#sheet-root').innerHTML = `<div class="sheet-bg" data-act="closesheet"><form class="card sheet" id="logform" role="dialog" aria-label="Log bet">
     <div class="sh">${silk(r.name)}<div><b>${esc(r.name)}</b><span>${esc(raceLabel(a.race))} · #${r.n} · ${esc(o.label)}</span></div></div>
+    ${warnHtml(betWarns(a.race, r.n))}
     <div class="row3">
       <div class="field"><label for="lg-odds">Price taken</label><input id="lg-odds" type="number" step="0.01" min="1.01" value="${o.odds}" required></div>
       <div class="field"><label for="lg-stake">${type === 'bonus' ? 'Bonus' : 'Stake'} ($)</label><input id="lg-stake" type="number" step="0.5" min="0.5" value="${stake}" required></div>
@@ -6029,7 +6265,7 @@ function openLog(raceId, n, type, planStake) {
     if (type === 'bonus') evNow = r.p * (oddsTaken - 1);
     else { const ratio = (oddsTaken - 1) / (o.odds - 1); evNow = o.outs.reduce((s, [q, x], i) => s + q * (i === 0 ? x * ratio : x), 0); }
     const id = 'bet-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
-    const bet = { ts: Date.now(), raceId: a.race.id, race: raceLabel(a.race), n: r.n, name: r.name, j: r.j || '', silk: /^https:\/\//.test(r.silk || '') ? r.silk : '', type: o.type, label: o.label, odds: oddsTaken, stake: stk, ev: evNow, places: a.places, positions: o.positions || null, bbMax: o.bbMax || null, refund: o.refund || null, result: 'pending' };
+    const bet = { ts: Date.now(), raceId: a.race.id, race: raceLabel(a.race), n: r.n, name: r.name, j: r.j || '', silk: /^https:\/\//.test(r.silk || '') ? r.silk : '', type: o.type, label: o.label, odds: oddsTaken, stake: stk, ev: evNow, places: a.places, positions: o.positions || null, bbMax: o.bbMax || null, refund: o.refund || null, result: 'pending', pick: inPicks(a.race.id, r.n) };
     S.bets.push(Object.assign({ id }, bet)); Store.put(id, bet);
     closeSheet(); renderAll(); toast('Bet saved to tracker');
   });
@@ -6287,6 +6523,8 @@ document.addEventListener('change', e => {
     case 'bank': st.bankroll = num(t.value, 1, 1e7, 100); break;
     case 'maxbet': st.maxBetPct = num(t.value, 1, 100, 25); break;
     case 'stoploss': st.stopLoss = num(t.value, 0, 1e6, 0); break;
+    case 'betcap': st.betCap = num(t.value, 0, 100, 8); break;
+    case 'stakecap': st.stakeCap = num(t.value, 0, 1e6, 0); break;
     case 'losscut': st.lossCut = num(t.value, 10, 100, 50); break;
     case 'bb-on': st.bb.on = t.checked; st.example = false; break;
     case 'bb-max': st.bb.max = num(t.value, 1, 10000, 50); st.example = false; break;
