@@ -4161,7 +4161,7 @@ function riskOf(a) {
     const lvl = sv <= R.cut[0] ? 'dodge' : sv <= R.cut[1] ? 'tricky' : sv > R.cut[2] ? 'clear' : 'ok';
     const fx = k => { const q = R.R[k] || { n: 0, y: 0, hit: 0 }; return { k, w: R.W[k] || 0, t: k.split('|')[1], n: q.n, in2: q.n ? q.y / q.n : 0, hit: q.n ? q.hit / q.n : 0 }; };
     const all = ks.map(fx).filter(x => x.n >= 15);
-    const why = lvl === 'clear' ? all.filter(x => x.w > 0.08).sort((x, y) => y.w - x.w).slice(0, 3) : all.filter(x => x.w < -0.08).sort((x, y) => x.w - y.w).slice(0, 3);
+    const why = lvl === 'clear' ? all.filter(x => x.w > 0.08 && x.in2 > R.base).sort((x, y) => y.w - x.w).slice(0, 3) : all.filter(x => x.w < -0.08 && x.in2 < R.base).sort((x, y) => x.w - y.w).slice(0, 3);
     out = { lvl, s: sv, why };
   }
   R.memo.set(mk, out); if (R.memo.size > 800) R.memo.delete(R.memo.keys().next().value);
