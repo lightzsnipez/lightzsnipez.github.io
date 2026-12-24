@@ -1486,6 +1486,39 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
 .tkw-tips{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface-2);font-size:.9rem}
 .tkw-tips ul{margin:4px 0 0;padding-left:18px}
 
+/* ===== Race form, track top 5, World ===== */
+.fx{padding:4px 16px 16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.fx small,.t5 small,.wd small{color:var(--muted);font-size:.8rem;display:block}
+.fx-top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr);gap:8px 18px;align-items:center;padding:14px 16px;border-radius:var(--r);background:var(--best-bg);border:2px solid var(--best)}
+.fx-n{display:block;font-family:var(--head);font-size:1.9rem;line-height:1.1}
+.fx-top ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:.92rem}
+.fx .up::before,.t5 .up::before{content:"+ ";color:var(--pos);font-weight:800}.fx .dn::before,.t5 .dn::before{content:"− ";color:var(--neg);font-weight:800}
+.fx-sl{margin:0;font-size:.93rem}.fx-note{margin:0;font-size:.82rem}
+.fx-t{width:100%;border-collapse:collapse}.fx-t th{text-align:left;font-size:.8rem;color:var(--muted);padding:4px 5px}
+.fx-t td{padding:7px 5px;border-top:1px solid var(--line);vertical-align:middle}.fx-t tr.fxt td{background:var(--best-bg)}
+.fx-h{display:flex;gap:8px;align-items:center}.fx-h .silk,.fx-h img{width:26px;flex:none}.fx-h b{line-height:1.2}
+.fx-r,.fx-c{display:block;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:.84rem;line-height:1.25}.fx-r b,.fx-c b{font-family:var(--head);font-size:1.15rem}.fx-r small,.fx-c small{font-size:.75rem}
+.fx-c{text-align:center}.fx-r.none{color:var(--muted)}
+.fx .w{background:var(--pos);border-color:var(--pos);color:var(--surface)}.fx .w small{color:inherit}.fx .p{background:var(--blue-bg);border-color:var(--blue)}
+.fx-s b{font-family:var(--head);font-size:1.4rem}.fx-s i,.fx-l i{display:block;height:6px;min-width:44px;border-radius:6px;background:var(--line);overflow:hidden}.fx em{display:block;height:100%;background:var(--blue)}
+.fx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}.fx-b{border:1px solid var(--line);border-radius:10px;padding:11px 13px;display:grid;gap:7px;align-content:start}.fx-b p{margin:0;font-size:.84rem}
+.fx-l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:.88rem}.fx-l>b{font-family:var(--head);font-size:1.25rem}
+.fx-m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.t5{overflow:hidden}.t5-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 16px 10px}
+.t5 ol{list-style:none;margin:0;padding:0}.t5 li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.t5 li>.silk,.t5 li>img{width:34px}.t5-k{font-family:var(--head);font-weight:700;font-size:1.7rem;text-align:center}
+.t5-m{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:1px}.t5-m b{font-family:var(--head);font-size:1.3rem;line-height:1.15}.t5-m:hover b{text-decoration:underline}
+.t5-p{display:grid;justify-items:end;gap:2px;text-align:right}.t5-p>b{font-family:var(--head);font-size:1.55rem;line-height:1}
+.t5-c{font-size:.8rem;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--blue-bg);color:var(--blue)}.t5-c.go{background:var(--pos-bg);color:var(--pos)}.t5-c.no{background:var(--neg-bg);color:var(--neg)}
+.t5 li.one{grid-template-columns:44px 70px minmax(0,1fr) auto;padding-block:18px;background:var(--best-bg);border:2px solid var(--best)}.t5 .one>.silk,.t5 .one>img{width:70px;height:auto}.t5 .one .t5-k,.t5 .one .t5-m b{font-size:2.3rem}.t5 .one .t5-p>b{font-size:2.4rem}
+.wd{overflow:hidden}.wd-r,.wd-x{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:8px 16px}.wd-r{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}.wd-r:hover{background:var(--surface-2)}
+.wd-x div{position:relative;height:18px;font-size:.78rem;color:var(--muted)}.wd-x div span{position:absolute}
+.wd-l{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}.wd-l i{position:absolute;top:9px;height:16px;border-radius:8px;background:repeating-linear-gradient(120deg,var(--muted) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 1px var(--muted)}.wd-l i.full{background:var(--blue);box-shadow:none}.wd-i{text-align:right}
+@media(max-width:760px){.t5 .one .silkpic,.t5 .one .silkpic>*{width:40px;height:auto}.fx{padding-inline:12px}.fx-top{grid-template-columns:auto minmax(0,1fr)}.fx-top ul{grid-column:1/-1}
+.scan thead{display:none}.scan tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:9px 6px}.scan tr.fxt{background:var(--best-bg);border-radius:10px}.scan td{border:0;padding:3px}.fx-t.scan tr.fxt td{background:none}.scan td:first-child,.scan td:nth-child(2){grid-column:1/-1}.scan td[data-l]::before{content:attr(data-l);font-size:.78rem;color:var(--muted);text-transform:capitalize}.scan td[data-l$="0m"]::before,.scan td[data-l$="5m"]::before{text-transform:none}.fx-s{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:6px}
+.recs .fx-h{flex-wrap:wrap;gap:3px 5px}.recs .fx-h>span:last-child{flex-basis:100%}.recs td{padding:6px 2px}.fx-c{padding:3px 2px}
+.t5 li,.t5 li.one{grid-template-columns:24px 40px minmax(0,1fr) auto;gap:8px;padding-inline:10px}.t5 .one>.silk,.t5 .one>img{width:40px}.t5 .one .t5-k{font-size:1.7rem}.t5 .one .t5-m b{font-size:1.6rem}.t5 .one .t5-p>b{font-size:1.8rem}.t5-c{max-width:96px}
+.wd-r,.wd-x{grid-template-columns:minmax(0,1fr) auto;padding-inline:12px}.wd-x>span{display:none}.wd-x div,.wd-l{grid-column:1/-1}.wd-l{order:3;height:24px}.wd-l i{top:5px;height:12px}}
 /* ===== Promos tab ===== */
 .pr-mine{display:grid;gap:12px;align-content:start}
 .agr3{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;color:var(--pos);background:var(--pos-bg);border-radius:999px;padding:1px 7px;white-space:nowrap;margin-left:4px}
@@ -1548,6 +1581,7 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
       <button class="tab" role="tab" data-tab="snipes" id="tab-snipes">Snipes</button>
       <button class="tab" role="tab" data-tab="today" id="tab-today">Today</button>
       <button class="tab" role="tab" data-tab="tracks" id="tab-tracks">Tracks</button>
+      <button class="tab" role="tab" data-tab="world" id="tab-world">World</button>
       <button class="tab" role="tab" data-tab="picks" id="tab-picks">My picks</button>
       <button class="tab" role="tab" data-tab="edge" id="tab-edge">Edge</button>
       <button class="tab" role="tab" data-tab="promos" id="tab-promos">Promos</button>
@@ -1570,6 +1604,7 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
   <section class="view" id="v-picks" role="tabpanel" hidden></section>
   <section class="view" id="v-edge" role="tabpanel" hidden></section>
   <section class="view" id="v-tracks" role="tabpanel" hidden></section>
+  <section class="view" id="v-world" role="tabpanel" hidden></section>
   <section class="view" id="v-promos" role="tabpanel" hidden></section>
   <section class="view" id="v-calendar" role="tabpanel" hidden></section>
   <section class="view" id="v-places" role="tabpanel" hidden></section>
@@ -1605,6 +1640,7 @@ const TAB_ICON = {
   snipes: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
   tracks: '<ellipse cx="12" cy="12" rx="10" ry="6.5"/><ellipse cx="12" cy="12" rx="5" ry="2"/><path d="M12 5.5v4"/>',
   picks: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  world: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   today: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
   edge: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
   promos: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
@@ -1619,7 +1655,7 @@ const TAB_ICON = {
 };
 const tabHtml = (k, label, n) => `<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TAB_ICON[k] || ''}</svg><span class="tl">${label}</span>` + (n ? `<span class="cnt">${n}</span>` : '');
 document.querySelectorAll('.tabs .tab[data-tab]').forEach(b => { b.innerHTML = tabHtml(b.dataset.tab, b.textContent.trim()); });
-const TABS = ['snipes', 'today', 'tracks', 'picks', 'edge', 'promos', 'calendar', 'places', 'multis', 'blackbook', 'results', 'tracker', 'settings', 'paste'];
+const TABS = ['snipes', 'today', 'tracks', 'world', 'picks', 'edge', 'promos', 'calendar', 'places', 'multis', 'blackbook', 'results', 'tracker', 'settings', 'paste'];
 const MIN_EDGE = 0.02;     // a promo bet's own bar (a promo never makes a pick by itself: see setBest)
 const MIN_STRAIGHT = 0.03; // straight bets need 3%: the form edge is less certain
 const MIN_PLACE = 0.05;    // place bets need 5%: place prices carry a bigger margin
@@ -1881,6 +1917,9 @@ function watchLive(db) {
   };
   const promosAll = () => { try { db.collection('promos').onSnapshot(onPromos, () => {}); } catch (e) {} };
   try { db.collection('promos').where('date', '>=', isoDay(addDays(new Date(), -10))).onSnapshot(onPromos, promosAll); } catch (e) { promosAll(); }
+  // Overseas racing: one doc per Perth date with each meeting's races; the cards load when a meeting is opened
+  const onWorld = snap => { Live.world = snap.docs.filter(d => d.exists).map(d => d.data()).filter(x => x && Array.isArray(x.meetings)); if (S.tab === 'world') renderAll(); };
+  try { db.collection('world').where('date', '>=', isoDay(addDays(new Date(), -2))).onSnapshot(onWorld, () => {}); } catch (e) {}
   loadClosed(true); // finished races feed the auto-tuned form weight and the scorecard
 }
 function subscribeDay(date) {
@@ -2015,6 +2054,10 @@ const recOf = v => { const m = /^(\d+):(\d+)-(\d+)-(\d+)/.exec(v || ''); return 
 // A key stat from the Sportsbet form guide (starts:wins-seconds-thirds), found by its label
 const ksRec = (r, re) => { const ks = r.ks; if (!ks) return null; const k = Object.keys(ks).find(l => re.test(String(l).trim())); if (!k) return null; const raw = String(ks[k]).replace(/\s+/g, ''), o = recOf(raw); return o ? Object.assign(o, { raw }) : null; };
 // Effect of a record: win and place rates, shrunk towards what an average runner in this field would do, so 1 or 2 starts count for little
+// Sportsbet names these two records after the track and the trip ("Randwick", "2000m"); TAB calls them Track and Distance
+const ksNamed = (r, name) => name ? ksRec(r, new RegExp('^' + String(name).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i')) : null;
+const ksTrk = (r, race) => ksRec(r, /^track$/i) || ksNamed(r, race.venue);
+const ksDst = (r, race) => ksRec(r, /^dist(ance)?\.?$/i) || (race.dist ? ksNamed(r, race.dist + 'm') : null);
 const recEff = (k, n) => { if (!k || k.s < 2) return null; const bw = 1 / n, bp = Math.min(0.9, 3 / n), w = (k.w + bw * 5) / (k.s + 5), pl = (k.w + k.p + bp * 5) / (k.s + 5); return clamp(Math.log(w / bw) * 0.1 + (pl - bp) * 0.3, -0.15, 0.25); };
 function formInfo(r, race, act, ctx) {
   ctx = ctx || { onp: Array.isArray(race.onpace) ? race.onpace.filter(n => act.some(x => x.n === n)) : [], src: 'sb', frMean: 0, bias: null };
@@ -2028,7 +2071,7 @@ function formInfo(r, race, act, ctx) {
     else if (ex && ex.kind === 'x') add('Had trouble last start: ' + ex.why, ex.up ? .12 : .1, ex.chip);
     else if (ex && ex.kind === 'up') add('Form comment expects improvement: ' + ex.why, .04, ex.chip); }
   const tags = new Set(r.tags || []), wet = /soft|heavy/i.test(race.track || '');
-  const nF = Math.max(act.length, 4), kTrk = ksRec(r, /^track$/i), kDst = ksRec(r, /^dist(ance)?\.?$/i);
+  const nF = Math.max(act.length, 4), kTrk = ksTrk(r, race), kDst = ksDst(r, race);
   [['In Form', .25, 'In form'], ['Track Talent', .2, 'Track record'], ['Striking Dist.', .2, 'Distance record'], ['Proven Winner', .15, 'Proven winner'], ['Place Rate', .1, 'Places often'], ['Ready to Fire', .1, 'Ready to fire']]
     .forEach(([t, v, l]) => { if (!tags.has(t) || (t === 'Track Talent' && kTrk) || (t === 'Striking Dist.' && kDst)) return; add(l + ' (Sportsbet stat)', v, l); });
   // Records from the form guide: wins and placings at this track, this distance and on today's going, shrunk towards the field average
@@ -4411,7 +4454,7 @@ function renderTracks(C) {
     return `<button class="rchip ${x.closed ? 'closed' : ''}" data-act="race" data-race="${x.race.id}" aria-current="${a && a.race.id === x.race.id}">R${x.race.no}${isFinite(ms) ? `<span class="tm">${clockTxt(ms)}</span>` : ''}${dot ? '<span class="dot" title="Bet in your plan"></span>' : ''}${bk ? '<span class="bk">★</span>' : ''}${(() => { const k = !x.closed && riskOf(x); return k && k.lvl === 'dodge' ? '<span class="rdot" title="Dodge race"></span>' : ''; })()}</button>`;
   }).join('')}</div>`;
   const tb = biasFor(Object.assign({}, r0, { no: 99 }));
-  if (!a) h += trackGuide(arr, r0);
+  if (!a) h += topFive(arr, r0.venue) + trackGuide(arr, r0);
   else if (tb) h += `<div class="notice"><p><b>Track bias today</b> (${tb.n} races run): inside barriers placed ${tb.aIn} times vs ${tb.eIn.toFixed(1)} expected${tb.eLd > 0.5 ? `; on-pace runners ${tb.aLd} vs ${tb.eLd.toFixed(1)}` : ''}. ${Math.abs(tb.inside) >= .2 || Math.abs(tb.lead) >= .2 ? biasTxt(tb) + ', so the form rating adjusts the races still to come.' : 'No clear bias yet.'}</p></div>`;
   if (!a) {
     h += `<div class="card meet">${arr.map(raceLine).join('')}</div>`;
@@ -4505,7 +4548,7 @@ const POS_NAME = i => ['1st', '2nd', '3rd'][i] || (i + 1) + 'th';
 const winPcRec = v => { const m = /^(\d+):(\d+)-(\d+)-(\d+)$/.exec(String(v || '').replace(/\s+/g, '')); return m && +m[1] ? `${Math.round(+m[2] / +m[1] * 100)}% won, ${Math.round((+m[2] + +m[3] + +m[4]) / +m[1] * 100)}% placed` : ''; };
 function keyStatsHtml(r, race) {
   const cond = ((race.track || '').match(/^(\w+)/) || [])[1] || '';
-  const hl = k => /^(track|dist|distance)$/i.test(k) || (cond && new RegExp('^' + cond, 'i').test(k));
+  const hl = k => /^(track|dist|distance)$/i.test(k) || k === race.venue || k === race.dist + 'm' || (cond && new RegExp('^' + cond, 'i').test(k));
   const ks = r.ks || {}, keys = Object.keys(ks);
   if (keys.length) return `<div class="hp-ks">${keys.map(k => `<div class="${hl(k) ? 'hl' : ''}"><small>${esc(k)}</small><b>${esc(recFmt(ks[k]))}</b><span>${winPcRec(ks[k])}</span></div>`).join('')}</div>`;
   if (r.fm && r.fm.st) { const st = r.fm.st, L = { car: 'Career', trk: 'This track', dst: 'This distance', td: 'Track and distance', firm: 'Firm', good: 'Good', soft: 'Soft', heavy: 'Heavy', f1: '1st up', s2: '2nd up' };
@@ -4973,6 +5016,7 @@ function raceCard(a) {
     ${a.closed ? finishLine(a) + recapHtml(a) : riskBox(a)}
     ${promoPanel(a)}
     ${pickBox(a)}
+    ${formView(a)}
     ${raceStrip(a)}
     ${speedMap(a)}
     <div class="rr-h"><span></span><span>Runner</span><span>Sportsbet · flucs</span><span>Chance</span><span>Your bet</span><span></span></div>
@@ -4981,6 +5025,115 @@ function raceCard(a) {
   </article>`;
   h += `<p class="muted" style="font-size:.85rem">${liveOn() ? 'Prices refresh about 8am Perth on race mornings, then again in the hour before each race.' : 'Prices are from the saved card.'} Type a live price into any box (edited boxes turn yellow) or paste the full card in Paste card.${(r0.tips || []).length ? ' Sportsbet tipster: ' + r0.tips.join('-') + '.' : ''}</p>`;
   return h;
+}
+/* ============================ RACE FORM + TRACK TOP 5 ============================ */
+// A horse's last three runs, newest first: the last start (ls) and the two before it (l3)
+function runsOf(r) {
+  const o = []; if (r.ls && r.ls.pl && r.ls.of > 1) o.push({ d: r.ls.d, tk: r.ls.tk, ds: r.ls.ds, pl: r.ls.pl, of: r.ls.of, mg: r.ls.mg, cl: r.ls.cl });
+  (r.l3 || []).forEach(x => { if (x[3] && x[4] > 1) o.push({ d: x[0], tk: x[1], ds: x[2], pl: x[3], of: x[4], mg: x[5] }); });
+  return o.slice(0, 3);
+}
+const beatPc = x => (x.of - x.pl) / (x.of - 1) * 100;
+const goingOf = race => ((race.track || '').match(/^(firm|good|soft|heavy|synthetic|fast|dead|slow)/i) || [])[1];
+const ksGoing = (r, race) => { const g = goingOf(race); return g ? ksRec(r, new RegExp('^' + g + '$', 'i')) : null; };
+// Form score out of 100: recent runs 35, class 20, track and trip 20, going 15, fitness 10. It describes form only. Prices already
+// hold most of it: over 599 finished races (Nov-Dec 2026) the best form score won 20% and the favourite 30%, so it never makes a pick.
+function formScore(r, race) {
+  if (r._fs !== undefined) return r._fs;
+  const runs = runsOf(r); if (!runs.length) return (r._fs = null);
+  const W = [.5, .3, .2]; let a = 0, b = 0; runs.forEach((x, i) => { a += W[i] * beatPc(x); b += W[i]; });
+  const rate = k => k ? clamp((k.w + .45 * k.p + .9) / (k.s + 3) / .6 * 100, 0, 100) : 50, l = classLvl(runs[0].cl), t = classLvl(race.name);
+  const p = r.prep, fit = p == null ? 60 : p === 0 ? 45 : p === 1 ? 80 : p <= 4 ? 100 : 65;
+  return (r._fs = Math.round(.35 * a / b + .2 * (l !== null && t !== null ? clamp(60 + (l - t) * 1.5, 0, 100) : 60) + .1 * (rate(ksTrk(r, race)) + rate(ksDst(r, race))) + .15 * rate(ksGoing(r, race)) + .1 * fit));
+}
+function formWhy(r, race) {
+  const up = [], dn = [], runs = runsOf(r), T = ksTrk(r, race), D = ksDst(r, race), G = ksGoing(r, race), g = (goingOf(race) || '').toLowerCase(), win = n => n + ' win' + (n > 1 ? 's' : '');
+  if (runs.length === 3 && runs.every(x => x.pl <= 3)) up.push('Top three in each of the last three runs'); else if (runs[0] && runs[0].pl === 1) up.push('Won last start at ' + runs[0].tk);
+  if (T && T.w) up.push(`${win(T.w)} from ${T.s} at this track`); else if (T && T.s >= 5) dn.push(`No wins from ${T.s} at this track`);
+  if (D && D.w) up.push(`${win(D.w)} from ${D.s} at ${race.dist}m`); else if (D && D.s >= 3 && !D.p) dn.push(`Never placed in ${D.s} runs at ${race.dist}m`);
+  if (G && G.s >= 4) { const p = (G.w + G.p) / G.s; if (p >= .55) up.push(`Top three in ${G.w + G.p} of ${G.s} on ${g}`); else if (p <= .15) dn.push(`Top three in only ${G.w + G.p} of ${G.s} on ${g}`); }
+  const l = classLvl(runs[0] && runs[0].cl), t = classLvl(race.name); if (l !== null && t !== null) { if (l - t >= 8) up.push('Drops in class from ' + runs[0].cl); else if (t - l >= 12) dn.push('Steps up in class from ' + runs[0].cl); }
+  if (runs[0] && beatPc(runs[0]) < 30) dn.push(`Finished ${ordN(runs[0].pl)} of ${runs[0].of} last start`);
+  if (r.prep === 0) dn.push('First run back from a break');
+  if (runs.length < 3) dn.push(runs.length ? `Only ${runs.length} recent run${runs.length > 1 ? 's' : ''} on file` : 'No past runs to go on');
+  return { up, dn };
+}
+const fxPx = r => r.win > 1 ? odds$(r.win) : 'No price yet';
+const fxDay = d => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : x.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) + (x.getFullYear() !== new Date().getFullYear() ? ' ' + x.getFullYear() : ''); };
+const fxMg = x => x.mg ? `${x.pl === 1 ? 'won' : 'beaten'} by ${esc(x.mg)}` : '';
+const fxWho = (a, r, sub) => `<span class="fx-h"><span class="cloth${a.ranked[0] === r ? ' lead' : ''}">${r.n}</span>${silkPic(r)}<span><b>${a.race.world ? esc(r.name) : horseBtn(a, r, esc(r.name))}</b><small>${sub}</small></span></span>`;
+const fxRun = x => x ? `<span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}"><b>${ordN(x.pl)}</b> of ${x.of}<small>${esc(x.tk)}</small><small>${x.ds ? x.ds + 'm' : ''}${x.mg ? ', ' + fxMg(x) : ''}</small></span>` : '<span class="fx-r none">No run</span>';
+const fxRec = k => `<span class="fx-c ${k && k.s && k.w / k.s >= .35 ? 'w' : k && k.s && (k.w + k.p) / k.s >= .5 ? 'p' : ''}">${k && k.s ? `<b>${k.w}/${k.s}</b><small>${k.w + k.p} top 3</small>` : '<b>–</b><small>none</small>'}</span>`;
+const FX_VIEWS = [['scan', 'Quick scan'], ['runs', 'Last 3 runs'], ['recs', 'Records'], ['met', 'Met before']];
+function formView(a) {
+  const race = a.race, rs = a.act.slice().sort((x, y) => (formScore(y, race) ?? -1) - (formScore(x, race) ?? -1) || x.win - y.win);
+  if (!rs.length) return '';
+  if (!rs.some(r => formScore(r, race) !== null)) return '<section class="fx"><h3>Race form</h3><p class="muted">No past runs on this card.</p></section>';
+  const v = S.fview || 'scan', top = a.ranked[0], w = formWhy(top, race), g = goingOf(race), fr = rs.indexOf(top) + 1, sleeper = !a.noPx && rs.slice(0, 3).find(r => a.ranked.indexOf(r) >= 3);
+  let h = `<section class="fx"><h3>Race form</h3>
+    <div class="fx-top">${silkPic(top, 'xl')}<div><small>${a.noPx ? 'Best form' : 'Most likely winner'}</small><b class="fx-n">${top.n}. ${esc(top.name)}</b><span>${a.noPx ? `Form score ${formScore(top, race) ?? '–'}. No prices on this race yet.` : `${pct(top.p, 0)} chance at ${odds$(top.win)}. ${fr === 1 ? 'Best form in the race too.' : ordN(fr) + ' best form in the race.'}`}</span></div>
+    <ul>${w.up.slice(0, 4).map(x => `<li class="up">${esc(x)}</li>`).join('')}${w.dn.slice(0, 3).map(x => `<li class="dn">${esc(x)}</li>`).join('')}</ul></div>`;
+  if (sleeper) h += `<p class="fx-sl"><b>Better form than its price: ${sleeper.n}. ${esc(sleeper.name)}, ${odds$(sleeper.win)}.</b> ${ordN(rs.indexOf(sleeper) + 1)} on form, ${ordN(a.ranked.indexOf(sleeper) + 1)} most likely. ${formWhy(sleeper, race).up.slice(0, 2).map(esc).join('. ')}</p>`;
+  h += `<div class="seg" role="group" aria-label="Form view">${FX_VIEWS.map(([k, t]) => `<button data-act="fview" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</div>`;
+  if (v === 'runs') h += `<div class="fx-g">${rs.map(r => `<div class="fx-b">${fxWho(a, r, fxPx(r))}${runsOf(r).map(x => `<div class="fx-l"><b>${ordN(x.pl)}</b><span>${esc(x.tk)} ${x.ds ? x.ds + 'm' : ''}${x.d ? ', ' + fxDay(x.d) : ''}<small>${x.cl ? esc(x.cl) + ', ' : ''}${x.of} runners${x.mg ? ', ' + fxMg(x) : ''}</small><i><em style="width:${beatPc(x).toFixed(0)}%"></em></i></span></div>`).join('') || '<p class="muted">No past runs</p>'}${r.cm ? `<p class="muted">${esc(r.cm)}</p>` : ''}</div>`).join('')}</div><p class="muted">The bar is the share of rivals beaten, so 6th of 20 shows as the good run it was.</p>`;
+  else if (v === 'recs') h += `<table class="fx-t recs"><thead><tr><th>Horse</th><th>Career</th><th>Track</th><th>${race.dist ? race.dist + 'm' : 'Trip'}</th><th>${g ? esc(g[0].toUpperCase() + g.slice(1).toLowerCase()) : 'Going'}</th></tr></thead><tbody>${rs.map(r => `<tr><td>${fxWho(a, r, fxPx(r))}</td>${[ksRec(r, /^career$/i), ksTrk(r, race), ksDst(r, race), ksGoing(r, race)].map(k => `<td>${fxRec(k)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="muted">Wins from starts, with top-three finishes underneath.</p>`;
+  else if (v === 'met') {
+    const m = new Map(), put = (d, tk, n, pl, x) => { if (!d || !pl) return; const k = d + '|' + tk; if (!m.has(k)) m.set(k, { d, tk, l: new Map(), x: null }); const o = m.get(k); o.l.set(n, pl); if (x) o.x = x; };
+    rs.forEach(r => { runsOf(r).forEach(x => put(x.d, x.tk + '|' + (x.ds || ''), r.n, x.pl, x)); });
+    rs.forEach(r => (r.hh || []).forEach(q => { const k = [...m.values()].find(o => o.d === q[1] && o.tk.startsWith(q[2]) && o.l.get(r.n) === q[3]); const tk = k ? k.tk : q[2] + '|'; put(q[1], tk, r.n, q[3]); if (rs.some(z => z.n === q[0])) put(q[1], tk, q[0], q[4]); }));
+    const gs = [...m.values()].filter(o => o.l.size > 1).sort((x, y) => x.d < y.d ? 1 : -1).slice(0, 12);
+    h += gs.length ? `<div class="fx-g">${gs.map(o => `<div class="fx-b"><b>${esc(o.tk.replace('|', ' ').trim())}${/\d$/.test(o.tk) ? 'm' : ''}</b><small>${fxDay(o.d)}${o.x ? ', ' + o.x.of + ' runners' : ''}</small>${[...o.l].sort((x, y) => x[1] - y[1]).map(([n, pl]) => { const r = rs.find(z => z.n === n); return `<div class="fx-m"><span class="cloth">${n}</span><span>${esc(r.name)}</span><b>${ordN(pl)}</b></div>`; }).join('')}</div>`).join('')}</div>` : '<p class="muted">None of these horses have met in their recent runs.</p>';
+  } else h += `<table class="fx-t scan"><thead><tr><th>Horse</th><th>Form</th><th>Last start</th><th>2 back</th><th>3 back</th><th>Track</th><th>${race.dist ? race.dist + 'm' : 'Trip'}</th><th>${g ? esc(g[0].toUpperCase() + g.slice(1).toLowerCase()) : 'Going'}</th></tr></thead><tbody>${rs.map(r => { const s = formScore(r, race), x = runsOf(r); return `<tr class="${r === top ? 'fxt' : ''}"><td>${fxWho(a, r, fxPx(r) + (r.p ? ', ' + pct(r.p, 0) + ' chance' : ''))}</td><td><span class="fx-s"><b>${s ?? '–'}</b><i><em style="width:${s || 0}%"></em></i></span></td>${[0, 1, 2].map(i => `<td>${fxRun(x[i])}</td>`).join('')}<td data-l="Track">${fxRec(ksTrk(r, race))}</td><td data-l="${race.dist || ''}m">${fxRec(ksDst(r, race))}</td><td data-l="${g ? esc(g) : 'Going'}">${fxRec(ksGoing(r, race))}</td></tr>`; }).join('')}</tbody></table>`;
+  return h + `<p class="muted fx-note">Solid green is a win, or a record that wins 35% or more. Outlined is a top three. Form score is out of 100. Use it to read the race, not to bet on its own: over 599 finished races the best form score won 20%, the favourite 30%.</p></section>`;
+}
+// The five likeliest winners at one meeting, one horse a race, each with a plain call: bet now, wait for a price, or skip
+function topFive(arr, venue, world) {
+  const byForm = world && !arr.every(a => !a.noPx), sc = a => byForm ? formScore(a.ranked[0], a.race) || 0 : a.ranked[0].p || 0;
+  const l = arr.filter(a => a.ranked[0] && sc(a)).sort((x, y) => sc(y) - sc(x)).slice(0, 5);
+  if (!l.length) return '';
+  return `<section class="card t5"><div class="t5-h"><h3>Top 5 at ${esc(venue)}</h3><span class="muted">${byForm ? 'The best form horses, one per race. Prices open close to the jump.' : "The day's most likely winners, one per race"}</span></div><ol>${l.map((a, i) => {
+    const r = a.ranked[0], w = formWhy(r, a.race), res = Array.isArray(a.race.result) && a.race.result.length ? a.race.result : null, pos = res ? res.indexOf(r.n) : -1, k = !world && !a.closed && riskOf(a), ms = startMs(a.race);
+    let call = ''; if (res) call = `<span class="t5-c ${pos === 0 ? 'go' : ''}">${pos === 0 ? 'Won' : pos > 0 && pos < 4 ? 'Ran ' + ordN(pos + 1) : 'Unplaced'}</span>`;
+    else if (a.closed) call = '<span class="t5-c">Race run</span>';
+    else if (!world) { const ok = r.own && r.own.ev >= barOf(r.own), t = targetFor(a, r); call = k && k.lvl === 'dodge' ? '<span class="t5-c no">Skip: hard race to read</span>' : ok ? '<span class="t5-c go">Bet now</span>' : t && t <= r.win * 1.4 ? `<span class="t5-c">Wait for ${odds$(t)}+</span>` : '<span class="t5-c no">Skip: price too short</span>'; }
+    return `<li class="${i ? '' : 'one'}"><span class="t5-k">${i + 1}</span>${silkPic(r, i ? '' : 'xl')}<button class="t5-m" data-act="${world ? 'wrace' : 'race'}" data-${world ? 'v' : 'race'}="${esc(a.race.id)}"><b>${esc(r.name)}</b><span>Race ${a.race.no}${isFinite(ms) ? ', ' + clockTxt(ms) : ''}${r.j ? '. ' + esc(r.j) : ''}</span>${w.up[0] ? `<small class="up">${esc(w.up.slice(0, i ? 1 : 3).join('. '))}</small>` : ''}${w.dn[0] ? `<small class="dn">${esc(w.dn[0])}</small>` : ''}</button><span class="t5-p"><b>${byForm ? sc(a) : pct(r.p, 0)}</b><span>${byForm ? 'form score' : odds$(r.win)}</span>${call}</span></li>`; }).join('')}</ol></section>`;
+}
+/* ============================ WORLD ============================ */
+// world/<Perth date>: { date, updatedAt, meetings: [{ c: country, venue, slug, form, races: [{ no, id, start, path }] }] }; wcards/<id>: cards with mid = date_slug
+Live.world = Live.world || []; Live.wc = {};
+async function loadWorldCards(mid) {
+  if (!Live.db || (Live.wc[mid] && Date.now() - Live.wc[mid].at < 120000)) return;
+  Live.wc[mid] = { at: Date.now(), cards: (Live.wc[mid] || {}).cards || null };
+  try { const s = await Live.db.collection('wcards').where('mid', '==', mid).get(); Live.wc[mid].cards = s.docs.map(d => d.data()).sort((a, b) => a.no - b.no); } catch (e) { Live.wc[mid] = { at: 0, cards: [], err: true }; }
+  if (S.tab === 'world') renderAll();
+}
+// Overseas prices often open only close to the jump. Until then a race is ranked on form alone
+function worldRace(c) {
+  const race = Object.assign({}, c, { world: true, status: 'open' }), a = analyse(race);
+  if (a.act.length > 1) return a;
+  const act = (c.runners || []).map(r => Object.assign({}, r)), rk = act.slice().sort((x, y) => (formScore(y, race) || 0) - (formScore(x, race) || 0));
+  return { race, act, rs: act, ranked: rk, noPx: true, closed: jumped(race) };
+}
+const FORM_TXT = { full: 'Full form', price: 'Little form', none: 'Not loaded' };
+function renderWorld() {
+  const el = $('#v-world'), now = Date.now(), all = (Live.world || []).flatMap(d => d.meetings.map(m => Object.assign({ mid: d.date + '_' + m.slug, date: d.date, ts: m.races.map(r => Date.parse(r.start)).filter(isFinite).sort((a, b) => a - b) }, m))).filter(m => m.ts.length);
+  const cur = all.find(m => m.mid === S.wmeet);
+  if (cur) {
+    const wc = Live.wc[cur.mid]; if (!wc) loadWorldCards(cur.mid);
+    const as = ((wc && wc.cards) || []).map(worldRace), a = as.find(x => x.race.id === S.wrace), priced = as.filter(x => x.act.length > 1);
+    let h = `<div class="crumbs"><button class="btn sm" data-act="wmeet" data-v="">← World</button><h2>${esc(cur.venue)}</h2><span class="muted">${esc(cur.c)}, ${cur.races.length} races, Perth times</span></div><div class="racebar"><button class="rchip" data-act="wrace" data-v="" aria-current="${!a}">Top 5</button>${cur.races.map(r => `<button class="rchip ${Date.parse(r.start) < now - JUMP_GRACE ? 'closed' : ''}" data-act="wrace" data-v="${esc(r.id)}" aria-current="${S.wrace === r.id}">R${r.no}<span class="tm">${clockTxt(Date.parse(r.start))}</span></button>`).join('')}</div>`;
+    const rr = cur.races.find(r => r.id === S.wrace);
+    if (rr) {
+      h += `<article class="card race"><div class="race-h"><div><h2>${esc(cur.venue)} R${rr.no}</h2><div class="sub">${a ? esc(a.race.name || '') : ''}</div><div class="facts"><span>Jumps <b>${clockTxt(Date.parse(rr.start))}</b></span>${cdSpan(Date.parse(rr.start))}${a && a.race.dist ? `<span><b>${a.race.dist}m</b></span>` : ''}${a && a.race.track ? `<span>${esc(a.race.track)}</span>` : ''}</div></div><div class="ra"><a class="btn sm" href="https://www.sportsbet.com.au${esc(rr.path)}" target="_blank" rel="noopener">Sportsbet ↗</a></div></div>${a && a.act.length > 1 ? formView(a) : `<p class="muted fx">${wc && wc.cards ? 'No form loaded for this race yet. Open it on Sportsbet.' : 'Loading…'}</p>`}</article>`;
+    } else h += priced.length ? topFive(priced, cur.venue, true) : `<div class="card empty"><h3>${wc && wc.cards ? 'No race cards loaded here yet' : 'Loading race cards…'}</h3><p class="muted">Pick a race above for its time and Sportsbet link.</p></div>`;
+    el.innerHTML = h + '<p class="muted">World races are for reading form. They aren\'t in your Snipes, bet slip or results.</p>'; return;
+  }
+  const t0 = new Date(); t0.setMinutes(0, 0, 0); const z = +t0, H = 36e5, up = all.filter(m => m.ts[m.ts.length - 1] > now - JUMP_GRACE && m.ts[0] < z + 24 * H).sort((a, b) => Math.max(a.ts[0], now) - Math.max(b.ts[0], now) || a.ts[0] - b.ts[0]);
+  let h = '<div class="head-row"><h2>World racing</h2><p>Overseas meetings in the next 24 hours, in Perth time.</p></div>';
+  if (!up.length) { el.innerHTML = h + '<div class="card empty"><h3>No overseas meetings loaded</h3><p class="muted">They show here once the World load has run for the day.</p></div>'; return; }
+  const pc = x => clamp((x - z) / (24 * H) * 100, 0, 100);
+  h += `<section class="card wd"><div class="wd-x"><span></span><div>${[0, 6, 12, 18].map(i => `<span style="left:${i / 24 * 100}%">${new Date(z + i * H).toLocaleTimeString('en-AU', { hour: 'numeric' })}</span>`).join('')}</div></div>${up.map(m => { const nx = m.races.find(r => Date.parse(r.start) > now - JUMP_GRACE), l = pc(m.ts[0]), w = Math.max(3, pc(m.ts[m.ts.length - 1]) - l); return `<button class="wd-r" data-act="wmeet" data-v="${esc(m.mid)}"><span class="wd-n"><b>${esc(m.venue)}</b><small>${esc(m.c)}</small></span><span class="wd-l"><i class="${m.form || 'none'}" style="left:${l}%;width:${w}%"></i></span><span class="wd-i"><b>${nx ? 'R' + nx.no + ' ' + clockTxt(Date.parse(nx.start)) : ''}</b><small>${m.races.length} races. ${FORM_TXT[m.form] || FORM_TXT.none}</small></span></button>`; }).join('')}</section><p class="muted">Each bar runs from a meeting's first race to its last. Solid bars have full form, striped ones don't.</p>`;
+  el.innerHTML = h;
 }
 /* ---- form guide (TAB form feed, stored per runner as r.fm by the evening load) ---- */
 const CLS_ORDER = ['Mdn', 'Class', 'BM≤64', 'BM65-78', 'BM79+', 'Open', 'Listed', 'G3', 'G2', 'G1'];
@@ -6315,6 +6468,7 @@ function renderAll2() {
   if (S.tab === 'today') renderToday(C);
   if (S.tab === 'edge') renderEdge(C);
   if (S.tab === 'tracks') renderTracks(C);
+  if (S.tab === 'world') renderWorld();
   if (S.tab === 'promos') renderPromos(C);
   if (S.tab === 'calendar') renderCalendar(C);
   if (S.tab === 'places') renderPlaces(C);
@@ -6337,6 +6491,9 @@ document.addEventListener('click', e => {
   const st = S.settings;
   switch (t.dataset.act) {
     case 'goto': setTab(t.dataset.tab); window.scrollTo(0, 0); break;
+    case 'fview': S.fview = t.dataset.v; renderAll(); break;
+    case 'wmeet': S.wmeet = t.dataset.v || null; S.wrace = null; if (S.wmeet) loadWorldCards(S.wmeet); renderAll(); window.scrollTo(0, 0); break;
+    case 'wrace': S.wrace = t.dataset.v || null; renderAll(); break;
     case 'meet': S.meet = t.dataset.slug || null; S.raceId = null; renderAll(); window.scrollTo(0, 0); break;
     case 'race': if (S.tab !== 'tracks') { goRace(t.dataset.race); break; } S.raceId = t.dataset.race || null; renderAll(); break;
     case 'gorace': goRace(t.dataset.race); break;

@@ -116,3 +116,13 @@ Reply with 2-4 lines: what was loaded (meetings, races, results count), anything
 - `tools/raceday`: `{setter, lsxv}` - the one-line script that installs the Sportsbet reader into the browser (`localStorage.lsx`, version `lsxv = "7"`). The app hands out the newest setter when the saved one is older.
 - `promos/<date>`: `{date, updatedAt, source, items: [{title, url, book, text}]}` - bookie offers from the public list, shown on the Promos tab.
 - `calendar/<date>` is an old week-view index; optional.
+
+## World job (overseas racing for the World tab)
+
+Fills the World tab for the next 24 hours. Same browser and rules as above (only read Sportsbet, app tab signed in, no Fallback for this job).
+1. In the Sportsbet tab check `localStorage.lsxv` as in section 1, then install the World reader: run the text of `https://lightzsnipez.github.io/tools/world.set.js` with `(0, eval)(await (await fetch(url, {cache: "no-cache"})).text())`; `localStorage.lswv` should be "1".
+2. On `/racing-schedule/horse/today` and `/racing-schedule/tomorrow` run `new Function("mode", localStorage.lsw)("day")`. It returns overseas thoroughbred meetings (NZ included): `{date, c, venue, slug, races: [{no, id, start, path}]}`. Merge the two lists by date + slug and keep meetings with a race still to run.
+3. Open each race still to run in the next 24 hours (one page load each, about 12 per `browser_batch`) and run `new Function("mode", localStorage.lsw)("card")`. Keep the cards in `localStorage`; never pass them through the chat. For each card set `id`, `date`, `venue` and `no` from the meeting list (match on the event number at the end of `path`) and `mid = date + "_" + slug`.
+4. Set each meeting's `form`: `full` if any of its cards says full, `price` if none does, `none` if no card was read.
+5. Move them to the app tab with the gzip `#lsdata=` address trick and write `wcards/<id>` (op `set`, about 20 a call) and `world/<date>` = `{date, updatedAt, meetings}`. Overseas prices often open only an hour or so before the jump, so cards without prices are normal.
+6. Delete `wcards` more than 2 days old.
