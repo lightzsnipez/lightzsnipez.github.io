@@ -1500,9 +1500,8 @@ body:has(#cmpbar:not([hidden])) #slipbtn{bottom:calc(74px + env(safe-area-inset-
 .fx-r,.fx-c{display:block;border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-size:.8rem;line-height:1.2}.fx-r>b,.fx-c>b{font-family:var(--head);font-size:1rem}.fx-r small,.fx-c small{font-size:.75rem}
 .fx-c{text-align:center}.fx-r.none{color:var(--muted)}
 :is(.fx,.rw-f) .w{background:var(--pos);border-color:var(--pos);color:var(--surface)}:is(.fx,.rw-f) .w small{color:inherit}:is(.fx,.rw-f) .p{background:var(--blue-bg);border-color:var(--blue)}
-.fx-s b{font-family:var(--head);font-size:1.15rem}.fx-s i,.fx-l i{display:block;height:6px;min-width:44px;border-radius:6px;background:var(--line);overflow:hidden}.fx em{display:block;height:100%;background:var(--blue)}
+.fx-s b{font-family:var(--head);font-size:1.15rem}.fx-s i{display:block;height:6px;min-width:44px;border-radius:6px;background:var(--line);overflow:hidden}.fx em{display:block;height:100%;background:var(--blue)}
 .fx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}.fx-b{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:5px;align-content:start}.fx-b p{margin:0;font-size:.84rem}
-.fx-l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:.88rem}.fx-l>b{font-family:var(--head);font-size:1.25rem}
 .fx-m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
 .t5{overflow:hidden}.t5-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 16px 10px}
 .t5 ol{list-style:none;margin:0;padding:0}.t5 li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
@@ -1546,7 +1545,9 @@ html:not(.noanim) .fx-r.tt.ttg::after,html:not(.noanim) .ttb.ttg::after{animatio
 .rw-p label:has(.edited){border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
 .rw-x{display:flex;gap:6px;align-items:center}.rw-x .more-btn{width:34px;height:34px}.rw-x .btn[aria-expanded=true]{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
 .rw-b,.rw-f,.rw-m{grid-column:2/-1}.rw-b{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem}
-.rw-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0}.rw-f>div{display:grid;gap:3px;align-content:start}.rw-f small{display:block;color:var(--muted)}.rw-f .fx-r.w small{color:inherit}.rw-f .fx-r.tt.ttg small{color:#2b1c00}
+.rw-f{display:grid;padding:2px 0 4px;font-size:.9rem}.rw-f p{margin:4px 0}
+.rl5{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.rl5 .fx-r{text-align:center;padding:7px 2px}.rl5 small{display:block;color:var(--muted);font-size:.82rem}.rl5 i{font-style:normal;color:var(--muted)}.rl5 b{font-weight:700}
+.pace{display:inline-block;width:max-content;font-size:.78rem;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue)}
 .rw-m{display:grid;gap:8px;font-size:.88rem}.rw-m p{margin:0}.rw-m .l1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rw-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.rw-bar h3{margin:0}
 @media (max-width:860px){.rr{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:none}.rr>.c-s,.rr>.c-n{grid-area:auto}.rr>.c-n{grid-column:2/-1}.rw-p{grid-column:1/3}.rw-b,.rw-f,.rw-m{grid-column:1/-1}.rr>.more-in{grid-area:auto;grid-column:1/-1}.rw-i{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
@@ -2792,7 +2793,7 @@ function storyOf(a, r) {
     else { const mg = parseFloat(L.mg) || 0;
       out.push([`Ran ${ordN(L.pl)}${L.of ? ' of ' + L.of : ''} last start at ${where}${L.mg ? ', ' + lenTxt(L.mg) + ' behind ' + (L.vs || 'the winner') : L.vs ? ', won by ' + L.vs : ''}${sp}.`, L.pl <= 3 || (mg > 0 && mg <= 2) ? '+' : L.of && L.pl > L.of / 2 && mg >= 5 ? '-' : '']); }
   }
-  if (Array.isArray(r.l3) && r.l3.length) out.push(['Before that: ' + r.l3.map(x => `${x[3] ? ordN(x[3]) + (x[4] ? ' of ' + x[4] : '') : 'ran'} at ${x[1]}${x[2] ? ' (' + x[2] + 'm)' : ''}${x[5] && x[3] !== 1 ? ', ' + lenTxt(x[5]) + ' back' : ''}`).join('; ') + '.', '']);
+  if (Array.isArray(r.l3) && r.l3.length) out.push(['Before that: ' + r.l3.slice(0, 2).map(x => `${x[3] ? ordN(x[3]) + (x[4] ? ' of ' + x[4] : '') : 'ran'} at ${x[1]}${x[2] ? ' (' + x[2] + 'm)' : ''}${x[5] && x[3] !== 1 ? ', ' + lenTxt(x[5]) + ' back' : ''}`).join('; ') + '.', '']);
   // Today's rivals it has met before (same race on the same day), latest first
   const field = new Map(a.act.map(x => [x.n, x])), fav = a.act.slice().sort((x, y) => x.win - y.win)[0], beat = [], lost = [];
   (r.hh || []).forEach(h => { const [n, d, tk, me, them] = h, q = field.get(n); if (!q || !me || !them || me === them) return;
@@ -3885,7 +3886,7 @@ function classDrop(race, r) {
   const now = classLvl(race.name); if (now === null) return null;
   const prev = [];
   if (r.ls && r.ls.cl) prev.push({ s: r.ls.cl, pl: r.ls.pl });
-  (Array.isArray(r.l3) ? r.l3 : []).forEach(x => (Array.isArray(x) ? x : []).forEach(v => { if (typeof v === 'string' && classLvl(v) !== null && v !== x[1]) prev.push({ s: v, pl: +x[3] || 0 }); }));
+  (Array.isArray(r.l3) ? r.l3.slice(0, 2) : []).forEach(x => (Array.isArray(x) ? x : []).forEach(v => { if (typeof v === 'string' && classLvl(v) !== null && v !== x[1]) prev.push({ s: v, pl: +x[3] || 0 }); }));
   const top = prev.map(p => Object.assign(p, { lv: classLvl(p.s) })).filter(p => p.lv !== null && p.lv - now >= 10).sort((a, b) => b.lv - a.lv)[0];
   return top ? { from: clsTxt(top.s) || top.s, to: clsTxt(race.name) || 'this level', won: top.pl === 1, placed: top.pl >= 1 && top.pl <= 3 } : null;
 }
@@ -4636,7 +4637,7 @@ function openHorse(raceId, n) {
     ${bkItem && bkItem.note ? `<p class="hp-note"><b>Your note:</b> ${esc(bkItem.note)}</p>` : ''}
     ${r.cm || r.ls ? (() => { const ex = excuseOf(r); return `<section><h4>Last start</h4>${r.ls ? `<p class="hp-ls"><b>${esc(lsTxt(r))}</b>${ex ? ` <span class="tag ${ex.kind === 'vet' ? 'bad' : 'str'}">${esc(ex.chip)}</span>` : ''}</p>` : ex ? `<p><span class="tag ${ex.kind === 'vet' ? 'bad' : 'str'}">${esc(ex.chip)}</span></p>` : ''}${r.cm ? `<p class="hp-cm">${esc(r.cm)}</p>` : ''}</section>`; })() : ''}
     <section><h4>Form</h4><div class="hp-form">${formLong(r.form)}<span class="muted">${r.form ? 'oldest to latest; x = a break between runs' : 'No starts yet'}</span></div></section>
-    ${runsOf(r).length ? `<section><h4>Last runs</h4><div class="tblwrap"><table class="tbl hp-t2"><tbody>${runsOf(r).map(x => `<tr><td><b class="${x.pl === 1 ? 'pos' : ''}">${ordN(x.pl)}</b> of ${x.of}</td><td>${tkName(x, race)}${x.ds ? ' ' + x.ds + 'm' : ''}, ${fxDay(x.d)}</td><td>${runCwj(x, r)}</td><td>${esc(x.mg || '')}</td></tr>`).join('')}</tbody></table></div><p class="muted">Today: ${raceClass(race.name) ? esc(raceClass(race.name).t) + ', ' : ''}${wtJock(r)}</p></section>` : ''}
+    ${runsOf(r).length ? `<section><h4>Last runs ${paceTag(r)}</h4><div class="tblwrap"><table class="tbl hp-t2"><tbody>${allRuns(r).map(x => `<tr><td><b class="${x.pl === 1 ? 'pos' : ''}">${ordN(x.pl)}</b> of ${x.of}</td><td>${tkName(x, race)}${x.ds ? ' ' + x.ds + 'm' : ''}, ${fxDay(x.d)}</td><td>${runCwj(x, r)}</td><td>${esc(x.mg || '')}</td></tr>`).join('')}</tbody></table></div><p class="muted">Today: ${raceClass(race.name) ? esc(raceClass(race.name).t) + ', ' : ''}${wtJock(r)}</p></section>` : ''}
     <section><h4>Records</h4>${keyStatsHtml(r, race)}</section>
     <section class="hp-2"><div><h4>Jockey and trainer</h4><p>${r.j ? `<b>${esc(r.j)}</b>${jt.j ? `, wins ${pct(jt.j.rate, 0)} of ${jt.j.s} rides (12 months)` : ''}${topJ(r.j) ? ' <span class="tag">Top jockey</span>' : ''}` : 'Jockey not listed'}<br>${r.t ? `Trainer <b>${esc(r.t)}</b>${jt.t ? `, wins ${pct(jt.t.rate, 0)} of ${jt.t.s} starters` : ''}` : ''}</p></div>
       <div><h4>Price moves</h4>${flucs.length >= 2 ? `<div class="hp-mv ${mv && mv.firm ? 'up' : mv && mv.drift ? 'down' : ''}">${sparkline(flucs)}<span>Opened ${odds$(flucs[0])}, now ${odds$(flucs[flucs.length - 1])}${mv && mv.firm ? ': firming (money coming)' : mv && mv.drift ? ': drifting' : ''}</span></div>` : '<p class="muted">No price moves on the card.</p>'}</div></section>
@@ -5063,11 +5064,12 @@ function raceCard(a) {
   return h;
 }
 /* ============================ RACE FORM + TRACK TOP 5 ============================ */
-// A horse's last three runs, newest first: the last start (ls) and the two before it (l3)
-function runsOf(r) {
+// A horse's past runs, newest first: the last start (ls) and up to four before it (l3). Scores use three, the form list shows five
+const runsOf = r => allRuns(r).slice(0, 3);
+function allRuns(r) {
   const o = []; if (r.ls && r.ls.pl && r.ls.of > 1) o.push({ d: r.ls.d, tk: r.ls.tk, ds: r.ls.ds, pl: r.ls.pl, of: r.ls.of, mg: r.ls.mg, cl: r.ls.cl, w: r.ls.w, j: r.ls.j });
   (r.l3 || []).forEach(x => { if (x[3] && x[4] > 1) o.push({ d: x[0], tk: x[1], ds: x[2], pl: x[3], of: x[4], mg: x[5], cl: x[6], w: x[7], j: x[8] }); });
-  return o.slice(0, 3);
+  return o.slice(0, 5);
 }
 const beatPc = x => (x.of - x.pl) / (x.of - 1) * 100;
 const goingOf = race => ((race.track || '').match(/^(firm|good|soft|heavy|synthetic|fast|dead|slow)/i) || [])[1];
@@ -5122,7 +5124,12 @@ const fxWho = (a, r, sub) => `<span class="fx-h"><span class="cloth${a.ranked[0]
 const fxRun = (x, r, race) => x ? `<span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}${topTrack(x.tk, race) ? ' tt' + (bigWin(x, race) ? ' ttg' : '') : ''}" title="${esc(x.tk)}, ${fxDay(x.d)}${x.mg ? ', ' + fxMg(x) : ''}"><b>${ordN(x.pl)}</b>/${x.of}<small>${tkName(x, race)}${x.ds ? ' ' + x.ds : ''}</small><small>${runCwj(x, r)}</small></span>` : '<span class="fx-r none">No run</span>';
 const fxRec1 = k => `<span class="fx-1 ${k && k.s && k.w / k.s >= .35 ? 'w' : k && k.s && (k.w + k.p) / k.s >= .5 ? 'p' : ''}" title="${k && k.s ? `${k.w} won and ${k.w + k.p} in the top three, from ${k.s}` : 'None yet'}">${k && k.s ? `${k.w}/${k.s}` : '–'}</span>`;
 const fxRec = k => `<span class="fx-c ${k && k.s && k.w / k.s >= .35 ? 'w' : k && k.s && (k.w + k.p) / k.s >= .5 ? 'p' : ''}">${k && k.s ? `<b>${k.w}/${k.s}</b><small>${k.w + k.p} top 3</small>` : '<b>–</b><small>none</small>'}</span>`;
-const FX_VIEWS = [['scan', 'Scan'], ['runs', 'Last 3 runs'], ['recs', 'Records'], ['met', 'Met before']];
+// Where Sportsbet expects the horse to sit in today's race. It gives no position for past runs
+const PACE = [[/^leader/i, 'Front runner'], [/^pace|^on pace/i, 'On pace'], [/^off (the )?pace/i, 'Off pace'], [/^midfield/i, 'Midfield'], [/^off midfield/i, 'Behind midfield'], [/^back/i, 'Backmarker']];
+const paceOf = r => (PACE.find(p => p[0].test(String(r.esp || '').trim())) || [])[1] || { L: 'Front runner', M: 'Midfield', B: 'Backmarker' }[r.sp] || '';
+const paceTag = r => paceOf(r) ? `<span class="pace" title="Where Sportsbet expects it to sit today">Today: ${paceOf(r)}</span>` : '';
+const runList = (r, race) => allRuns(r).map(x => `<div class="rl5"><span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}${topTrack(x.tk, race) ? ' tt' + (bigWin(x, race) ? ' ttg' : '') : ''}"><b>${ordN(x.pl)}</b></span><div>${tkName(x, race)}${x.ds ? ' ' + x.ds + 'm' : ''}${x.cl ? `, <b>${esc(clsShort(x.cl))}</b>` : ''} <i>${x.d ? fxDay(x.d) : ''}</i><small>${[fxMg(x), x.of + ' runners', kg(x.w), x.j ? (sameJ(x.j, r.j) ? `<b>${esc(jShort(x.j))}</b>` : esc(jShort(x.j))) : ''].filter(Boolean).join(', ')}</small></div></div>`).join('') || '<p class="muted">No past runs on this card.</p>';
+const FX_VIEWS = [['scan', 'Scan'], ['runs', 'Last 5 runs'], ['recs', 'Records'], ['met', 'Met before']];
 function formView(a) {
   const race = a.race, rs = a.act.slice().sort((x, y) => (formScore(y, race) ?? -1) - (formScore(x, race) ?? -1) || x.win - y.win);
   if (!rs.length) return '';
@@ -5134,7 +5141,7 @@ function formView(a) {
     <ul>${w.up.slice(0, 3).map(x => `<li class="up">${esc(x)}</li>`).join('')}${w.dn.slice(0, 2).map(x => `<li class="dn">${esc(x)}</li>`).join('')}</ul></div>`;
   if (sleeper) h += `<p class="fx-sl"><b>Better form than its price: ${sleeper.n}. ${esc(sleeper.name)}, ${odds$(sleeper.win)}.</b> ${ordN(rs.indexOf(sleeper) + 1)} on form, ${ordN(a.ranked.indexOf(sleeper) + 1)} most likely. ${formWhy(sleeper, race).up.slice(0, 2).map(esc).join('. ')}</p>`;
   h += `<div class="seg" role="group" aria-label="Form view">${FX_VIEWS.map(([k, t]) => `<button data-act="fview" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</div>`;
-  if (v === 'runs') h += `<div class="fx-g">${sh.map(r => `<div class="fx-b">${fxWho(a, r, fxPx(r))}${runsOf(r).map(x => `<div class="fx-l"><b>${ordN(x.pl)}</b><span>${tkName(x, race)} ${x.ds ? x.ds + 'm' : ''}${x.d ? ', ' + fxDay(x.d) : ''}<small>${runCwj(x, r)}</small><small>${x.of} runners${x.mg ? ', ' + fxMg(x) : ''}</small><i><em style="width:${beatPc(x).toFixed(0)}%"></em></i></span></div>`).join('') || '<p class="muted">No past runs</p>'}${r.cm ? `<p class="muted">${esc(r.cm)}</p>` : ''}</div>`).join('')}</div><p class="muted">The bar is the share of rivals beaten, so 6th of 20 shows as the good run it was.</p>`;
+  if (v === 'runs') h += `<div class="fx-g">${sh.map(r => `<div class="fx-b">${fxWho(a, r, fxPx(r))}${paceTag(r)}${runList(r, race)}${r.cm ? `<p class="muted">${esc(r.cm)}</p>` : ''}</div>`).join('')}</div>`;
   else if (v === 'recs') h += `<table class="fx-t recs"><thead><tr><th>Horse</th><th>Career</th><th>Track</th><th>${race.dist ? race.dist + 'm' : 'Trip'}</th><th>${g ? esc(g[0].toUpperCase() + g.slice(1).toLowerCase()) : 'Going'}</th></tr></thead><tbody>${sh.map(r => `<tr><td>${fxWho(a, r, fxPx(r))}</td>${[ksRec(r, /^career$/i), ksTrk(r, race), ksDst(r, race), ksGoing(r, race)].map(k => `<td>${fxRec(k)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="muted">Wins from starts, with top-three finishes underneath.</p>`;
   else if (v === 'met') {
     const m = new Map(), put = (d, tk, n, pl, x) => { if (!d || !pl) return; const k = d + '|' + tk; if (!m.has(k)) m.set(k, { d, tk, l: new Map(), x: null }); const o = m.get(k); o.l.set(n, pl); if (x) o.x = x; };
@@ -5269,7 +5276,7 @@ function runnerRow(a, r0) {
       <label for="w-${key}" data-px="${a.race.id}_${r.n}"><input id="w-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.win ? (+r.win).toFixed(2) : ''}" data-edit="win" data-key="${key}" class="${r.editedWin ? 'edited' : ''}"><small>Win</small></label>
       <label for="p-${key}"><input id="p-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.place ? (+r.place).toFixed(2) : ''}" data-edit="place" data-key="${key}" class="${r.editedPlace ? 'edited' : ''}"><small>Place</small></label></div>
     <div class="rw-x"><button class="btn sm" data-act="rform" data-key="${key}" aria-expanded="${fo}" aria-label="Form for ${esc(r.name)}">Form</button><button class="more-btn" data-act="more" data-key="${key}" aria-expanded="${open}" aria-label="More for ${esc(r.name)}">${open ? MINUS : '+'}</button></div>${bet}
-    ${fo ? `<div class="rw-f">${runsOf(r).map((x, i) => `<div><small>${['Last start', '2 back', '3 back'][i]}${x.d ? ', ' + fxDay(x.d) : ''}</small>${fxRun(x, r, a.race)}</div>`).join('') || '<p class="muted">No past runs on this card.</p>'}</div>` : ''}
+    ${fo ? `<div class="rw-f">${paceOf(r) ? `<p>${paceTag(r)}</p>` : ''}${runList(r, a.race)}${r.cm ? `<p class="muted">${esc(r.cm)}</p>` : ''}</div>` : ''}
     ${open ? `<div class="rw-m">${live ? `<div class="l1">${(e => e && '<span class="muted">Edge score</span>' + e)(edgeMini(a, r)) + leakChip(a.race, r) + raceDayChips(a.race, r) + agreeChip(a, r) + moneyChip(r)}</div>` : ''}${priceMoves(r)}
       ${live ? `<p>Fair price <b>${odds$(1 / r.p)}</b>${a.places ? `. Chance of a place <b>${pct(r.pPl, 0)}</b>` : ''}${!r.plan ? (() => { const tg = targetFor(a, r); return tg ? `. Worth a bet at <b>${odds$(tg)}+</b>` : '. No bet at this price'; })() : ''}</p>` : ''}
       ${jt.j || jt.t ? `<p>Win rates: ${[jt.j && 'jockey' + srTxt(jt.j), jt.t && 'trainer' + srTxt(jt.t)].filter(Boolean).join(', ')}</p>` : ''}${clsLine(a.race, r)}

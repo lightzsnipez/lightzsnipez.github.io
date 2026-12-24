@@ -33,7 +33,7 @@ Dates are Perth dates (YYYY-MM-DD). Race ids are `<date>_<venue-slug>_r<no>`, e.
 1. Load the built-in browser tools in one ToolSearch call (`mcp__remote-devices__Claude_Browser__`, max_results 64) and read the `built-in-browser` skill if listed. If the browser can't be reached, stop: report that Oscar's computer looks asleep/offline or the Claude app is closed, and that the next run will catch up.
 2. **App tab:** `preview_start` with `https://lightzsnipez.github.io/`, wait about 3 seconds, then run `window.lsWhoami && window.lsWhoami()` with `javascript_tool`. You need `{signedIn: true}`. Anything else: use the Fallback below for the writes (the Sportsbet reading is the same).
 3. **Sportsbet tab:** `preview_start` with `https://www.sportsbet.com.au/racing-schedule/horse/today`.
-4. Check the reader is installed in the Sportsbet tab: `localStorage.lsxv` must match the `lsxv` in `tools/raceday` (currently `"9"`). If not, get the setter text from the app tab with `(await window.lsGet('tools/raceday')).setter` (Fallback: `db_get tools/raceday` on the artifact) and run that text exactly, with `javascript_tool`, in the Sportsbet tab.
+4. Check the reader is installed in the Sportsbet tab: `localStorage.lsxv` must match the `lsxv` in `tools/raceday` (currently `"10"`). If not, get the setter text from the app tab with `(await window.lsGet('tools/raceday')).setter` (Fallback: `db_get tools/raceday` on the artifact) and run that text exactly, with `javascript_tool`, in the Sportsbet tab.
 
 The reader runs in the Sportsbet tab as `new Function('mode', localStorage.lsx)(MODE)` and returns a JSON string:
 - `'day'` on a schedule/results page -> `{meetings: [{date, venue, slug, races, nz, urls: [path per race]}], results: {raceId: [1st, 2nd, 3rd, ...]}}`
@@ -113,16 +113,16 @@ Reply with 2-4 lines: what was loaded (meetings, races, results count), anything
 - `cards/<id>`: `{id, date, venue, state, track, no, dist, name, start (ISO UTC), status: 'open', jump: null, result: null, url, tips: [n], onpace: [n], scr: ["n Name"], runners: [{n, name, bar, wt, form, j, t, flucs, win, place, tags, fu?, ks?, silk?, esp?, cm?, ls?, prep?, spd?}], updatedAt}` (`ks`: the form guide's key stats, e.g. `{"Track": "2:1-0-1", "Distance": "5:2-1-0"}`; `silk`: Sportsbet's silks image URL; `esp`: expected settling position for the speed map; `cm`: the form comment, which the app reads for last-start trouble such as slow away, held up or raced wide; `ls`: last race start, trials skipped, `{d, tk, pl, of, mg, cl}` (`cl` = its class, e.g. BM58, Cls 1, Mdn); `prep`: runs this campaign before today (0 = first-up); `spd`: Sportsbet's early-speed figure; all optional)
 - `odds/<date>`: `{date, updatedAt, note, races: {id: {track, scr: [n], px: {"n": [win, place]}, h?: {"n": [[minute, win], ...]}, at?}}}` (`h` and `at` come from `lsLate`: price history and when that race was last refreshed)
 - `results/<date>`: `{date, updatedAt, note, r: {id: [n, n, n]}, f?: {id: [[n, place, margin, SP, name, silk], ...first four]}}` (`f` feeds the finish line on each run race)
-- `tools/raceday`: `{setter, lsxv}` - the one-line script that installs the Sportsbet reader into the browser (`localStorage.lsx`, version `lsxv = "9"`). The app hands out the newest setter when the saved one is older.
+- `tools/raceday`: `{setter, lsxv}` - the one-line script that installs the Sportsbet reader into the browser (`localStorage.lsx`, version `lsxv = "10"`). The app hands out the newest setter when the saved one is older.
 - `promos/<date>`: `{date, updatedAt, source, items: [{title, url, book, text}]}` - bookie offers from the public list, shown on the Promos tab.
 - `calendar/<date>` is an old week-view index; optional.
 
-Since reader v9 each past run also has its class, weight and jockey: `ls.w` (kg), and `l3` rows end with class, kg, jockey.
+Since reader v9 each past run also has its class, weight and jockey: `ls.w` (kg), and `l3` rows end with class, kg, jockey. Since v10 `l3` holds up to four runs, so with `ls` a card has the last five.
 
 ## World job (overseas racing for the World tab)
 
 Fills the World tab for the next 24 hours. Same browser and rules as above (only read Sportsbet, app tab signed in, no Fallback for this job).
-1. In the Sportsbet tab check `localStorage.lsxv` as in section 1, then install the World reader: `(0, eval)(await (await fetch("https://lightzsnipez.github.io/tools/world.set.js", {cache: "no-cache"})).text())`; `localStorage.lswv` should be "3".
+1. In the Sportsbet tab check `localStorage.lsxv` as in section 1, then install the World reader: `(0, eval)(await (await fetch("https://lightzsnipez.github.io/tools/world.set.js", {cache: "no-cache"})).text())`; `localStorage.lswv` should be "4".
 2. `const run = s => new Function("step", localStorage.lswrun)(s)`. On `/racing-schedule/horse/today` run `await run("plan")`, then again on `/racing-schedule/tomorrow`.
 3. `await run("read")` until `left` is 0 (about 10 races a call, one ordinary page load per race).
 4. `await run("move")`: the tab becomes the app with the data in its address. Decode it there, write `wcards/<id>` (op `set`, 20 a call) and `world/<date>` = `{date, updatedAt, meetings}`, keeping meetings already in the old doc.
