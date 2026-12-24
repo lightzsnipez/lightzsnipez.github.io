@@ -268,6 +268,8 @@ main{padding-block:20px 40px}
 .pk-l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pk-w{display:grid;gap:2px;flex:1;min-width:180px}
 .pk-w b{font-size:1.05rem}
+.fv-rec{font-size:.84rem;color:var(--muted);margin:6px 0 0}
+.tag.fv-t{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .pk-w span{font-size:.84rem;color:var(--muted)}
 .nm{min-width:0}
 .nm .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
@@ -3235,8 +3237,8 @@ function raceConf(a) {
   const [t, u] = a.ranked;
   if (!t) return null;
   const gap = t.p - (u ? u.p : 0);
-  if (t.p >= 0.35 && gap >= 0.12) return { k: 'hi', txt: 'Strong pick', tip: 'Clear top chance and a good gap to the next best' };
-  if (t.p >= 0.25) return { k: 'md', txt: 'Fair pick', tip: 'In front on our numbers, but not by much' };
+  if (t.p >= 0.35 && gap >= 0.12) return { k: 'hi', txt: 'Strong chance', tip: 'Clear top chance and a good gap to the next best' };
+  if (t.p >= 0.25) return { k: 'md', txt: 'Fair chance', tip: 'In front on our numbers, but not by much' };
   return { k: 'lo', txt: 'Open race', tip: 'No clear top chance: keep stakes small or skip' };
 }
 // Best value in a race: its value bet where one clears the bar, otherwise the runner priced closest to fair
@@ -3563,7 +3565,8 @@ function trackPicksHtml(C) {
   let h = `<div class="head-row"><h2>Best picks by track</h2><div class="seg" role="group" aria-label="Pick each race by"><button data-act="tpby" data-v="likely" aria-pressed="${st.trackPickBy !== 'value'}">Most likely winner</button><button data-act="tpby" data-v="value" aria-pressed="${st.trackPickBy === 'value'}">Best value</button></div></div>`;
   const allOpen = ms.every(([k]) => TP.open.has(k));
   h += `<div class="tpk-bar"><span class="muted" style="font-size:.86rem">Tap a track to open its picks.</span><button class="btn sm link" data-act="tpall" data-v="${allOpen ? 'close' : 'open'}">${allOpen ? 'Close all' : 'Open all'}</button></div>`;
-  h += `<div class="tpk-key"><span><span class="conf hi">Strong pick</span> clear top chance</span><span><span class="conf md">Fair pick</span> in front, not by much</span><span><span class="conf lo">Open race</span> small stakes or skip</span></div>`;
+  h += `<div class="tpk-key"><span><span class="conf hi">Strong chance</span> clear top chance</span><span><span class="conf md">Fair chance</span> in front, not by much</span><span><span class="conf lo">Open race</span> small stakes or skip</span></div>`;
+  { const rc = favRec(0); if (rc) h += `<p class="fv-rec" style="margin:0 0 10px">Most of these are just the favourite. ${rc}</p>`; }
   ms.forEach(([slug, arr]) => {
     const r0 = arr[0].race, open = arr.filter(a => !a.closed).sort((x, y) => (startMs(x.race) || 0) - (startMs(y.race) || 0) || x.race.no - y.race.no);
     const done = arr.filter(a => a.closed && Array.isArray(a.race.result) && a.race.result.length);
@@ -3611,7 +3614,7 @@ function tpRow(p) {
   return `<div class="tpk-r" data-act="gorace" data-race="${a.race.id}" role="button" tabindex="0">
     <span class="no">R${a.race.no}<small>${isFinite(ms) ? clockTxt(ms) : (a.race.dist ? a.race.dist + 'm' : '')}</small>${clsChip(a.race)}</span>
     ${silk(r.name)}
-    <span class="who"><b>${bk ? '★ ' : ''}#${r.n} ${esc(r.name)}</b><span class="sub"><span>${wtJock(r)}</span></span><span class="sub">${isFinite(ms) ? cdSpan(ms) : ''}${agreeChip(a, r)}${moneyChip(r)}<span class="m-only num">${odds$(r.win)} · ${pct(r.p, 0)}</span>${reasons.map(x => `<span class="rsn">${esc(x)}</span>`).join('')}</span>
+    <span class="who"><b>${bk ? '★ ' : ''}#${r.n} ${esc(r.name)}</b><span class="sub"><span>${wtJock(r)}</span></span><span class="sub">${r === favOf(a) ? '<span class="tag fv-t">Favourite</span>' : ''}${isFinite(ms) ? cdSpan(ms) : ''}${agreeChip(a, r)}${moneyChip(r)}<span class="m-only num">${odds$(r.win)} · ${pct(r.p, 0)}</span>${reasons.map(x => `<span class="rsn">${esc(x)}</span>`).join('')}</span>
       ${(() => { const v = r === a.ranked[0] ? valueAlt(a) : null; return v ? `<span class="sub valp-l" title="${esc(valueTip(v))}"><span class="tag valp">Value pick</span><b>#${v.r.n} ${esc(v.r.name)}</b> ${odds$(v.r.win)} · ${pct(v.r.p, 0)} chance · ${evTxt(v.ev)} edge</span>` : ''; })()}
       <span class="sub">${danger && !(valueAlt(a) && valueAlt(a).r === danger) ? `<span>Danger: #${danger.n} ${esc(danger.name)} (${odds$(danger.win)})</span>` : ''}${safePl ? `<span>Safer: place ${odds$(r.place)}, ${pct(r.pPl, 0)} to place</span>` : ''}</span>${noteLine(a.race.id)}${noteLine(a.race.id + ':' + r.n)}<span class="acts-r tp-acts">${pickBtn(a.race.id, r)}${sbLink(a.race, true)}${copyBtn(a.race, r, null, true)}</span></span>
     <span class="n c-p">${odds$(r.win)}</span>
@@ -4266,6 +4269,16 @@ function topPickOf(a) {
 // A small logistic model over each race's features scores how readable it is. The least readable fifth of
 // past races sets the Dodge line (next fifth Tricky), the most readable fifth the Clear line. Relearns as results land.
 const RISK = { key: '', at: 0, W: null, b: 0, cut: [0, 0, 1], n: 0, base: 0, R: {}, ev: null, memo: new Map() };
+// What the market favourite really did in finished races, by its price. Shown beside the label so it reads as a fact, not a tip.
+const favBand = v => v < 2 ? 'under $2' : v < 3 ? '$2 to $3' : v < 4 ? '$3 to $4' : '$4 or longer';
+const favOf = a => a.act.filter(r => r.win > 1).sort((x, y) => x.win - y.win || y.p - x.p)[0];
+const favName = (a, r) => r === favOf(a) ? 'Favourite' : 'Most likely winner';
+function favRec(px) {
+  const F = riskBuild().fv || {}, b = px > 1 ? favBand(px) : '', q = b && F[b] && F[b].n >= 30 ? F[b] : F.all;
+  if (!q || q.n < 30) return '';
+  const c = Math.round((q.ret - q.n) / q.n * 100);
+  return `Favourites${q === F.all ? '' : ' ' + b} won ${pct(q.w / q.n, 0)} of ${q.n} past races, ${c ? `${c < 0 ? 'losing' : 'making'} ${Math.abs(c)}c` : 'breaking even'} per $1.`;
+}
 const riskBand = {
   fav: v => v < 2.2 ? 'Favourite under $2.20' : v < 3 ? 'Favourite $2.20–$3' : v < 4 ? 'Favourite $3–$4' : 'Favourite $4 or longer (open betting)',
   size: v => v <= 8 ? '8 or fewer runners' : v <= 11 ? '9–11 runners' : v <= 13 ? '12–13 runners' : '14 or more runners',
@@ -4292,8 +4305,9 @@ function riskBuild() {
   const rows = [];
   closed.forEach(c => { let a; try { a = analyse(c); } catch (e) { return; } const ks = riskKeys(a); if (!ks.length) return;
     const w = c.result[0], t = a.ranked[0], fav = a.act.filter(r => r.win > 1).sort((x, y) => x.win - y.win)[0];
-    rows.push({ ks, y: a.ranked.slice(0, 2).some(r => r.n === w) ? 1 : 0, hit: t.n === w ? 1 : 0, px: t.win, fw: fav && fav.n === w ? 1 : 0 }); });
-  Object.assign(RISK, { key, n: rows.length, memo: new Map(), W: null, R: {}, ev: null });
+    rows.push({ ks, y: a.ranked.slice(0, 2).some(r => r.n === w) ? 1 : 0, hit: t.n === w ? 1 : 0, px: t.win, fw: fav && fav.n === w ? 1 : 0, fp: fav ? fav.win : 0 }); });
+  const fv = {}; rows.forEach(x => { if (x.fp > 1) ['all', favBand(x.fp)].forEach(k => { const q = fv[k] || (fv[k] = { n: 0, w: 0, ret: 0 }); q.n++; q.w += x.fw; q.ret += x.fw * x.fp; }); });
+  Object.assign(RISK, { fv, key, n: rows.length, memo: new Map(), W: null, R: {}, ev: null });
   if (rows.length < 120) return RISK;
   const n = rows.length, base = rows.reduce((t, x) => t + x.y, 0) / n, W = {}, R = {};
   rows.forEach(x => x.ks.forEach(k => { W[k] = 0; const q = R[k] || (R[k] = { n: 0, y: 0, hit: 0 }); q.n++; q.y += x.y; q.hit += x.hit; }));
@@ -4345,7 +4359,7 @@ function riskBox(a) {
   const k = riskOf(a); if (!k || k.lvl === 'ok') return '';
   const e = RISK.ev && RISK.ev[k.lvl], all = RISK.ev && RISK.ev.all;
   const head = { dodge: '⛔ Dodge this race', tricky: '⚠ Tricky race', clear: '✓ Clear race' }[k.lvl];
-  const sub = a.closed ? 'This is how it read before the jump.' : { dodge: 'One of the hardest kinds of race to read. Skip it, or keep the stake tiny.', tricky: 'Harder to read than most. Only bet a strong pick, at a normal stake or less.', clear: 'One of the easiest kinds of race to read. If you bet today, bet races like this.' }[k.lvl];
+  const sub = a.closed ? 'This is how it read before the jump.' : { dodge: 'One of the hardest kinds of race to read. Skip it, or keep the stake tiny.', tricky: 'Harder to read than most. Only bet at a normal stake or less.', clear: 'One of the easiest kinds of race to read. If you bet today, bet races like this.' }[k.lvl];
   return `<div class="rsk-box ${k.lvl}"><b>${head}.</b> ${sub}${k.why.length ? `<ul>${k.why.map(x => `<li>${esc(riskWhy(x))}${x.n && RISK.base ? `, against ${pct(RISK.base)} in all races` : ''}</li>`).join('')}</ul>` : ''}${e && e.n && all ? `<small>Over ${RISK.n} finished races, the app's top pick won ${pct(e.hit)} in ${{ dodge: 'Dodge', tricky: 'Tricky', clear: 'Clear' }[k.lvl]} races (${evTxt(e.roi)} at $1 a bet) against ${pct(all.hit)} overall.</small>` : ''}</div>`;
 }
 
@@ -4645,7 +4659,7 @@ function pickBox(a) {
   const line = (r, lab, price, ch, ev, extra) => `<div class="pk-l">${silk(r.name)}<div class="pk-w"><b><span class="cloth lead">${r.n}</span> ${esc(r.name)}</b><span>${esc(lab)} · ${odds$(price)} · ${pct(ch, 0)} chance · ${evTxt(ev)} edge</span><span>${wtJock(r)}</span></div>${extra || ''}</div>`;
   let h = `<div class="pick ${planned.length ? 'go' : ''}"><div class="pk-h">${planned.length ? `YOUR BET${planned.length > 1 ? 'S' : ''} IN THIS RACE` : 'NO BET IN THIS RACE'}</div>`;
   if (planned.length) h += planned.map(r => line(r, `${money(r.plan.stake)} ${shortLabel(r.plan.o)}`, r.plan.o.odds, chanceOfP(r, r.plan.o), r.plan.o.ev, betBtns(a, r, r.plan.o, r.plan.stake))).join('');
-  else if (top) { const tg = targetFor(a, top); h += line(top, 'Most likely winner', top.win, top.p, top.p * top.win - 1, `<span class="status wait">${tg ? 'Watch · ' + odds$(tg) + '+' : 'No value'}</span>`); }
+  else if (top) { const tg = targetFor(a, top); h += line(top, favName(a, top), top.win, top.p, top.p * top.win - 1, `<span class="status wait">${tg ? 'Watch · ' + odds$(tg) + '+' : 'No value'}</span>`); const rc = top === favOf(a) ? favRec(top.win) : ''; if (rc) h += `<p class="fv-rec">${rc} Not a tip.</p>`; }
   { const v = valueAlt(a); if (v && !(v.r.plan)) { const wo = (v.r.opts || []).find(o => o.type === 'win' && !o.promo), ok = wo && wo.ev >= barOf(wo), tg = targetFor(a, v.r);
     h += `<div class="pk-h sub">VALUE PICK <span class="muted" style="font-weight:400;letter-spacing:0">the top pick is under $2</span></div>` + line(v.r, 'Value pick', v.r.win, v.r.p, v.ev, ok ? betBtns(a, v.r, wo, 0) : `<span class="status wait">${tg ? 'Watch · ' + odds$(tg) + '+' : 'Small edge'}</span>`); } }
   if (pl) { const planP = pl.r.plan && pl.r.plan.o.type === 'place', ok = pl.ev >= MIN_PLACE;
@@ -5380,7 +5394,7 @@ function runnerRow(a, r0) {
   const on = S.cmp.some(c => c.raceId === a.race.id && c.n === r.n);
   return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}${tp ? ' toppick' : ''}">${tp ? '<span class="tp-shim" aria-hidden="true"></span>' : ''}
     <div class="c-s">${silk(r.name)}</div>
-    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted">(${r.bar})</span>${bk ? '<span class="rw-bk" title="In your blackbook">★</span>' : ''}${tp ? '<span class="rw-tp">Top pick</span>' : isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${r.scr ? `<span class="tag">${r.em ? 'Emergency, out' : 'Scratched'}</span>` : r.em ? '<span class="tag">Emergency</span>' : ''}${pos >= 0 && pos < 3 ? `<span class="tag ${pos ? '' : 'promo'}">${ordN(pos + 1)}</span>` : ''}${live ? mbTag(a, r) || rowTag(r) : ''}</div>
+    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted">(${r.bar})</span>${bk ? '<span class="rw-bk" title="In your blackbook">★</span>' : ''}${tp ? '<span class="rw-tp">Top pick</span>' : isBest ? '<span class="tag bestp">Best pick</span>' : ''}${live && r === favOf(a) ? '<span class="tag fv-t">Favourite</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${r.scr ? `<span class="tag">${r.em ? 'Emergency, out' : 'Scratched'}</span>` : r.em ? '<span class="tag">Emergency</span>' : ''}${pos >= 0 && pos < 3 ? `<span class="tag ${pos ? '' : 'promo'}">${ordN(pos + 1)}</span>` : ''}${live ? mbTag(a, r) || rowTag(r) : ''}</div>
       <div class="rw-i"><span><i>J:</i> ${esc(r.j || '–')}</span><span><i>W:</i> ${r.wt ? r.wt + 'kg' : '–'}</span><span><i>T:</i> ${esc(r.t || '–')}</span><span><i>F:</i> ${esc(r.form || '–')}</span></div></div>
     <div class="rw-p">${r.p !== undefined && !r.scr ? `<span class="rw-ch"><b>${pct(r.p, 0)}</b><small>chance</small></span>` : ''}
       <label for="w-${key}" data-px="${a.race.id}_${r.n}"><input id="w-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.win ? (+r.win).toFixed(2) : ''}" data-edit="win" data-key="${key}" class="${r.editedWin ? 'edited' : ''}"><small>Win</small></label>
@@ -5802,7 +5816,7 @@ function pickRecordHtml() {
   if (!R.conf.hi.n && !R.conf.md.n && !R.conf.lo.n) return '';
   let h = `<div class="head-row"><h2>Pick record</h2><p>Our top pick in every finished race, as a $1 win bet. Compare "Won" with "We said" to see which labels you can trust.</p></div>`;
   h += `<div class="card tblwrap"><table class="rtab"><thead><tr><th>Top pick</th><th>Races</th><th>Won</th><th>We said</th><th>Placed</th><th>Profit at $1</th></tr></thead><tbody>
-    ${row('Strong pick', 'clear top chance', R.conf.hi)}${row('Fair pick', 'in front, not by much', R.conf.md)}${row('Open race', 'no clear top chance', R.conf.lo)}
+    ${row('Strong chance', 'clear top chance', R.conf.hi)}${row('Fair chance', 'in front, not by much', R.conf.md)}${row('Open race', 'no clear top chance', R.conf.lo)}
     ${row('4 or 5 sources agree', 'our numbers, market, TAB ×2, tipster', R.agr.a4)}${row('3 sources agree', '', R.agr.a3)}${row('2 or fewer agree', '', R.agr.a2)}
   </tbody></table></div>`;
   h += `<div class="card tblwrap"><table class="rtab cal-t"><thead><tr><th>When we gave a horse</th><th>Runners</th><th>We said</th><th>Actually won</th></tr></thead><tbody>${R.bands.filter(b => b.n).map(b => `<tr><td>${Math.round(b.b[0] * 100)}–${b.b[1] > 1 ? '100' : Math.round(b.b[1] * 100)}% chance</td><td>${b.n}</td><td>${pct(b.exp / b.n, 0)}</td><td>${pct(b.w / b.n, 0)}</td></tr>`).join('')}</tbody></table></div>`;
