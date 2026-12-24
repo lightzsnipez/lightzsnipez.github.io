@@ -5199,7 +5199,7 @@ function bbRecHtml() {
 
 function renderBlackbook(C) {
   loadClosed();
-  let h = `<div class="head-row"><h2>Blackbook</h2><p>Horses you want to follow. Tap ☆ on any runner in Tracks, or add one here. You'll see when they're running.</p></div>`;
+  let h = `<div class="head-row"><h2>Blackbook</h2><p>Horses you want to follow. Tap ☆ on any runner in Tracks or any bet in your Tracker, or add one here. You'll see when they're running.</p></div>`;
   h += bbRecHtml();
   h += `<form class="card bb-add" id="bbform">
     <div class="field"><label for="bb-name">Horse</label><input id="bb-name" type="text" placeholder="e.g. Halcyon Belle" autocomplete="off" required></div>
@@ -6158,6 +6158,12 @@ function tierChart(bets) {
       ${r.n ? `<div class="tc-tip" role="tooltip">${r.w} won from ${r.n} · ${money(r.st, 2)} staked · strike rate ${Math.round(r.w / r.n * 100)}%</div>` : ''}
     </div>`; }).join('')}</div>`;
 }
+// The note a horse gets when it's blackbooked from the tracker: which bet it came from, and how it went
+function betBbNote(b) {
+  const r = { won: 'won', second: 'ran 2nd', third: 'ran 3rd', fourth: 'ran 4th', unplaced: 'unplaced', lost: 'lost' }[b.result];
+  const d = /^\d{4}-\d\d-\d\d/.test(b.raceId || '') ? betDate(b) : perthDay(b.ts);
+  return `Backed ${b.race || ''} on ${dateTxt(d)} at ${odds$(b.odds)}${r ? ', ' + r : ''}`;
+}
 function betRow(b) {
   const s = settle(b), pl = s.ret - s.staked, fp = b.result !== 'scratched' ? finalPrice(b) : null, g = fp ? b.odds / fp - 1 : 0;
   const res = b.type === 'multi' || b.manual || b.imported ? { pending: 'Pending', won: 'Won', unplaced: 'Lost', scratched: 'Void (refund)' } : { pending: 'Pending', won: 'Won', second: '2nd', third: '3rd', fourth: '4th', unplaced: 'Unplaced', scratched: 'Scratched (refund)' };
@@ -6167,7 +6173,7 @@ function betRow(b) {
     <div class="nums">${money(b.stake, 2)}${b.type === 'bonus' ? ' bonus' : ''} @ ${odds$(b.odds)}<br>${b.result === 'pending' ? `<span class="muted">exp. ${money((b.ev || 0) * b.stake, 2)}</span>` : `<b class="${pl >= 0 ? 'pos' : 'neg'}">${pl >= 0 ? '+' : ''}${money(pl, 2)}</b>${s.bonus ? ` <span class="muted">+${money(s.bonus, 2)} bonus</span>` : ''}`}${fp ? `<br><span class="${g > 0.001 ? 'pos' : g < -0.001 ? 'neg' : 'muted'}" style="font-size:.78rem">final ${odds$(fp)} · ${evTxt(g)}</span>` : ''}</div>
     ${b.result === 'pending' ? `<div class="seg" style="gap:4px"><button class="btn sm" data-act="tkq" data-v="won" data-id="${b.id}">Won</button><button class="btn sm" data-act="tkq" data-v="unplaced" data-id="${b.id}">Lost</button></div>` : ''}
     <div class="sel"><select id="res-${b.id}" data-result="${b.id}" aria-label="Result">${Object.entries(res).map(([k, v]) => `<option value="${k}" ${b.result === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-    <div class="tk-acts"><button class="btn sm link" data-act="tkpromo" data-id="${b.id}">${b.promo || b.promoBack ? 'Edit promo' : '+ Promo'}</button><button class="btn sm link danger" data-act="delbet" data-id="${b.id}">Delete</button></div>
+    <div class="tk-acts">${b.type === 'multi' || !b.name ? '' : inBlackbook(b.name) ? `<button class="btn sm link" data-act="bbremove" data-name="${esc(b.name)}" title="Tap twice to take ${esc(b.name)} out of your blackbook">★ In blackbook</button>` : `<button class="btn sm link" data-act="bbrecadd" data-name="${esc(b.name)}" data-note="${esc(betBbNote(b))}">☆ Blackbook</button>`}<button class="btn sm link" data-act="tkpromo" data-id="${b.id}">${b.promo || b.promoBack ? 'Edit promo' : '+ Promo'}</button><button class="btn sm link danger" data-act="delbet" data-id="${b.id}">Delete</button></div>
     ${b.promo || b.promoBack ? `<div style="grid-column:1/-1;font-size:.82rem"><span class="tag promo">${esc(b.promo || 'Promo')}</span>${b.promoBack ? ` <b class="pos">+${money(+b.promoBack, 2)} bonus back</b>` : ''}</div>` : ''}
     ${TK.pid === b.id ? `<form class="tkpf" data-id="${b.id}" style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select name="promo">${PROMOS.map(p => `<option ${p === (b.promo || 'Bonus back 2nd/3rd') ? 'selected' : ''}>${p}</option>`).join('')}</select><input name="back" type="number" step="0.5" min="0" placeholder="Bonus back $" value="${b.promoBack || ''}" style="width:120px"><button class="btn sm pri" type="submit">Save</button></form>` : ''}
   </div>`;
@@ -6429,7 +6435,7 @@ document.addEventListener('click', e => {
     case 'more': { const k = t.dataset.key; if (S.open.has(k)) S.open.delete(k); else S.open.add(k); renderAll(); break; }
     case 'bbtoggle': toggleBlackbook(t.dataset.name); break;
     case 'bbremove':
-      if (t.dataset.confirm !== '1') { t.dataset.confirm = '1'; t.textContent = 'Tap again'; setTimeout(() => { if (t.isConnected) { t.dataset.confirm = ''; t.textContent = 'Remove'; } }, 3000); break; }
+      if (t.dataset.confirm !== '1') { const was = t.textContent; t.dataset.confirm = '1'; t.textContent = 'Tap again'; setTimeout(() => { if (t.isConnected) { t.dataset.confirm = ''; t.textContent = was; } }, 3000); break; }
       toggleBlackbook(t.dataset.name); break;
     case 'sample': Object.assign(st.bb, { on: true, positions: '23', max: 50, scope: 'all' }); st.example = true; saveSettings(); renderAll(); break;
     case 'unsample': st.bb.on = false; st.example = false; saveSettings(); renderAll(); break;
