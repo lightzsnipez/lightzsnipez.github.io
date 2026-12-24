@@ -1551,6 +1551,29 @@ html:not(.noanim) .fx-r.tt.ttg::after,html:not(.noanim) .ttb.ttg::after{animatio
 .rw-m{display:grid;gap:8px;font-size:.88rem}.rw-m p{margin:0}.rw-m .l1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rw-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.rw-bar h3{margin:0}
 @media (max-width:860px){.rr{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:none}.rr>.c-s,.rr>.c-n{grid-area:auto}.rr>.c-n{grid-column:2/-1}.rw-p{grid-column:1/3}.rw-b,.rw-f,.rw-m{grid-column:1/-1}.rr>.more-in{grid-area:auto;grid-column:1/-1}.rw-i{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+/* ===== Money back, speed map, what's winning, horses to follow ===== */
+.mb{border:2px solid var(--yellow);margin-bottom:12px;overflow:hidden}.race .mb{margin:0 16px 14px}
+.mb-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.mb-h h3{margin:0;flex:1 1 auto}
+.mb-b{padding:12px 16px;display:grid;gap:12px}.mb-b p{margin:0;font-size:.88rem}
+.mb-hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.mb-o{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2);display:grid;gap:8px}
+.mb-w{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}.mb-w :is(.silk,.silkpic){width:34px;height:37px}.mb-w b{display:block}.mb-w small{color:var(--muted);font-size:.8rem}.mb-w .mb-s{font:700 1.35rem var(--mono);text-align:right}.mb-w .mb-s small{display:block;font:500 .72rem var(--body)}
+.mb-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}.mb-r span{border-radius:8px;padding:6px 4px;background:var(--surface);border:1px solid var(--line);font-size:.76rem;color:var(--muted)}.mb-r b{display:block;font-size:.98rem;font-family:var(--mono)}.mb-r .g b{color:var(--pos)}.mb-r .r b{color:var(--neg)}.mb-r .y{border-color:var(--yellow)}.mb-r .y b{color:var(--ink)}
+.mb-c{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.mb-c label,.mb-c .f{display:grid;gap:3px;font-size:.78rem;font-weight:600;color:var(--muted)}.mb-c input,.mb-c select{font:600 1rem var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:96px;min-height:38px}.mb-c select{width:auto;max-width:230px}
+.rw-mb{display:inline-block;font-size:.74rem;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--yellow);color:var(--on-yellow)}
+.spm{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:linear-gradient(180deg,#1f6a45,#17553a);color:#fff}
+.spm-l{padding:6px 3px 10px;min-width:0;display:grid;gap:6px;align-content:end;grid-template-rows:auto 1fr;border-left:1px dashed rgba(255,255,255,.22)}.spm-l:first-child{border-left:0}
+.spm-l>b{font-size:.74rem;text-align:center;line-height:1.15;min-height:2.3em;display:grid;align-content:center}.spm-l>div{display:grid;gap:5px;align-content:end}
+.spm-h{appearance:none;border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:3px 1px;min-width:0;width:100%;border-radius:8px}.spm-h:hover{background:rgba(255,255,255,.12)}
+.spm-h :is(.silk,.silkpic){width:30px;height:33px;margin-bottom:5px}.spm-h em{font-style:normal;font-size:.7rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spm-h i{font:700 .72rem var(--mono);font-style:normal}
+.spm-h.spm-g{background:rgba(255,210,0,.2);box-shadow:inset 0 0 0 2px #ffd200}
+.spm-d{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-top:5px}.spm-t{margin:8px 0 0;font-size:.9rem}.spm-t .muted{font-size:.82rem}
+.wb{overflow:hidden;margin-bottom:12px}.wb-st{margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr))!important}.wb-r{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px 84px;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--line)}.wb-r.hd{border-top:0;font-size:.74rem;font-weight:700;color:var(--muted);background:var(--surface-2)}
+.wb-r small{display:block;color:var(--muted);font-size:.76rem}.wb-r .num{text-align:right;font-weight:700}.wb-r.hd span:not(:first-child){text-align:right}
+.wb-v{justify-self:end;font-size:.74rem;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.wb-v.up{background:var(--pos-bg);color:var(--pos);border-color:var(--pos)}.wb-v.dn{background:var(--neg-bg);color:var(--neg);border-color:var(--neg)}
+@media(max-width:560px){.wb-r{grid-template-columns:minmax(0,1fr) 58px 58px 76px;gap:6px;padding:9px 12px}}
+.fw-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.fw-r:hover{background:var(--surface-2)}.fw-r :is(.silk,.silkpic){width:34px;height:37px}.fw-r small{display:block;color:var(--muted);font-size:.82rem}.fw-r .v{text-align:right;font-weight:700}
+.sit{display:inline-block;font-size:.74rem;font-weight:700;border-radius:99px;padding:0 8px;border:1px solid var(--line);color:var(--ink)}.sit.ex{font-weight:500;color:var(--muted);border-style:dashed}
 /* ===== Promos tab ===== */
 .pr-mine{display:grid;gap:12px;align-content:start}
 .agr3{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;color:var(--pos);background:var(--pos-bg);border-radius:999px;padding:1px 7px;white-space:nowrap;margin-left:4px}
@@ -3101,8 +3124,71 @@ function promoPanel(a) {
   h += p.here.map(o => row(o, o.races === 'all races' ? 'every race here' : o.races)).join('');
   h += p.day.map(o => row(o, 'every race today')).join('');
   if (p.meet.length) h += `<p class="rp-m muted">Also at ${esc(a.race.venue)}, races not listed: ${p.meet.map(o => `${esc(o.book)} ${esc(o.type.toLowerCase())}${o.races === 'selected races' ? ' on selected races' : ''}`).join('; ')}. The terms say which races.</p>`;
+  const mb = mbState(LASTC); if (!(mb && mb.a === a) && [...p.here, ...p.day, ...p.meet].some(mbIs)) h += `<button class="btn sm" style="justify-self:start" data-act="mbset" data-k="race" data-v="${esc(a.race.id)}">↩ Money-back calculator</button>`;
   return h + `</div>`;
 }
+/* Money back if it runs 2nd or 3rd: the closest race with an offer, the one or two horses that suit it best, and a stake that never goes over the offer's limit.
+   Only an offer that names this race (or your own Sportsbet one) picks the race by itself; "selected races" offers come after those, with a note to check. */
+const MB = Object.assign({ race: null, two: false, stake: null, o: {} }, (() => { try { return JSON.parse(localStorage.getItem('ls_mb')) || {}; } catch (e) { return {}; } })());
+const mbSave = () => { try { localStorage.setItem('ls_mb', JSON.stringify(MB)); } catch (e) {} };
+const mbIs = o => /^(Bonus|Money) back if /.test(o.type);
+function mbOffer(a, C) {
+  const b = S.settings.bb, fix = o => { const u = MB.o[o.book] || {}; return Object.assign(o, { max: u.max !== undefined ? u.max : o.max, pos: u.pos || o.pos, cash: u.cash !== undefined ? u.cash : o.cash }); };
+  if (bbApplies(a.race) && !S.settings.example) return { book: 'Sportsbet', mine: true, sure: true, max: +b.max || null, pos: b.positions, cash: b.refund === 'cash' };
+  const p = racePromos(a, C), at = xs => (xs || []).filter(mbIs).sort((x, y) => (parseInt(String(y.max).replace(/\D/g, '')) || 0) - (parseInt(String(x.max).replace(/\D/g, '')) || 0))[0];
+  const s = p && (at(p.here) || at(p.day)), o = s || (p && at(p.meet)); if (!o) return null;
+  return fix({ book: o.book, sure: !!s, max: parseInt(String(o.max).replace(/\D/g, '')) || null, pos: /4th/.test(o.type) ? '234' : /3rd/.test(o.type) ? '23' : '2', cash: /^Money/.test(o.type), url: o.url, excl: o.excl });
+}
+function mbState(C) {
+  if (!C) return null; if (C._mb !== undefined) return C._mb;
+  C._mb = null;
+  const up = C.list.filter(a => !a.closed && startMs(a.race) > Date.now() && a.act.some(r => r.p > 0 && r.win > 1)).sort((x, y) => startMs(x.race) - startMs(y.race)).map(a => ({ a, o: mbOffer(a, C) }));
+  if (!up.length) return null;
+  const pick = MB.race && up.find(x => x.a.race.id === MB.race), x = pick || up.find(x => x.o && x.o.sure) || up.find(x => x.o);
+  if (!x) return (C._mb = { up, a: null });
+  const u = MB.o['My promo'] || {}, o = x.o || { book: 'My promo', own: true, sure: true, max: u.max || null, pos: u.pos || '23', cash: !!u.cash }, a = x.a;
+  if (!a._p4) { try { a._p4 = fourthProbs(a.act.map(r => r.p)); } catch (e) { a._p4 = []; } }
+  const val = o.cash ? 1 : C.conv, hs = a.act.map((r, i) => {
+    if (!(r.win >= 1.5) || !(r.p >= .1)) return null;
+    const pb = (r.p2 || 0) + (o.pos !== '2' ? r.p3 || 0 : 0) + (o.pos === '234' ? a._p4[i] || 0 : 0), outs = [[r.p, r.win - 1], [pb, val - 1], [Math.max(0, 1 - r.p - pb), -1]];
+    return { r, pb, ev: outs.reduce((s, z) => s + z[0] * z[1], 0), k: kelly(outs) };
+  }).filter(Boolean).sort((p, q) => q.ev - p.ev).slice(0, 2);
+  const st = S.settings, B = st.bankroll * bankGuard().f, use = MB.two ? hs : hs.slice(0, 1), lim = o.max > 0 ? Math.floor(o.max) : 0;
+  use.forEach(h => { h.sug = h.ev > 0 ? Math.floor(Math.min(B * h.k * st.kelly, B * st.maxPct / 100) + 1e-9) : 0; if (h.ev > 0 && !h.sug && B >= 20) h.sug = 1; });
+  const own = MB.stake !== null && MB.stake >= 0 && MB.sr === a.race.id;   // a typed stake is only for the race it was typed on
+  const total = own ? Math.min(MB.stake, lim) : Math.min(use.reduce((s, h) => s + h.sug, 0), lim);
+  const W = use.reduce((s, h) => s + Math.max(h.k, .001), 0); let left = Math.floor(total);
+  use.forEach((h, i) => { h.stake = i === use.length - 1 ? left : Math.min(left, Math.round(total * Math.max(h.k, .001) / W)); left -= h.stake; });
+  return (C._mb = { up, a, o, use, lim, total: Math.floor(total), sug: Math.min(use.reduce((s, h) => s + h.sug, 0), lim), val, capped: own && MB.stake > lim });
+}
+const mbTag = (a, r) => { const m = mbState(LASTC); return m && m.a && m.a.race.id === a.race.id && m.use.some(h => h.r.n === r.n) ? `<span class="rw-mb" title="Suits the money-back offer on this race best">↩ Money back ${POS_TXT[m.o.pos]}</span>` : ''; };
+function mbCard(C, onRace) {
+  const m = mbState(C); if (!m) return ''; if (onRace && (!m.a || m.a.race.id !== onRace)) return '';
+  const opt = m.up.slice(0, 60).map(x => `<option value="${esc(x.a.race.id)}" ${m.a && x.a.race.id === m.a.race.id ? 'selected' : ''}>${esc(x.a.race.venue)} R${x.a.race.no}, ${clockTxt(startMs(x.a.race))}${x.o ? (x.o.sure ? ' ★' : ' ☆') : ''}</option>`).join('');
+  const sel = onRace ? '' : `<label>Race<select id="mb-race">${m.a ? '' : '<option value="">Choose a race</option>'}${opt}</select></label>`;
+  if (!m.a) return `<section class="card mb"><div class="mb-h"><h3>↩ Money back if 2nd or 3rd</h3></div><div class="mb-b"><p>No bookie has a public money-back offer on the races left. If your app shows one, choose its race and put in the limit.</p><div class="mb-c">${sel}</div></div></section>`;
+  const { a, o, use, lim } = m, ms = startMs(a.race), P = POS_TXT[o.pos], back = o.cash ? 'cash' : 'bonus bet', $ = v => money(v, v % 1 ? 2 : 0);
+  const seg = (k, xs, cur) => `<div class="seg" role="group">${xs.map(([v, l]) => `<button data-act="mbset" data-k="${k}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join('')}</div>`;
+  const row = h => `<div class="mb-o"><div class="mb-w">${silkPic(h.r)}<div><b>${horseBtn(a, h.r, '#' + h.r.n + ' ' + esc(h.r.name))}</b><small>${odds$(h.r.win)}, wins ${pct(h.r.p, 0)}, runs ${P} ${pct(h.pb, 0)}</small></div><div class="mb-s">${lim ? $(h.stake) : '–'}<small>${h.ev > 0 ? 'to win' : 'no bet'}</small></div></div>
+    ${lim ? `<div class="mb-r"><span class="g">Wins<b>+${$(h.stake * (h.r.win - 1))}</b></span><span class="y">Runs ${P}<b>${$(h.stake)} back</b>${o.cash ? 'cash' : 'bonus bet'}</span><span class="r">Further back<b>${h.stake ? MINUS : ''}${$(h.stake)}</b></span></div>` : ''}</div>`;
+  const good = use.filter(h => h.ev > 0), any = use.reduce((s, h) => s + h.r.p, 0);
+  return `<section class="card mb"><div class="mb-h"><h3>↩ Money back if ${P.replace('/', ' or ')}</h3><span class="pr-chip" style="background:${PROMO_COL[o.book] || '#5d6e84'}">${esc(o.book === 'Other' ? 'Bookie in the terms' : o.book)}</span><span>${onRace ? '' : `<button class="btn sm link" data-act="gorace" data-race="${esc(a.race.id)}">${esc(a.race.venue)} R${a.race.no}</button> `}<span class="num">${clockTxt(ms)}</span> ${cdSpan(ms)}</span></div><div class="mb-b">
+    ${o.sure ? '' : `<p><b>Check the terms first:</b> ${o.book === 'Other' ? 'the offer' : esc(o.book)} only says "selected races" at ${esc(a.race.venue)}.${o.url ? ` <a href="${esc(o.url)}" target="_blank" rel="noopener">Terms ↗</a>` : ''}</p>`}
+    <div class="mb-hs">${use.map(row).join('') || '<p>No horse in this race has a big enough chance.</p>'}</div>
+    ${!lim ? '<p><b>Put in the offer\'s limit</b> to get a stake. It never goes over it.</p>' : good.length ? `<p>${use.length > 1 ? `One of the two wins about ${pct(any, 0)} of the time. Together they stay inside your ${money(lim)} limit. Many offers only cover your first bet on a race, so check before you use two.` : `Suggested ${$(m.sug)} from your ${money(S.settings.bankroll)} bankroll. The most this offer refunds is ${money(lim)}.`} ${o.cash ? '' : `A bonus bet is counted as worth ${Math.round(m.val * 100)}c in the dollar.`}</p>` : '<p><b>Skip this one:</b> even with the money back, these prices are too short.</p>'}
+    ${m.capped ? `<p class="neg"><b>Held at ${money(lim)}:</b> anything more isn't covered by the offer.</p>` : ''}
+    <div class="mb-c">${sel}<label>Offer limit ($)<input id="mb-max" type="number" inputmode="numeric" min="1" step="1" value="${lim || ''}" ${o.mine ? 'title="Changes your Sportsbet promo too"' : ''}></label><label>Total stake ($)<input id="mb-stake" type="number" inputmode="numeric" min="0" step="1" ${lim ? `max="${lim}"` : 'disabled'} value="${lim ? m.total : ''}"></label><button class="btn sm" data-act="mbset" data-k="more" aria-expanded="${!!S.mbMore}">${S.mbMore ? 'Less' : 'More options'}</button></div>${S.mbMore ? `<div class="mb-c"><div class="f">Horses${seg('two', [['0', '1'], ['1', '2']], MB.two ? 1 : 0)}</div><div class="f">Pays on${seg('pos', [['2', '2nd'], ['23', '2nd or 3rd'], ['234', '2nd to 4th']], o.pos)}</div><div class="f">Refund${seg('cash', [['0', 'Bonus bet'], ['1', 'Cash']], o.cash ? 1 : 0)}</div></div>` : ''}
+  </div></section>`;
+}
+function mbSet(k, v) {
+  const m = mbState(LASTC), o = m && m.o;
+  if (k === 'more') { S.mbMore = !S.mbMore; renderAll(); return; }
+  if (k === 'race') { MB.race = v || null; MB.stake = null; } else if (k === 'two') MB.two = v === '1'; else if (k === 'stake') { MB.stake = v === '' ? null : Math.max(0, Math.floor(+v || 0)); MB.sr = m && m.a ? m.a.race.id : null; }
+  else if (o && o.mine) { const b = S.settings.bb; if (k === 'max') b.max = Math.max(1, Math.floor(+v || 1)); if (k === 'pos') b.positions = v; if (k === 'cash') b.refund = v === '1' ? 'cash' : 'bonus'; saveSettings(); }
+  else if (o) { const u = MB.o[o.book] = MB.o[o.book] || {}; if (k === 'max') { u.max = Math.max(0, Math.floor(+v || 0)) || null; MB.stake = null; } if (k === 'pos') u.pos = v; if (k === 'cash') u.cash = v === '1'; }
+  mbSave(); renderAll();
+}
+document.addEventListener('change', e => { const m = /^mb-(race|max|stake)$/.exec(e.target && e.target.id || ''); if (m) mbSet(m[1], e.target.value); });
 // Every licensed bookie, with today's public offers counted. Bookies without public offers still link to their site,
 // where offers show once you're logged in.
 function bookDir(list) {
@@ -3993,7 +4079,7 @@ function renderToday(C) {
   h += `<div class="card td-money"><span class="k">Today's money</span><b class="num ${pl > 0 ? 'pos' : pl < 0 ? 'neg' : ''}">${settled.length ? sgnMoney(pl, 2) : '$0'}</b><small>${settled.length} settled · ${bets.length - settled.length} running${open ? ' (' + money(open, 2) + ' on)' : ''}</small>
       ${stop > 0 ? `<div class="td-bar"><i style="width:${clamp(-pl / stop * 100, 0, 100)}%"></i></div><small>${pl < 0 ? money(-pl, 2) + ' of your ' + money(stop) + ' stop-loss used' : 'Stop-loss ' + money(stop) + ' a day'}</small>` : `<small>No daily stop-loss set. <button class="btn sm link" data-act="goto" data-tab="settings">Set one</button></small>`}
       <small>Bankroll ${money(st.bankroll)} · stake plan in Snipes</small></div></div>`;
-  h += discHtml(d);
+  h += followCard() + mbCard(C) + discHtml(d);
   // top picks today
   const tps = []; C.list.forEach(a => { const n = topPickOf(a); if (n) { const r = a.act.find(x => x.n === n); if (r) tps.push({ a, r }); } });
   h += `<div class="card td-card"><div class="pks-h"><h3>Top picks</h3><span class="muted">beats the market + Edge 70+ + 20% chance + no leaks</span></div>${tps.length ? `<div class="pkl">${tps.sort((x, y) => startMs(x.a.race) - startMs(y.a.race)).map(({ a, r }) => `<button class="bp-r tpk" data-act="gorace" data-race="${esc(a.race.id)}">${silkPic(r)}<span class="who"><b>#${r.n} ${esc(r.name)} <span class="tp-tag">★ TOP PICK</span></b><small>${esc(a.race.venue)} R${a.race.no} · ${clockTxt(startMs(a.race))} · app ${pct(r.p, 0)} vs market ${pct((1 / r.win) / (a.act.reduce((t, x) => t + (x.win > 1 ? 1 / x.win : 0), 0) || 1), 0)} ${timingTag(a.race, r)}</small></span><span class="v num">${odds$(r.win)}</span></button>`).join('')}</div>` : `<p class="pk-foot" style="padding-top:10px">None on this day yet. They're meant to be rare: prices refresh about 8am and before each race, so check back.</p>`}</div>`;
@@ -4610,7 +4696,7 @@ function horseHistory(name, exceptId) {
     out.push({ race, r, fin: res ? (i >= 0 ? POS_NAME(i) : 'Unplaced') : 'Not run yet', won: i === 0, placed: i > 0 && i < 3 }); });
   return out.sort((x, y) => (y.race.date || '').localeCompare(x.race.date || '')).slice(0, 8);
 }
-const settleTxt = (a, r) => { const k = settleOf(a, r); return k >= 0 ? SETTLE[k] : !(r.esp || r.sp) && Array.isArray(a.race.onpace) && a.race.onpace.length && !a.act.some(x => x.esp || x.sp) ? 'Off the pace' : ''; };
+const settleTxt = (a, r) => { const p = paceOf(r); if (p) return p; const k = settleOf(a, r); return k >= 0 ? SETTLE[k] : !(r.esp || r.sp) && Array.isArray(a.race.onpace) && a.race.onpace.length && !a.act.some(x => x.esp || x.sp) ? 'Off the pace' : ''; };
 function openHorse(raceId, n) {
   const x = runnerCtx(raceId, n); if (!x) { toast('That horse is not on a loaded card'); return; }
   const { a, r } = x, race = a.race, live = !a.closed && r.p !== undefined && !r.scr;
@@ -4662,18 +4748,26 @@ function settleOf(a, r) {
   if (r.sp === 'L') return 0; if (r.sp === 'M') return 2; if (r.sp === 'B') return 3;
   return Array.isArray(a.race.onpace) && a.race.onpace.includes(r.n) ? 1 : -1;
 }
+// 565 finished races (14 Nov to 23 Dec 2026): a lone front runner won 12.7% and its price said 13.1%; with 4 or more, front runners won 8.2%
+// (price 8.3%) and backmarkers 6.1% (6.3%). So the map describes the race. It isn't a tip, and it never moves a score.
+function paceRead(rs) {
+  const L = rs.filter(r => paceOf(r) === 'Front runner'), P = rs.filter(r => paceOf(r) === 'On pace'), nm = r => `<b>${esc(r.name)}</b>${r.bar ? ' (barrier ' + r.bar + ')' : ''}`;
+  if (!L.length) return ['No clear front runner', `Nobody is expected to lead${P.length ? `, so ${P.slice(0, 2).map(nm).join(' or ')} may end up in front` : ''}.`, ''];
+  if (L.length === 1) return ['One front runner', `${nm(L[0])} could get an easy lead.`, 'In 205 past races like this the front runner won 13% of the time, about what its price said.'];
+  if (L.length < 4) return [L.length + ' front runners', `${L.map(nm).join(L.length === 2 ? ' and ' : ', ')} should be fighting for the lead.`, ''];
+  return [L.length + ' front runners', 'Plenty want the lead, so it could be run fast early.', 'In 49 past races like this, horses from the back still won only as often as their prices said.'];
+}
 function speedMap(a) {
   const rs = a.act.filter(r => !r.scr); if (rs.length < 3) return '';
-  const full = rs.some(r => r.esp || r.sp);
+  const full = rs.some(r => paceOf(r));
   if (!full && !(Array.isArray(a.race.onpace) && a.race.onpace.length)) return '';
-  const cols = full ? [[3, 'Back'], [2, 'Midfield'], [1, 'On pace'], [0, 'Leader']] : [[2, 'Off the pace'], [1, 'On pace']];
-  const cat = r => { const k = settleOf(a, r); return full ? k : (k < 0 ? 2 : k); };
-  const unk = full ? rs.filter(r => settleOf(a, r) < 0) : [];
-  return `<details class="smap" open><summary><b>Speed map</b> <span class="muted">where each runner should settle, inside barriers first</span></summary>
-    <div class="sm-grid" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.map(([k, lab]) => { const list = rs.filter(r => cat(r) === k).sort((x, y) => (x.bar || 99) - (y.bar || 99));
-      return `<div class="sm-col"><div class="sm-h">${lab} <span class="muted">${list.length}</span></div>${list.map(r => `<button type="button" class="sm-r ${r.plan && !a.closed ? 'bet' : ''}" data-act="horse" data-race="${esc(a.race.id)}" data-n="${r.n}" title="${esc(r.name)}, barrier ${r.bar || '?'}">${silkPic(r)}<span><b>${r.n}</b> ${esc(r.name)}</span><small>${r.bar ? 'b' + r.bar : ''}</small></button>`).join('') || '<span class="muted sm-e">none</span>'}</div>`; }).join('')}</div>
-    <div class="sm-dir" aria-hidden="true">direction of running →</div>
-    ${!full ? '<p class="muted sm-note">This card only lists who goes forward. A full map comes with the next race-day load.</p>' : unk.length ? `<p class="muted sm-note">Not mapped: ${unk.map(r => r.n).join(', ')}.</p>` : ''}
+  const lanes = full ? [['Backmarker', 'Back'], ['Behind midfield', 'Behind mid'], ['Midfield', 'Mid'], ['Off pace', 'Off pace'], ['On pace', 'On pace'], ['Front runner', 'Front']] : [['Off', 'Off the pace'], ['On', 'On pace']];
+  const cat = r => full ? paceOf(r) : a.race.onpace.includes(r.n) ? 'On' : 'Off', unk = full ? rs.filter(r => !paceOf(r)) : [], rd = full ? paceRead(rs) : null, top = a.ranked.slice(0, 3);
+  return `<details class="smap" open><summary><b>Speed map</b> <span class="muted">${rd ? rd[0].toLowerCase() : 'who goes forward'}</span></summary>
+    <div class="spm">${lanes.map(([k, lab]) => `<div class="spm-l"><b>${lab}</b><div>${rs.filter(r => cat(r) === k).sort((x, y) => (y.bar || 0) - (x.bar || 0)).map(r => `<button type="button" class="spm-h${top.includes(r) ? ' spm-g' : ''}" data-act="horse" data-race="${esc(a.race.id)}" data-n="${r.n}" title="${esc(r.name)}, barrier ${r.bar || '?'}">${silkPic(r)}<i>${r.n}</i><em>${esc(r.name)}</em></button>`).join('')}</div></div>`).join('')}</div>
+    <div class="spm-d"><span>Inside barriers at the bottom</span><span>Running this way →</span></div>
+    ${rd ? `<p class="spm-t">${rd[1]}${rd[2] ? ` <span class="muted">${rd[2]}</span>` : ''}</p>` : '<p class="muted sm-note">This card only lists who goes forward. A full map comes with the next race-day load.</p>'}
+    <p class="muted sm-note">Gold boxes are our top three. Positions are where Sportsbet expects each horse to sit.${unk.length ? ` Not listed: ${unk.map(r => r.n).join(', ')}.` : ''}</p>
   </details>`;
 }
 
@@ -5051,7 +5145,7 @@ function raceCard(a) {
       <div class="ra">${a.closed ? '' : `<button class="btn sm ${PINS.has(r0.id) ? 'pri' : ''}" data-act="pinrace" data-race="${r0.id}">${PINS.has(r0.id) ? '📌 Pinned' : '📌 Pin'}</button>`}<a class="btn sm" href="${esc(r0.url || '#')}" target="_blank" rel="noopener">Sportsbet ↗</a><button class="btn sm" data-act="reset-race" data-race="${r0.id}">Reset prices</button></div>
     </div>
     ${a.closed ? finishLine(a) + recapHtml(a) : riskBox(a)}
-    ${promoPanel(a)}
+    ${promoPanel(a)}${a.closed ? '' : mbCard(LASTC, r0.id)}
     ${pickBox(a)}
     ${raceStrip(a)}
     ${speedMap(a)}
@@ -5128,7 +5222,23 @@ const fxRec = k => `<span class="fx-c ${k && k.s && k.w / k.s >= .35 ? 'w' : k &
 const PACE = [[/^leader/i, 'Front runner'], [/^pace|^on pace/i, 'On pace'], [/^off (the )?pace/i, 'Off pace'], [/^midfield/i, 'Midfield'], [/^off midfield/i, 'Behind midfield'], [/^back/i, 'Backmarker']];
 const paceOf = r => (PACE.find(p => p[0].test(String(r.esp || '').trim())) || [])[1] || { L: 'Front runner', M: 'Midfield', B: 'Backmarker' }[r.sp] || '';
 const paceTag = r => paceOf(r) ? `<span class="pace" title="Where Sportsbet expects it to sit today">Today: ${paceOf(r)}</span>` : '';
-const runList = (r, race) => allRuns(r).map(x => `<div class="rl5"><span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}${topTrack(x.tk, race) ? ' tt' + (bigWin(x, race) ? ' ttg' : '') : ''}"><b>${ordN(x.pl)}</b></span><div>${tkName(x, race)}${x.ds ? ' ' + x.ds + 'm' : ''}${x.cl ? `, <b>${esc(clsShort(x.cl))}</b>` : ''} <i>${x.d ? fxDay(x.d) : ''}</i><small>${[fxMg(x), x.of + ' runners', kg(x.w), x.j ? (sameJ(x.j, r.j) ? `<b>${esc(jShort(x.j))}</b>` : esc(jShort(x.j))) : ''].filter(Boolean).join(', ')}</small></div></div>`).join('') || '<p class="muted">No past runs on this card.</p>';
+// Where it sat in a past run. No source the app may read lists this for every run, so there are two partial ones: Sportsbet's own comment when it
+// opens a sentence with it ("Led and dug deep at Ipswich"), on any card loaded after that run, and, failing that, where it was expected to sit on that day's card.
+const SIT = { key: '', m: new Map() };
+const SIT_RE = [[/^(?:he |she )?(?:led\b|all the way winner)/i, 'Led'], [/^(?:raced |ran |sat |settled |held |was )?(?:on[- ]pace|on speed|handy|forward)\b|^sent forward/i, 'On pace'], [/^(?:raced |ran on (?:soundly |well )?from |held |settled |never better than )?midfield\b/i, 'Midfield'], [/^(?:settled (?:back|last|near the rear)|got back|dropped out to last|came from (?:out )?(?:the back|last))\b/i, 'Back']];
+function sitOf(cm, ls) {
+  if (!cm || !ls || !ls.d) return ''; const tk = String(ls.tk || '').toLowerCase().split(' ')[0];
+  for (const s of String(cm).split(/(?<=[.!?])\s+/)) { if (/two starts|2 starts|starts back|starts ago|prior|previous/i.test(s)) continue; if (!(tk.length > 3 && s.toLowerCase().includes(tk)) && !/last start|last time|at latest|latest\.$/i.test(s)) continue; const k = SIT_RE.find(z => z[0].test(s)); if (k) return k[1]; }
+  return '';
+}
+function sitMap() {
+  const P = poolRaces(), key = P.length + '|' + (Live.closedAt || 0) + '|' + currentDate(); if (SIT.key === key) return SIT.m;
+  const m = new Map(), put = (n, d, v, real) => { const k = normName(n) + '|' + d, o = m.get(k); if (!o || (real && !o.real)) m.set(k, { v, real }); };
+  P.forEach(c => (c.runners || []).forEach(r => { const e = paceOf(r); if (e) put(r.name, c.date, e, false); const s = sitOf(r.cm, r.ls); if (s) put(r.name, r.ls.d, s, true); }));
+  SIT.key = key; SIT.m = m; return m;
+}
+const sitTag = (r, x) => { const s = x.d && sitMap().get(normName(r.name) + '|' + x.d); return s ? ` <span class="sit${s.real ? '' : ' ex'}" title="${s.real ? "From Sportsbet's comment on this run" : 'Where it was expected to sit that day, not where it did'}">${s.real ? s.v : 'Expected ' + s.v.toLowerCase()}</span>` : ''; };
+const runList = (r, race) => allRuns(r).map(x => `<div class="rl5"><span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}${topTrack(x.tk, race) ? ' tt' + (bigWin(x, race) ? ' ttg' : '') : ''}"><b>${ordN(x.pl)}</b></span><div>${tkName(x, race)}${x.ds ? ' ' + x.ds + 'm' : ''}${x.cl ? `, <b>${esc(clsShort(x.cl))}</b>` : ''} <i>${x.d ? fxDay(x.d) : ''}</i>${sitTag(r, x)}<small>${[fxMg(x), x.of + ' runners', kg(x.w), x.j ? (sameJ(x.j, r.j) ? `<b>${esc(jShort(x.j))}</b>` : esc(jShort(x.j))) : ''].filter(Boolean).join(', ')}</small></div></div>`).join('') || '<p class="muted">No past runs on this card.</p>';
 const FX_VIEWS = [['scan', 'Scan'], ['runs', 'Last 5 runs'], ['recs', 'Records'], ['met', 'Met before']];
 function formView(a) {
   const race = a.race, rs = a.act.slice().sort((x, y) => (formScore(y, race) ?? -1) - (formScore(x, race) ?? -1) || x.win - y.win);
@@ -5270,7 +5380,7 @@ function runnerRow(a, r0) {
   const on = S.cmp.some(c => c.raceId === a.race.id && c.n === r.n);
   return `<div class="rr ${r.scr ? 'scr' : ''} ${r.plan && !a.closed ? 'planned' : ''} ${isBest ? 'bestp' : cx}${tp ? ' toppick' : ''}">${tp ? '<span class="tp-shim" aria-hidden="true"></span>' : ''}
     <div class="c-s">${silk(r.name)}</div>
-    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted">(${r.bar})</span>${bk ? '<span class="rw-bk" title="In your blackbook">★</span>' : ''}${tp ? '<span class="rw-tp">Top pick</span>' : isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${r.scr ? `<span class="tag">${r.em ? 'Emergency, out' : 'Scratched'}</span>` : r.em ? '<span class="tag">Emergency</span>' : ''}${pos >= 0 && pos < 3 ? `<span class="tag ${pos ? '' : 'promo'}">${ordN(pos + 1)}</span>` : ''}${live ? rowTag(r) : ''}</div>
+    <div class="c-n nm"><div class="l1"><span class="cloth ${r.rank === 1 ? 'lead' : ''}">${r.n}</span><b>${horseBtn(a, r, esc(r.name))}</b><span class="muted">(${r.bar})</span>${bk ? '<span class="rw-bk" title="In your blackbook">★</span>' : ''}${tp ? '<span class="rw-tp">Top pick</span>' : isBest ? '<span class="tag bestp">Best pick</span>' : ''}${S.bets.some(b => b.raceId === a.race.id && b.n === r.n && b.result !== 'scratched') ? '<span class="stampbet">✓ BET PLACED</span>' : ''}${r.scr ? `<span class="tag">${r.em ? 'Emergency, out' : 'Scratched'}</span>` : r.em ? '<span class="tag">Emergency</span>' : ''}${pos >= 0 && pos < 3 ? `<span class="tag ${pos ? '' : 'promo'}">${ordN(pos + 1)}</span>` : ''}${live ? mbTag(a, r) || rowTag(r) : ''}</div>
       <div class="rw-i"><span><i>J:</i> ${esc(r.j || '–')}</span><span><i>W:</i> ${r.wt ? r.wt + 'kg' : '–'}</span><span><i>T:</i> ${esc(r.t || '–')}</span><span><i>F:</i> ${esc(r.form || '–')}</span></div></div>
     <div class="rw-p">${r.p !== undefined && !r.scr ? `<span class="rw-ch"><b>${pct(r.p, 0)}</b><small>chance</small></span>` : ''}
       <label for="w-${key}" data-px="${a.race.id}_${r.n}"><input id="w-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.win ? (+r.win).toFixed(2) : ''}" data-edit="win" data-key="${key}" class="${r.editedWin ? 'edited' : ''}"><small>Win</small></label>
@@ -5318,6 +5428,15 @@ function bbTodayCard() {
   const t = perthToday(), up = bbUpcoming().filter(x => x.d === (Live.date || t));
   if (!up.length) return '';
   return `<div class="card" style="overflow:hidden;border-left:4px solid #e0a800"><div class="panel" style="padding-bottom:6px"><div class="ph"><h3>★ Blackbook horses running today</h3><button class="btn sm" data-act="goto" data-tab="blackbook">Blackbook</button></div></div>${up.map(x => `<div class="leg">${silk(x.r.name)}<div style="min-width:0"><b>${esc(x.r.name)}</b><div class="muted" style="font-size:.82rem">${esc(x.race.venue)} R${x.race.no}${isFinite(Date.parse(x.race.start)) ? ' · ' + clockTxt(Date.parse(x.race.start)) : ''} · #${x.r.n} · barrier ${x.r.bar}${(S.blackbook.find(h => normName(h.name) === normName(x.r.name)) || {}).note ? ' · ' + esc(S.blackbook.find(h => normName(h.name) === normName(x.r.name)).note) : ''}</div></div><span class="num" style="font-weight:800">${x.r.em === 'out' ? 'SCR' : odds$(x.r.win)}</span></div>`).join('')}</div>`;
+}
+// Top of Today: every blackbook horse on a loaded card from now on, with its last run
+function followCard() {
+  if (!S.blackbook.length) return '';
+  const up = bbUpcoming().filter(x => x.r.em !== 'out' && !(x.race.scr || []).some(s => parseInt(s) === x.r.n) && !(Date.parse(x.race.start) < Date.now()));
+  if (!up.length) return '';
+  const row = x => { const l = runsOf(x.r)[0], ms = Date.parse(x.race.start), nt = (S.blackbook.find(h => normName(h.name) === normName(x.r.name)) || {}).note;
+    return `<button class="fw-r" data-act="bbgo" data-date="${x.d}" data-race="${esc(x.race.id)}">${silkPic(x.r)}<span><b>★ ${esc(x.r.name)}</b><small>${esc(dayLabel(x.d) || dateTxt(x.d))}, ${esc(x.race.venue)} R${x.race.no}${isFinite(ms) ? ', ' + clockTxt(ms) : ''}${paceOf(x.r) ? ', ' + paceOf(x.r).toLowerCase() : ''}</small><small>${l ? `Last run: <b>${ordN(l.pl)}</b> of ${l.of} at ${tkName(l, x.race)}${l.ds ? ' ' + l.ds + 'm' : ''}${l.mg ? ', ' + fxMg(l) : ''}` : 'No past runs listed'}</small>${nt ? `<small>Your note: ${esc(nt)}</small>` : ''}</span><span class="v num">${x.r.win > 1 ? odds$(x.r.win) : ''}${isFinite(ms) ? `<small>${cdSpan(ms)}</small>` : ''}</span></button>`; };
+  return `<section class="card td-card"><div class="pks-h"><h3>Your horses running soon</h3><button class="btn sm" data-act="goto" data-tab="blackbook">Blackbook</button></div>${up.slice(0, 5).map(row).join('')}${up.length > 5 ? `<details><summary class="pk-foot" style="cursor:pointer">${up.length - 5} more</summary>${up.slice(5).map(row).join('')}</details>` : ''}</section>`;
 }
 /* ============================ BLACKBOOK: RECOMMENDED ============================ */
 // Scans every finished race (and the form guide on loaded cards) for horses worth following, with the record behind each reason.
@@ -5728,9 +5847,45 @@ function myResultsHtml() {
   h += tbl('By bet type', 'Bet', b => b.label || b.type);
   return h;
 }
+// What's winning: the app's top pick in every finished race (or your own bets), split by the kind of race
+const WB = { key: '', rows: [], bets: [] };
+const wbDims = race => ({ v: race.venue, d: !race.dist ? '' : race.dist <= 1100 ? 'Up to 1100m' : race.dist <= 1400 ? '1101–1400m' : race.dist <= 1800 ? '1401–1800m' : 'Over 1800m',
+  c: (c => !c ? '' : { mdn: 'Maidens', lo: 'BM up to 64, Class 1–2', md: 'BM65–78, Class 3–6, handicaps', hi: 'BM79+, Open, Listed, Group' }[c.k])(raceClass(race.name)), g: (g => g ? g[0].toUpperCase() + g.slice(1).toLowerCase() : '')(goingOf(race) || '') });
+function wbRows() {
+  const races = closedRaces(), key = races.length + '|' + S.settings.market + '|' + S.settings.formW + '|' + JSON.stringify([S.settings.bb, S.settings.boost]); if (WB.key === key) return WB.rows;
+  const out = [], bets = [], conv = LASTC ? LASTC.conv : .7;
+  races.forEach(race => { let a; try { a = analyse(race); } catch (e) { return; } const p = a.ranked && a.ranked[0]; if (!p || !(p.win > 1)) return;
+    const fav = a.act.filter(r => r.win > 1).sort((x, y) => x.win - y.win)[0], k = riskOf(a), w = race.result[0], n = a.act.length;
+    const base = Object.assign(wbDims(race), { t: { dodge: 'Marked Dodge', tricky: 'Marked Tricky', clear: 'Marked Clear' }[k && k.lvl] || 'No mark', f: n <= 8 ? '8 runners or fewer' : n <= 12 ? '9–12 runners' : '13 or more', st: 1 });
+    out.push(Object.assign({}, base, { ret: p.n === w ? p.win : 0, hit: p.n === w, fav: !!fav && fav.n === w, same: fav === p }));
+    a.act.forEach(r => { r.opts = buildOpts(a, r, conv); const o = setBest(r); if (!o || !(ownOf(o).ev >= barOf(ownOf(o)))) return; const x = payout(o, a, race.result.indexOf(r.n)); bets.push(Object.assign({}, base, { ret: x, hit: x > 0 })); }); });
+  WB.key = key; WB.rows = out; WB.bets = bets; return out;
+}
+function wbMine() {
+  const by = new Map(poolRaces().map(r => [r.id, r]));
+  return S.bets.filter(b => b.result !== 'pending' && b.result !== 'scratched' && b.type !== 'multi' && b.type !== 'bonus').map(b => { const z = settle(b), race = by.get(b.raceId);
+    return Object.assign(race ? wbDims(race) : { v: String(b.race || '').replace(/ R\d+$/, ''), d: '', c: '', g: '' }, { t: '', f: '', st: z.staked, ret: z.ret, hit: z.ret > 0 }); }).filter(x => x.st > 0);
+}
+function winBoardHtml() {
+  const who = S.wbWho || 'top', mine = who === 'mine', top = who === 'top', sw = `<div class="seg" role="group" aria-label="Whose bets"><button data-act="wbwho" data-v="top" aria-pressed="${top}">App's top pick</button><button data-act="wbwho" data-v="mine" aria-pressed="${mine}">My bets</button><button data-act="wbwho" data-v="bets" aria-pressed="${who === 'bets'}">App's bets</button></div>`;
+  if (Live.db && Live.closed === null) return sw + '<div class="card empty"><h3>Loading finished races…</h3></div>';
+  const all = wbRows(), rows = mine ? wbMine() : top ? all : WB.bets, un = top ? 'race' : 'bet';
+  if (!rows.length) return sw + `<div class="card empty"><h3>Nothing to show yet</h3><p class="muted">${mine ? 'Your settled win and place bets show here.' : 'Finished races show here once their results load, and only when the app had a bet in them.'}</p></div>`;
+  const sum = xs => { const st = xs.reduce((s, x) => s + x.st, 0), ret = xs.reduce((s, x) => s + x.ret, 0), n = xs.length; const roi = (ret - st) / st, se = n > 1 ? Math.sqrt(xs.reduce((s, x) => s + (x.ret - x.st - roi * x.st) ** 2, 0)) / st : 9; return { n, se, w: xs.filter(x => x.hit).length / n, f: xs.filter(x => x.fav).length / n, pl: ret - st, roi }; };
+  // a verdict needs 20 of them and a result luck alone would give less than about 1 time in 10
+  const vd = g => g.n < 20 || Math.abs(g.roi) < 1.28 * g.se ? ['', "Can't tell"] : g.roi > 0 ? ['up', 'In front'] : ['dn', 'Losing'], A = sum(rows), same = top ? rows.filter(x => x.same).length / rows.length : 0, N = n => n + ' ' + un + (n === 1 ? '' : 's');
+  const cents = g => `<span class="num ${g.roi > 0 ? 'pos' : g.roi < 0 ? 'neg' : ''}">${g.roi > 0 ? '+' : g.roi < 0 ? MINUS : ''}${Math.abs(g.roi * 100).toFixed(0)}c</span>`;
+  const block = (title, k, min, note) => { const gs = [...new Set(rows.map(x => x[k]).filter(Boolean))].map(v => [v, sum(rows.filter(x => x[k] === v))]), show = gs.filter(x => x[1].n >= min).sort((x, y) => (y[1].n >= 20) - (x[1].n >= 20) || y[1].roi - x[1].roi); if (!show.length) return '';
+    return `<section class="card wb"><div class="pks-h"><h3>${title}</h3>${note ? `<span class="muted">${note}</span>` : ''}</div><div class="wb-r hd"><span>${title.replace('By ', '').replace(/^./, c => c.toUpperCase())}</span><span>Won</span><span>Per $1</span><span></span></div>${(f => show.slice(0, 6).map(f).join('') + (show.length > 6 ? `<details><summary class="pk-foot" style="cursor:pointer">${show.length - 6} more</summary>${show.slice(6).map(f).join('')}</details>` : ''))(([v, g]) => { const d = vd(g); return `<div class="wb-r"><span><b>${esc(v)}</b><small>${N(g.n)}</small></span><span class="num">${pct(g.w, 0)}</span>${cents(g)}<span class="wb-v ${d[0]}">${d[1]}</span></div>`; })}${gs.length > show.length ? `<p class="pk-foot">${gs.length - show.length} more with under ${min} ${un}s left out.</p>` : ''}</section>`; };
+  let h = sw + `<div class="card stats wb-st"><div><div class="k">${top ? 'Races' : 'Bets'}</div><div class="v">${A.n}</div></div><div><div class="k">Won</div><div class="v">${pct(A.w, 0)}</div><div class="s">${top ? 'favourite ' + pct(A.f, 0) : 'returned money'}</div></div><div><div class="k">Per $1</div><div class="v">${cents(A)}</div><div class="s">${A.roi >= 0 ? 'profit' : 'lost'}${mine ? ', ' + sgnMoney(A.pl, 2) + ' all up' : ''}</div></div></div>`;
+  h += `<p class="muted" style="max-width:75ch">${mine ? 'Your settled win and place bets at the stakes you had on. Multis and bonus bets are left out.' : top ? `$1 to win on the app's top pick in every race. It was the favourite in ${same === 1 ? 'every one' : pct(same, 0) + ' of them'}, so this is ${same > .9 ? 'the same as' : 'close to'} backing every favourite.` : '$1 on every bet that cleared the app\'s bar, win or place, at the last price saved before the race.'} "Can't tell" means luck could easily explain it.</p>`;
+  return h + (mine ? '' : block('By race type', 't', 1, 'marks learned from these same races')) + block('By class', 'c', 1) + block('By distance', 'd', 1) + block('By track', 'v', mine ? 1 : 5) + (mine ? '' : block('By field size', 'f', 1)) + block('By going', 'g', 1);
+}
 function renderResults(C) {
   loadClosed();
-  let h = dayRecapHtml(C) + myResultsHtml();
+  const wb = S.resView === 'win', sw = `<div class="seg" role="group" aria-label="Results view" style="margin-bottom:12px"><button data-act="resview" data-v="mine" aria-pressed="${!wb}">My results</button><button data-act="resview" data-v="win" aria-pressed="${wb}">What's winning</button></div>`;
+  if (wb) { $('#v-results').innerHTML = sw + "<div class=\"head-row\"><h2>What's winning</h2><p>Which kinds of race are making money, and which are costing you.</p></div>" + winBoardHtml(); return; }
+  let h = sw + dayRecapHtml(C) + myResultsHtml();
   h += `<div class="card panel"><div class="ph"><h3>The app's own picks</h3><button class="btn sm" data-act="resmodel" aria-expanded="${!!S.resModel}">${S.resModel ? 'Hide' : 'Show'}</button></div><p class="muted" style="margin:4px 0 0;font-size:.86rem">How every pick the app made would have done at $1 a bet, and the race-type filter (Bet, Half or Skip) that tunes your staking plan.</p></div>`;
   if (S.resModel) h += modelResultsHtml(C);
   h += accuracyHtml();
@@ -6605,6 +6760,9 @@ document.addEventListener('click', e => {
     case 'exportall': exportAll(t); break;
     case 'log': openLog(t.dataset.race, +t.dataset.n, t.dataset.type, +t.dataset.stake || 0); break;
     case 'snmeet': { const sl = t.dataset.slug, cur = (st.snipeMeets || []).slice(); if (sl === '*') st.snipeMeets = []; else { const allS = [...new Set(compute().list.map(a => a.race.slug))]; let on = cur.length ? cur : allS.slice(); on = on.includes(sl) ? on.filter(x => x !== sl) : on.concat([sl]); st.snipeMeets = on.length === allS.length ? [] : on; } saveSettings(); renderAll(); break; }
+    case 'mbset': mbSet(t.dataset.k, t.dataset.v); break;
+    case 'resview': S.resView = t.dataset.v; renderAll(); break;
+    case 'wbwho': S.wbWho = t.dataset.v; renderAll(); break;
     case 'bbgo': goRaceDay(t.dataset.race, t.dataset.date); break;
     case 'pinrace': { const id = t.dataset.race; PINS.has(id) ? PINS.delete(id) : PINS.add(id); LS.set('ls_pins', [...PINS]); renderAll(); toast(PINS.has(id) ? 'Pinned to the top of Snipes' : 'Unpinned'); break; }
     case 'hidepk': { HP.add(t.dataset.k); LS.set('ls_hidepk', [...HP]); renderAll(); toast('Pick hidden', 'Undo', () => { HP.delete(t.dataset.k); LS.set('ls_hidepk', [...HP]); renderAll(); }); break; }
