@@ -1247,6 +1247,7 @@ svg.plc .hit{fill:transparent;cursor:crosshair}
 .rk-seg button[aria-pressed="true"].mid{background:var(--mid);color:var(--on-pri)}
 .rk-seg button[aria-pressed="true"].high{background:var(--high);color:var(--on-pri)}
 .rk-list{list-style:none;margin:0;padding:0;display:grid}
+.rk-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .rk-list li + li{border-top:1px solid var(--line)}
 .rk-r{appearance:none;border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%;display:grid;grid-template-columns:18px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;cursor:pointer;border-radius:6px}
 .rk-r:hover{background:var(--surface-2)}
@@ -1543,7 +1544,7 @@ html:not(.noanim) .fx-r.tt.ttg::after,html:not(.noanim) .ttb.ttg::after{animatio
 .rw-p label{display:grid;text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:4px 2px;width:68px;cursor:text}
 .rw-p input{width:100%;min-width:0;border:0;background:none;text-align:center;color:var(--ink);font:700 1.05rem var(--head);padding:0;appearance:textfield;-moz-appearance:textfield}.rw-p input::-webkit-inner-spin-button{display:none}
 .rw-p label:has(.edited){border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
-.rw-x{display:flex;gap:6px;align-items:center}.rw-x .more-btn{width:34px;height:34px}.rw-x .btn[aria-expanded=true]{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
+.rw-x{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center}.rw-x .pk-btn{min-height:34px;padding-inline:12px}.rw-x .more-btn{width:34px;height:34px}.rw-x .btn[aria-expanded=true]{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
 .rw-b,.rw-f,.rw-m{grid-column:2/-1}.rw-b{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem}
 .rw-f{display:grid;padding:2px 0 4px;font-size:.9rem}.rw-f p{margin:4px 0}
 .rl5{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.rl5 .fx-r{text-align:center;padding:7px 2px}.rl5 small{display:block;color:var(--muted);font-size:.82rem}.rl5 i{font-style:normal;color:var(--muted)}.rl5 b{font-weight:700}
@@ -1551,6 +1552,7 @@ html:not(.noanim) .fx-r.tt.ttg::after,html:not(.noanim) .ttb.ttg::after{animatio
 .rw-m{display:grid;gap:8px;font-size:.88rem}.rw-m p{margin:0}.rw-m .l1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rw-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.rw-bar h3{margin:0}
 @media (max-width:860px){.rr{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:none}.rr>.c-s,.rr>.c-n{grid-area:auto}.rr>.c-n{grid-column:2/-1}.rw-p{grid-column:1/3}.rw-b,.rw-f,.rw-m{grid-column:1/-1}.rr>.more-in{grid-area:auto;grid-column:1/-1}.rw-i{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media (max-width:480px){.rr>.rw-p,.rr>.rw-x{grid-column:1/-1}}
 /* ===== Money back, speed map, what's winning, horses to follow ===== */
 .mb{border:2px solid var(--yellow);margin-bottom:12px;overflow:hidden}.race .mb{margin:0 16px 14px}
 .mb-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.mb-h h3{margin:0;flex:1 1 auto}
@@ -2966,7 +2968,7 @@ function riskPanel(all) {
   return `<section class="card rk10" aria-label="Top 10 by risk">
     <h3>Top 10 by risk</h3>
     <div class="rk-seg" role="group" aria-label="Risk level">${['low', 'mid', 'high'].map(k => `<button class="${k}" data-act="rtier" data-v="${k}" aria-pressed="${t === k}"><b>${nm[k]}</b><small>${TIERS[k][1]}</small></button>`).join('')}</div>
-    ${list.length ? `<ol class="rk-list">${list.map((s, i) => `<li><button class="rk-r" data-act="gorace" data-race="${s.a.race.id}" title="Open ${esc(raceLabel(s.a.race))}"><span class="n">${i + 1}</span>${silkPic(s.r)}<span class="w"><b>${esc(s.r.name)}</b><small>${esc(raceLabel(s.a.race))}${isFinite(startMs(s.a.race)) ? ', ' + clockTxt(startMs(s.a.race)) : ''}</small></span><span class="p"><b>${s.o.type === 'place' ? '<small class="pk">Place</small> ' : ''}${odds$(s.o.odds)}</b><small class="${evCls(ownOf(s.o).ev)}">${evTxt(ownOf(s.o).ev)}</small></span></button></li>`).join('')}</ol>` : `<p class="muted">No open runners in this price range.</p>`}
+    ${list.length ? `<ol class="rk-list">${list.map((s, i) => `<li><button class="rk-r" data-act="gorace" data-race="${s.a.race.id}" title="Open ${esc(raceLabel(s.a.race))}"><span class="n">${i + 1}</span>${silkPic(s.r)}<span class="w"><b>${esc(s.r.name)}</b><small>${esc(raceLabel(s.a.race))}${isFinite(startMs(s.a.race)) ? ', ' + clockTxt(startMs(s.a.race)) : ''}</small></span><span class="p"><b>${s.o.type === 'place' ? '<small class="pk">Place</small> ' : ''}${odds$(s.o.odds)}</b><small class="${evCls(ownOf(s.o).ev)}">${evTxt(ownOf(s.o).ev)}</small></span></button>${pickBtn(s.a.race.id, s.r)}</li>`).join('')}</ol>` : `<p class="muted">No open runners in this price range.</p>`}
   </section>`;
 }
 function t11Row(s, rank) {
@@ -4642,7 +4644,7 @@ function pickBox(a) {
   const planned = a.act.filter(r => r.plan).sort((x, y) => y.plan.stake - x.plan.stake);
   const pl = a.places ? a.act.filter(r => r.pPl && r.place >= MIN_PLACE_PRICE).map(r => ({ r, ev: r.pPl * r.place - 1 })).sort((x, y) => y.ev - x.ev)[0] : null;
   const top = a.ranked[0];
-  const line = (r, lab, price, ch, ev, extra) => `<div class="pk-l">${silk(r.name)}<div class="pk-w"><b><span class="cloth lead">${r.n}</span> ${esc(r.name)}</b><span>${esc(lab)} · ${odds$(price)} · ${pct(ch, 0)} chance · ${evTxt(ev)} edge</span><span>${wtJock(r)}</span></div>${extra || ''}</div>`;
+  const line = (r, lab, price, ch, ev, extra) => `<div class="pk-l">${silk(r.name)}<div class="pk-w"><b><span class="cloth lead">${r.n}</span> ${esc(r.name)}</b><span>${esc(lab)} · ${odds$(price)} · ${pct(ch, 0)} chance · ${evTxt(ev)} edge</span><span>${wtJock(r)}</span></div>${pickBtn(a.race.id, r)}${extra || ''}</div>`;
   let h = `<div class="pick ${planned.length ? 'go' : ''}"><div class="pk-h">${planned.length ? `YOUR BET${planned.length > 1 ? 'S' : ''} IN THIS RACE` : 'NO BET IN THIS RACE'}</div>`;
   if (planned.length) h += planned.map(r => line(r, `${money(r.plan.stake)} ${shortLabel(r.plan.o)}`, r.plan.o.odds, chanceOfP(r, r.plan.o), r.plan.o.ev, betBtns(a, r, r.plan.o, r.plan.stake))).join('');
   else if (top) { const tg = targetFor(a, top); h += line(top, 'Most likely winner', top.win, top.p, top.p * top.win - 1, `<span class="status wait">${tg ? 'Watch · ' + odds$(tg) + '+' : 'No value'}</span>`); }
@@ -5214,7 +5216,7 @@ const topBadge = (r, race) => { const t = runsOf(r).filter(x => topTrack(x.tk, r
 const fxPx = r => r.win > 1 ? odds$(r.win) : 'No price yet';
 const fxDay = d => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : x.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) + (x.getFullYear() !== new Date().getFullYear() ? ' ' + x.getFullYear() : ''); };
 const fxMg = x => x.mg ? `${x.pl === 1 ? 'won' : 'beaten'} by ${esc(x.mg)}` : '';
-const fxWho = (a, r, sub) => `<span class="fx-h"><span class="cloth${a.ranked[0] === r ? ' lead' : ''}">${r.n}</span>${silkPic(r)}<span><b>${a.race.world ? esc(r.name) : horseBtn(a, r, esc(r.name))}</b><span class="fx-px">${sub}</span><small>${wtJock(r)}</small>${topBadge(r, a.race)}</span></span>`;
+const fxWho = (a, r, sub) => `<span class="fx-h"><span class="cloth${a.ranked[0] === r ? ' lead' : ''}">${r.n}</span>${silkPic(r)}<span><b>${a.race.world ? esc(r.name) : horseBtn(a, r, esc(r.name))}</b><span class="fx-px">${sub}</span><small>${wtJock(r)}</small>${topBadge(r, a.race)}${a.race.world ? '' : pickBtn(a.race.id, r)}</span></span>`;
 const fxRun = (x, r, race) => x ? `<span class="fx-r ${x.pl === 1 ? 'w' : x.pl <= 3 ? 'p' : ''}${topTrack(x.tk, race) ? ' tt' + (bigWin(x, race) ? ' ttg' : '') : ''}" title="${esc(x.tk)}, ${fxDay(x.d)}${x.mg ? ', ' + fxMg(x) : ''}"><b>${ordN(x.pl)}</b>/${x.of}<small>${tkName(x, race)}${x.ds ? ' ' + x.ds : ''}</small><small>${runCwj(x, r)}</small></span>` : '<span class="fx-r none">No run</span>';
 const fxRec1 = k => `<span class="fx-1 ${k && k.s && k.w / k.s >= .35 ? 'w' : k && k.s && (k.w + k.p) / k.s >= .5 ? 'p' : ''}" title="${k && k.s ? `${k.w} won and ${k.w + k.p} in the top three, from ${k.s}` : 'None yet'}">${k && k.s ? `${k.w}/${k.s}` : '–'}</span>`;
 const fxRec = k => `<span class="fx-c ${k && k.s && k.w / k.s >= .35 ? 'w' : k && k.s && (k.w + k.p) / k.s >= .5 ? 'p' : ''}">${k && k.s ? `<b>${k.w}/${k.s}</b><small>${k.w + k.p} top 3</small>` : '<b>–</b><small>none</small>'}</span>`;
@@ -5273,7 +5275,7 @@ function topFive(arr, venue, world) {
     let call = ''; if (res) call = `<span class="t5-c ${pos === 0 ? 'go' : ''}">${pos === 0 ? 'Won' : pos > 0 && pos < 4 ? 'Ran ' + ordN(pos + 1) : 'Unplaced'}</span>`;
     else if (a.closed) call = '<span class="t5-c">Race run</span>';
     else if (!world) { const ok = r.own && r.own.ev >= barOf(r.own), t = targetFor(a, r); call = k && k.lvl === 'dodge' ? '<span class="t5-c no">Skip: hard race to read</span>' : ok ? '<span class="t5-c go">Bet now</span>' : t && t <= r.win * 1.4 ? `<span class="t5-c">Wait for ${odds$(t)}+</span>` : '<span class="t5-c no">Skip: price too short</span>'; }
-    return `<li class="${i ? '' : 'one'}"><span class="t5-k">${i + 1}</span>${silkPic(r, i ? '' : 'xl')}<button class="t5-m" data-act="${world ? 'wrace' : 'race'}" data-${world ? 'v' : 'race'}="${esc(a.race.id)}"><b>${esc(r.name)}</b><span>Race ${a.race.no}${isFinite(ms) ? ', ' + clockTxt(ms) : ''} ${clsChip(a.race)}</span><span>${wtJock(r)}</span>${topBadge(r, a.race)}${w.up[0] ? `<small class="up">${esc(w.up.slice(0, i ? 1 : 3).join('. '))}</small>` : ''}${w.dn[0] ? `<small class="dn">${esc(w.dn[0])}</small>` : ''}</button><span class="t5-p"><b>${byForm ? sc(a) : pct(r.p, 0)}</b><span>${byForm ? 'form score' : odds$(r.win)}</span>${call}</span></li>`; }).join('')}</ol></section>`;
+    return `<li class="${i ? '' : 'one'}"><span class="t5-k">${i + 1}</span>${silkPic(r, i ? '' : 'xl')}<button class="t5-m" data-act="${world ? 'wrace' : 'race'}" data-${world ? 'v' : 'race'}="${esc(a.race.id)}"><b>${esc(r.name)}</b><span>Race ${a.race.no}${isFinite(ms) ? ', ' + clockTxt(ms) : ''} ${clsChip(a.race)}</span><span>${wtJock(r)}</span>${topBadge(r, a.race)}${w.up[0] ? `<small class="up">${esc(w.up.slice(0, i ? 1 : 3).join('. '))}</small>` : ''}${w.dn[0] ? `<small class="dn">${esc(w.dn[0])}</small>` : ''}</button><span class="t5-p"><b>${byForm ? sc(a) : pct(r.p, 0)}</b><span>${byForm ? 'form score' : odds$(r.win)}</span>${call}${world ? '' : pickBtn(a.race.id, r)}</span></li>`; }).join('')}</ol></section>`;
 }
 /* ============================ WORLD ============================ */
 // world/<Perth date>: { date, updatedAt, meetings: [{ c: country, venue, slug, form, races: [{ no, id, start, path }] }] }; wcards/<id>: cards with mid = date_slug
@@ -5385,13 +5387,13 @@ function runnerRow(a, r0) {
     <div class="rw-p">${r.p !== undefined && !r.scr ? `<span class="rw-ch"><b>${pct(r.p, 0)}</b><small>chance</small></span>` : ''}
       <label for="w-${key}" data-px="${a.race.id}_${r.n}"><input id="w-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.win ? (+r.win).toFixed(2) : ''}" data-edit="win" data-key="${key}" class="${r.editedWin ? 'edited' : ''}"><small>Win</small></label>
       <label for="p-${key}"><input id="p-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.place ? (+r.place).toFixed(2) : ''}" data-edit="place" data-key="${key}" class="${r.editedPlace ? 'edited' : ''}"><small>Place</small></label></div>
-    <div class="rw-x"><button class="btn sm" data-act="rform" data-key="${key}" aria-expanded="${fo}" aria-label="Form for ${esc(r.name)}">Form</button><button class="more-btn" data-act="more" data-key="${key}" aria-expanded="${open}" aria-label="More for ${esc(r.name)}">${open ? MINUS : '+'}</button></div>${bet}
+    <div class="rw-x">${r.scr ? '' : pickBtn(a.race.id, r)}<button class="btn sm" data-act="rform" data-key="${key}" aria-expanded="${fo}" aria-label="Form for ${esc(r.name)}">Form</button><button class="more-btn" data-act="more" data-key="${key}" aria-expanded="${open}" aria-label="More for ${esc(r.name)}">${open ? MINUS : '+'}</button></div>${bet}
     ${fo ? `<div class="rw-f">${paceOf(r) ? `<p>${paceTag(r)}</p>` : ''}${runList(r, a.race)}${r.cm ? `<p class="muted">${esc(r.cm)}</p>` : ''}</div>` : ''}
     ${open ? `<div class="rw-m">${live ? `<div class="l1">${(e => e && '<span class="muted">Edge score</span>' + e)(edgeMini(a, r)) + leakChip(a.race, r) + raceDayChips(a.race, r) + agreeChip(a, r) + moneyChip(r)}</div>` : ''}${priceMoves(r)}
       ${live ? `<p>Fair price <b>${odds$(1 / r.p)}</b>${a.places ? `. Chance of a place <b>${pct(r.pPl, 0)}</b>` : ''}${!r.plan ? (() => { const tg = targetFor(a, r); return tg ? `. Worth a bet at <b>${odds$(tg)}+</b>` : '. No bet at this price'; })() : ''}</p>` : ''}
       ${jt.j || jt.t ? `<p>Win rates: ${[jt.j && 'jockey' + srTxt(jt.j), jt.t && 'trainer' + srTxt(jt.t)].filter(Boolean).join(', ')}</p>` : ''}${clsLine(a.race, r)}
       ${r.scr ? '' : bookChips(r)}
-      <div class="l1"><button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}">${bk ? '★ In blackbook' : '+ Blackbook'}</button>${r.scr ? '' : pickBtn(a.race.id, r) + `<button class="star ${on ? 'on' : ''}" data-act="cmp" data-race="${esc(a.race.id)}" data-n="${r.n}" aria-pressed="${on}">${on ? '✓ Comparing' : '⇄ Compare'}</button>`}</div></div>` : ''}
+      <div class="l1"><button class="star ${bk ? 'on' : ''}" data-act="bbtoggle" data-name="${esc(r.name)}">${bk ? '★ In blackbook' : '+ Blackbook'}</button>${r.scr ? '' : `<button class="star ${on ? 'on' : ''}" data-act="cmp" data-race="${esc(a.race.id)}" data-n="${r.n}" aria-pressed="${on}">${on ? '✓ Comparing' : '⇄ Compare'}</button>`}</div></div>` : ''}
     ${open ? `<div class="more-in">
       <div style="display:grid;gap:10px;align-content:start">
         <div class="field"><label for="m-${key}">My price (optional)</label><input id="m-${key}" type="number" inputmode="decimal" step="0.01" min="1.01" value="${r.mine || ''}" data-edit="mine" data-key="${key}" placeholder="Betfair or your rating"><span class="hint" style="font-size:.8rem;color:var(--muted)">Replaces the market's fair price for this horse.</span></div>
