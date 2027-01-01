@@ -2627,13 +2627,14 @@ function renderHeader(C) {
   $('#tab-tracker').innerHTML = tabHtml('tracker', 'Tracker', open);
   renderSaveNote(); setTimeout(cdBarPaint, 0);
 }
+const WON_SHOWN = new Set(); // shown since the app opened, so a win can't pop up twice even if the device won't save
 function winBanner() {
-  const seen = new Set(LS.get('ls_wonseen', null) || []), first = !LS.get('ls_wonseen', null), cut = Date.now() - 2 * 864e5;
-  const won = S.bets.filter(b => settle(b).ret > 0 && b.result !== 'pending');
-  if (first) { LS.set('ls_wonseen', won.map(b => b.id)); return; }
+  const seen = new Set([...(LS.get('ls_wonseen', null) || []), ...WON_SHOWN]), first = !LS.get('ls_wonseen', null), cut = Date.now() - 2 * 864e5;
+  const won = S.bets.filter(b => b.result !== 'pending' && plOfBet(b) > 0); // a money-back refund isn't a win
+  if (first && !WON_SHOWN.size) { won.forEach(b => WON_SHOWN.add(b.id)); LS.set('ls_wonseen', won.map(b => b.id)); return; }
   const fresh = won.filter(b => !seen.has(b.id) && b.ts > cut);
   if (!fresh.length) return;
-  fresh.forEach(b => seen.add(b.id)); LS.set('ls_wonseen', [...seen]);
+  fresh.forEach(b => { seen.add(b.id); WON_SHOWN.add(b.id); }); LS.set('ls_wonseen', [...seen]);
   const pl = fresh.reduce((x, b) => x + plOfBet(b), 0);
   let el = $('#winban'); if (!el) { el = document.createElement('div'); el.id = 'winban'; document.body.appendChild(el); el.addEventListener('click', () => el.classList.remove('on')); }
   const beams = Array.from({ length: 14 }, (_, i) => `<span class="wb-beam" style="--a:${Math.round(i * 360 / 14)}deg;animation-delay:${(i % 3) * 60}ms"></span>`).join('');
@@ -4668,7 +4669,8 @@ function pickBox(a) {
     h += `<div class="pk-h sub">BEST PLACE BET</div>` + line(pl.r, 'Place', pl.r.place, pl.r.pPl, pl.ev, planP ? '<span class="status go">In your plan</span>' : ok ? betBtns(a, pl.r, pl.r.opts.find(o => o.type === 'place') || pl.r.best, 0) : `<span class="status wait">Watch · ${odds$((1 + MIN_PLACE) / pl.r.pPl)}+</span>`); }
   return h + `</div>`;
 }
-const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { const s = JSON.stringify(v); try { localStorage.setItem(k, s); } catch (e) { // full: drop the saved race days (they reload from the account) and try again
+  try { Object.keys(localStorage).filter(x => x.startsWith('lsq')).forEach(x => localStorage.removeItem(x)); localStorage.setItem(k, s); } catch (e2) {} } } };
 const HP = new Set(LS.get('ls_hidepk', [])), PINS = new Set(LS.get('ls_pins', []));
 S.cmp = (LS.get('ls_cmp', []) || []).filter(c => c && c.raceId).slice(-3); S.sheet = null;
 let LASTC = null;

@@ -23,7 +23,7 @@
       idx = idx.filter(x => x !== k).concat([k]);
       while (idx.length > 12) { localStorage.removeItem(QK + idx.shift()); }
       localStorage.setItem(QK + k, v); localStorage.setItem(QIDX, JSON.stringify(idx));
-    } catch (e) { try { localStorage.removeItem(QIDX); } catch (e2) {} }
+    } catch (e) { cacheClear(); } // full: start the cache again rather than leave old days stuck in it
   }
   function cacheClear() { try { Object.keys(localStorage).filter(k => k.startsWith(QK) || k === QIDX).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 
